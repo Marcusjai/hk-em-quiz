@@ -1884,6 +1884,172 @@
     }
   }
 
+
+  /* ===== v10.3 SCENARIO VISUAL CARDS & LIGHTBOX ZOOM ===== */
+  .visual-card {
+    margin-top: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    overflow: hidden;
+    max-width: 100%;
+    text-align: left;
+  }
+  .visual-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 8px 11px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(56, 189, 248, 0.06);
+  }
+  [data-theme="light"] .visual-card-head {
+    background: rgba(2, 132, 199, 0.05);
+  }
+  .visual-card-title {
+    font-size: 11.8px;
+    font-weight: 800;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.35;
+  }
+  .visual-head-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .visual-mode-tabs {
+    display: inline-flex;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .visual-mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .visual-mode-btn.active {
+    background: var(--accent);
+    color: #0b1120;
+  }
+  [data-theme="light"] .visual-mode-btn.active {
+    color: #ffffff;
+  }
+  .visual-zoom-btn {
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .visual-zoom-btn:hover {
+    background: rgba(56, 189, 248, 0.22);
+  }
+  .visual-img-wrap {
+    position: relative;
+    cursor: zoom-in;
+    background: #0b1120;
+    line-height: 0;
+  }
+  .visual-img-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 360px;
+    object-fit: contain;
+    background: #0b1120;
+  }
+  .fc-source .visual-img-wrap img {
+    max-height: 220px;
+  }
+  .visual-svg-wrap {
+    padding: 10px 12px;
+    background: #0f172a;
+    overflow-x: auto;
+  }
+  .visual-svg-wrap svg {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    margin: 0 auto;
+  }
+  .visual-card-foot {
+    padding: 7px 11px;
+    font-size: 11.4px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+  .visual-disclaimer {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 10.5px;
+    opacity: 0.78;
+  }
+  /* Full-Screen Visual Lightbox Modal */
+  .lightbox-modal {
+    max-width: 980px;
+    width: 96vw;
+    padding: 14px 16px;
+  }
+  .lightbox-img-box {
+    background: #020617;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin: 10px 0 8px;
+    text-align: center;
+  }
+  .lightbox-img-box img {
+    display: block;
+    width: 100%;
+    max-height: 72vh;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+  .lightbox-caption {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--text);
+    margin: 0;
+  }
+  .lightbox-note {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin: 5px 0 0;
+  }
+  @media (max-width: 640px) {
+    .visual-card-head {
+      padding: 7px 9px;
+    }
+    .visual-img-wrap img {
+      max-height: 240px;
+    }
+    .lightbox-modal {
+      width: 98vw;
+      padding: 12px;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -2457,6 +2623,22 @@
         <button type="button" class="secondary-btn" id="syncSaveEndpointBtn">儲存節點網址</button>
       </div>
     </details>
+  </div>
+</div>
+
+
+<!-- Scenario Visual Lightbox Modal -->
+<div class="modal-backdrop hidden" id="visualLightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+  <div class="modal lightbox-modal">
+    <div class="gloss-modal-head">
+      <h3 id="lightboxTitle" style="margin:0;font-size:15px;">📷 現場實景示意圖</h3>
+      <button type="button" class="gloss-close-btn" id="closeLightboxBtn" aria-label="關閉放大圖片">×</button>
+    </div>
+    <div class="lightbox-img-box">
+      <img id="lightboxImg" src="" alt="現場實景示意圖">
+    </div>
+    <p id="lightboxCaption" class="lightbox-caption"></p>
+    <p class="lightbox-note">ℹ️ 標註實景示意圖為教學輔助模擬視覺（非政府官方現場相片）；條文要求請以附載之官方英文原文為準。</p>
   </div>
 </div>
 
@@ -4560,6 +4742,7 @@
             <span class="badge ${meta.badge}">${meta.short}</span>
           </div>
           <p class="feedback-body">${q.exp}</p>
+${renderScenarioVisualBlock(q, false)}
 ${renderSourceBlock(q)}
         </div>
         <div class="q-actions">
@@ -4761,6 +4944,10 @@ ${renderSourceBlock(q)}
       `;
       const fcNoteEl = fcSrcEl.querySelector('.practice-note');
       if (fcNoteEl) linkifyGlossaryInElement(fcNoteEl);
+    }
+    const fcVisHtml = renderScenarioVisualBlock(card, true);
+    if (fcVisHtml) {
+      fcSrcEl.insertAdjacentHTML('beforeend', fcVisHtml);
     }
     const fcCopyBtn = document.getElementById('fcNlmCopyBtn');
     if (fcCopyBtn) {
@@ -5331,7 +5518,7 @@ ${renderSourceBlock(q)}
         if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
         let p = node.parentElement;
         while (p && p !== rootEl) {
-          if (skipTags.has(p.tagName) || p.classList.contains('gloss-term') || p.classList.contains('ctrlf-chip') || p.classList.contains('verbatim-box') || p.classList.contains('verified-badge') || p.classList.contains('unverified-badge')) {
+          if (skipTags.has(p.tagName) || p.classList.contains('gloss-term') || p.classList.contains('ctrlf-chip') || p.classList.contains('verbatim-box') || p.classList.contains('verified-badge') || p.classList.contains('unverified-badge') || p.classList.contains('visual-card')) {
             return NodeFilter.FILTER_REJECT;
           }
           p = p.parentElement;
@@ -5467,14 +5654,14 @@ ${renderSourceBlock(q)}
   }
 
   function closeAllModals() {
-    ['glossaryModal', 'resetModal', 'backupModal', 'shortcutsModal', 'syncModal'].forEach(id => {
+    ['glossaryModal', 'resetModal', 'backupModal', 'shortcutsModal', 'syncModal', 'visualLightboxModal'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.classList.add('hidden');
     });
   }
 
   function isAnyModalOpen() {
-    return ['glossaryModal', 'resetModal', 'backupModal', 'shortcutsModal', 'syncModal'].some(id => {
+    return ['glossaryModal', 'resetModal', 'backupModal', 'shortcutsModal', 'syncModal', 'visualLightboxModal'].some(id => {
       const el = document.getElementById(id);
       return el && !el.classList.contains('hidden');
     });
@@ -5805,7 +5992,7 @@ ${renderSourceBlock(q)}
 
   // Flashcard events (clicking glossary terms/links/buttons never flips card!)
   document.getElementById('flashcard').addEventListener('click', (e) => {
-    if (e.target.closest('a') || e.target.closest('button') || e.target.closest('[data-gloss-id]')) return;
+    if (e.target.closest('a') || e.target.closest('button') || e.target.closest('[data-gloss-id]') || e.target.closest('.visual-card')) return;
     toggleFlip();
   });
   document.getElementById('flashcard').addEventListener('keydown', (e) => {
@@ -6984,6 +7171,133 @@ ${renderSourceBlock(q)}
       }
     }
   });
+
+
+  // ==================== v10.3 SCENARIO SITE VISUALS (20) + INLINE SVG SCHEMATICS (14) ====================
+  const SCENARIO_VISUALS = {"bess_code26v":{"title":"BESS 電池儲能系統機房安全配置（EMSD CoP 2025 Code 26V）","caption":"即使 AC 總掣已斷開，DC 電池側依然帶電：須設 DC 警告牌、Class II 絕緣接頭、DC 過流保護、AC RCD、Code 11E 等電位接地排及 ≥ 1 m 散熱維修空間。","src":"img/v10/bess_code26v.webp"},"safe_isolation_loto":{"title":"LV 掣櫃安全隔離「驗電三步曲（Prove-Test-Prove）」與 LOTO","caption":"先關總掣並掛鎖掛牌（LOTO），再以 GS38 驗電筆執行：1) 驗電器驗證 → 2) 測相間／對地無電 → 3) 再次於驗電器覆核。","src":"img/v10/safe_isolation_loto.webp"},"ir_test_prep":{"title":"500V DC 絕緣電阻測試（IR Test）前準備與讀數（Code 21B(5)）","caption":"關總掣並拆走 LED 驅動器、調光器、SPD 等電子敏感元件，再以 500V DC 測試 LV 電路（最低合格值 ≥ 1.0 MΩ）。","src":"img/v10/ir_test_prep.webp"},"site_temp_supply":{"title":"地盤臨時電力供應標準配置（EMSD CoP 2025 Code 26K）","caption":"戶外／地盤須用防風雨 IP 級配電箱、30mA RCD 保護插座、裝甲電纜機械保護及有效接地極（Earth Electrode）。","src":"img/v10/site_temp_supply.webp"},"ev_fireman_switch":{"title":"停車場 EV 充電設施「消防員緊急截斷電源掣」（FSD CL 4/2020）","caption":"設於停車場出入口當眼無阻位置、紅箱配清晰標示牌，火警時供消防員一鍵切斷全部 EV 充電電源。","src":"img/v10/ev_fireman_switch.webp"},"fire_stopping_wall":{"title":"防火牆電纜穿孔封堵對比（未封堵 ❌ vs 合規防火填塞 ✅）","caption":"電纜穿過泵房／機房防火牆後必須以合資格防火泥／膨脹封堵料完全密封並貼上認證標牌，維持牆身耐火時效（FRP）。","src":"img/v10/fire_stopping_wall.webp"},"fire_rated_cable_fsi":{"title":"消防裝置紅色獨立電源與抗火電纜金屬支撐（FSD CoP / CL 3/2022）","caption":"消防配電箱與隔離掣須採醒目紅色並標明切勿關掣（唔經 30mA RCD）；抗火電纜須用全金屬碼仔支撐並與普通灰線分隔。","src":"img/v10/fire_rated_cable_fsi.webp"},"exit_sign_em_light":{"title":"逃生通道出口指示牌與最少 2 盞緊急照明（FSD CoP / PPA/104）","caption":"轉角 EXIT 牌須長期亮著無遮擋；逃生空間設至少 2 盞緊急燈（失電 5 秒內達 ≥90% 照度、地板中點 ≥ 2 lux）。","src":"img/v10/exit_sign_em_light.webp"},"form3b_4b_msb":{"title":"LV 主掣櫃內部分隔比較：Form 3b vs Form 4b（IEC 61439-2）","caption":"兩者均分隔母線與斷路器；關鍵分別在於 Form 3b 出線端子共用同一端子室，而 Form 4b 每條出線端子各有獨立金屬封閉端子箱。","src":"img/v10/form3b_4b_msb.webp"},"ip43_switchboard":{"title":"室內 LV Switchboard「IP43」外殼防護等級圖解（IEC 60529）","caption":"第一位「4」防 \u003e1.0 mm 固體／金屬線進入；第二位「3」防垂直 60° 內噴水滴滲入（靠防滴頂蓋與百葉擋板）。","src":"img/v10/ip43_switchboard.webp"},"busbar_color_coding":{"title":"香港三相四線 400V 銅母線相色標準（ArchSD GS / EMSD CoP）","caption":"標準 IEC 相色由上至下：棕（L1）、黑（L2）、灰（L3）、藍（N）、黃綠（PE），配合承受 50 kA / 1s 短路力嘅絕緣支撐座。","src":"img/v10/busbar_color_coding.webp"},"db_workmanship_defect":{"title":"配電箱現場手工對比（不合格飛線露銅 ❌ vs ArchSD GS 合規 ✅）","caption":"嚴禁飛線凌亂、露銅過長及無護罩；合規手工須整齊理線入槽、每芯配號碼管（Ferrule）及加裝透明帶電母線防護罩。","src":"img/v10/db_workmanship_defect.webp"},"cable_lug_crimp":{"title":"大截面電纜鼻壓接對比（普通鉗夾鬆脫 ❌ vs 液壓六角壓接 ✅）","caption":"185mm² 電纜鼻須以規格液壓六角模壓接、套熱縮管並用扭力扳手上緊再劃扭力油漆標記，防止高阻發熱燒毀。","src":"img/v10/cable_lug_crimp.webp"},"earth_braid_bonding":{"title":"掣櫃活門與金屬線槽跨接接地銅辮（ArchSD GS / Code 11E）","caption":"油漆門鉸與線槽接駁片電阻高，須加裝軟身鍍錫銅辮跨接確保低阻等電位接地連續性。","src":"img/v10/earth_braid_bonding.webp"},"ats_tc_witness":{"title":"自動切換開關（ATS）模擬停電 T&C 見證測試（ArchSD GS Sec D3.1）","caption":"必須在工程監督見證下於 AUTO 模式模擬停電測試自動切換；任何失敗項須查因修復後重新見證測試至合格。","src":"img/v10/ats_tc_witness.webp"},"high_ceiling_scaffold":{"title":"8 米高大堂天花更換燈具：鋁質活動工作台／升降台（SOR GR.10(q)）","caption":"高於一般梯具安全作業高度須採用帶護欄及外伸支腳之合規工作台；審批 SOR 額外棚架費須先核對高度門檻與合約條款。","src":"img/v10/high_ceiling_scaffold.webp"},"ir_thermography_hotspot":{"title":"LV 掣櫃帶負荷紅外線熱成像掃描：L2 電纜頭嚴重熱點（ΔT \u003e 15°C）","caption":"發現 86.4°C 熱點絕不可帶電扭緊螺絲！須評估風險安排停電隔離、拆開清潔重新壓接上扭力，復電滿載後再複掃確認。","src":"img/v10/ir_thermography_hotspot.webp"},"acb_drawout_uvr":{"title":"抽屜式空氣斷路器（ACB）無法合閘／儲能排查要點","caption":"已儲能但唔合閘先查欠壓脫扣器（UVR）線圈電源、控制保險絲、聯鎖鑰匙與搖入定位（CONNECTED）；摩打無聲則先查儲能電源並可手動儲能應急。","src":"img/v10/acb_drawout_uvr.webp"},"fire_alarm_eol_fault":{"title":"傳統火警盤黃色「Zone Fault」開路故障與 EOL 終端電阻排查","caption":"表徵係黃燈非紅燈火警；隔離線路他錶量度呈 OL（∞ 開路），重點檢查斷線、鬆脫探測器底座或遺失 EOL 電阻。","src":"img/v10/fire_alarm_eol_fault.webp"},"apfc_capacitor_harmonic":{"title":"APFC 電容櫃：電容專用接觸器與 7% 抗諧波電抗器（Detuned Reactor）","caption":"串聯 7% 電抗器把諧振點拉低至 ~189Hz 以避開 5 次諧波（250Hz）共振，並配預充阻尼電容接觸器防湧流燒黏觸點。","src":"img/v10/apfc_capacitor_harmonic.webp"}};
+  const MCQ_VISUAL_MAP = {"e1":{"photo":"ir_test_prep"},"e3":{"photo":"ir_test_prep"},"e4":{"svg":"rcbo","svgLabel":"RCD / RCBO 漏電斷路器跳脫原理圖"},"e8":{"svg":"zs_loop","svgLabel":"接地故障環路阻抗 Zs = Ze + (R1+R2) 路徑圖"},"e15":{"photo":"bess_code26v"},"e17":{"svg":"earthing_sys","svgLabel":"TN-S / TT 接地系統與極性保護路徑圖"},"e19":{"photo":"safe_isolation_loto","svg":"loto","svgLabel":"LOTO 安全隔離與 Prove-Test-Prove 流程圖"},"e20":{"photo":"site_temp_supply","svg":"earthing_sys","svgLabel":"地盤臨時供電接地系統原理圖"},"f2":{"svg":"em_light","svgLabel":"緊急照明後備系統架構圖"},"f3":{"photo":"exit_sign_em_light","svg":"em_light","svgLabel":"緊急照明切換反應與照度架構圖"},"f4":{"svg":"em_light","svgLabel":"中央電池式緊急照明容量餘量架構圖"},"f5":{"svg":"em_light","svgLabel":"緊急照明電池回充與發電機切換架構圖"},"f6":{"photo":"exit_sign_em_light","svg":"em_light","svgLabel":"最少 2 盞緊急燈冗餘配置圖"},"f7":{"svg":"fs_loop","svgLabel":"消防裝置年檢（FS251）與火警迴路架構圖"},"f8":{"photo":"exit_sign_em_light"},"f9":{"photo":"fire_rated_cable_fsi","svg":"fs_loop","svgLabel":"抗火電纜與火警監控迴路原理圖"},"f10":{"svg":"wet_dry_riser","svgLabel":"消防水泵獨立供電與濕／乾式消防喉系統圖"},"f12":{"svg":"wet_dry_riser","svgLabel":"消防泵房雙電源與供水系統架構圖"},"f13":{"photo":"ev_fireman_switch"},"f14":{"photo":"ev_fireman_switch"},"f15":{"svg":"fs_loop","svgLabel":"消防控制盤故障監控與電源狀態迴路圖"},"f17":{"photo":"fire_rated_cable_fsi"},"f18":{"svg":"wet_dry_riser","svgLabel":"消防泵房／機房系統配置與應急照明參考圖"},"f20":{"photo":"fire_stopping_wall"},"g1":{"photo":"form3b_4b_msb","svg":"form3b_4b","svgLabel":"Form 3b vs Form 4b 內部分隔結構圖"},"g2":{"photo":"ip43_switchboard"},"g5":{"photo":"busbar_color_coding"},"g9":{"svg":"breaker_hier","svgLabel":"ACB → MCCB → MCB 上下游保護選擇性層級圖"},"g11":{"photo":"db_workmanship_defect"},"g12":{"photo":"ir_thermography_hotspot"},"g14":{"photo":"cable_lug_crimp"},"g16":{"photo":"earth_braid_bonding","svg":"earthing_sys","svgLabel":"等電位接地與保護導體連續性原理圖"},"g18":{"photo":"ats_tc_witness","svg":"ats_power","svgLabel":"市電 / 後備發電機 ATS 自動切換原理圖"},"s10":{"photo":"high_ceiling_scaffold"},"t1":{"svg":"rcbo","svgLabel":"RCD 漏電電流向量和與間歇跳掣原理圖"},"t3":{"photo":"acb_drawout_uvr"},"t4":{"photo":"acb_drawout_uvr"},"t5":{"svg":"zs_loop","svgLabel":"接地故障環路阻抗 Zs = Ze + (R1+R2) 分解排查圖"},"t8":{"svg":"triplen","svgLabel":"三次諧波（Triplen Harmonics）中性線疊加過熱原理圖"},"t9":{"svg":"rcbo","svgLabel":"EV 直流漏電致 Type A RCD 磁飽和盲化原理圖"},"t10":{"photo":"ats_tc_witness","svg":"ats_power","svgLabel":"ATS 市電／發電機雙電源切換邏輯圖"},"t11":{"photo":"apfc_capacitor_harmonic","svg":"apfc_switch","svgLabel":"APFC 電容專用接觸器預充電阻切換原理圖"},"t12":{"photo":"apfc_capacitor_harmonic","svg":"detuned","svgLabel":"7% 抗諧波電抗器避開 5 次諧波共振頻率圖"},"t13":{"photo":"ir_thermography_hotspot"},"t14":{"svg":"em_light","svgLabel":"獨立式緊急照明電池老化與充電迴路圖"},"t15":{"photo":"fire_alarm_eol_fault","svg":"fs_loop","svgLabel":"傳統火警分區 EOL 終端電阻開路／短路監控原理圖"},"t16":{"photo":"fire_alarm_eol_fault","svg":"fs_loop","svgLabel":"火警分區迴路與對地故障（Earth Fault）監控圖"},"t17":{"svg":"breaker_hier","svgLabel":"斷路器過載與馬達啟動電流保護層級圖"},"t18":{"svg":"rcbo","svgLabel":"共用中性線（Borrowed Neutral）引致 RCBO 電流失衡圖"},"t19":{"svg":"ghosting","svgLabel":"LED 關掣微閃（電容耦合感應電壓 Ghosting）原理圖"}};
+  const FC_VISUAL_MAP = {"IR Test":{"photo":"ir_test_prep"},"RCD 30mA":{"svg":"rcbo","svgLabel":"RCD / RCBO 漏電斷路器跳脫原理圖"},"8 Major Revisions":{"photo":"bess_code26v"},"Disconnection Time":{"svg":"zs_loop","svgLabel":"接地故障環路阻抗 Zs 路徑圖"},"Safe Isolation":{"photo":"safe_isolation_loto","svg":"loto","svgLabel":"LOTO 與驗電三步曲流程圖"},"Emergency Lighting":{"photo":"exit_sign_em_light","svg":"em_light","svgLabel":"緊急照明後備架構圖"},"Lux Levels":{"photo":"exit_sign_em_light"},"Battery Margin":{"svg":"em_light","svgLabel":"中央電池緊急照明系統圖"},"FS251":{"svg":"fs_loop","svgLabel":"消防裝置火警迴路架構圖"},"EV Fire Safety":{"photo":"ev_fireman_switch"},"Fire-rated Cable":{"photo":"fire_rated_cable_fsi","svg":"fs_loop","svgLabel":"抗火電纜與火警迴路圖"},"Fire Stopping":{"photo":"fire_stopping_wall"},"Form 3b vs 4b":{"photo":"form3b_4b_msb","svg":"form3b_4b","svgLabel":"Form 3b vs Form 4b 結構圖"},"IP43":{"photo":"ip43_switchboard"},"Thermography":{"photo":"ir_thermography_hotspot"},"Torque & Lugs":{"photo":"cable_lug_crimp"},"Discrimination":{"svg":"breaker_hier","svgLabel":"ACB → MCCB → MCB 保護選擇性層級圖"},"RCD 跳掣排查":{"svg":"rcbo","svgLabel":"RCD 漏電電流向量和原理圖"},"ACB 唔合閘":{"photo":"acb_drawout_uvr"},"Neutral Overheating":{"svg":"triplen","svgLabel":"三次諧波中性線疊加原理圖"},"EV DC Leakage":{"svg":"rcbo","svgLabel":"EV 直流漏電致 Type A RCD 盲化原理圖"},"Fire Alarm Zone":{"photo":"fire_alarm_eol_fault","svg":"fs_loop","svgLabel":"火警分區 EOL 迴路圖"},"APFC Capacitor":{"photo":"apfc_capacitor_harmonic","svg":"detuned","svgLabel":"7% 電抗器抗諧波原理圖"},"IR Hotspot":{"photo":"ir_thermography_hotspot"},"Borrowed Neutral":{"svg":"rcbo","svgLabel":"共用中性線引致 RCBO 跳掣原理圖"}};
+
+  function getVisualEntryForItem(item, isCard) {
+    if (!item) return null;
+    if (isCard) {
+      return item.ref && FC_VISUAL_MAP[item.ref] ? FC_VISUAL_MAP[item.ref] : null;
+    }
+    return item.id && MCQ_VISUAL_MAP[item.id] ? MCQ_VISUAL_MAP[item.id] : null;
+  }
+
+  function renderScenarioVisualBlock(item, isCard) {
+    const map = getVisualEntryForItem(item, isCard);
+    if (!map) return '';
+    const photoKey = map.photo && SCENARIO_VISUALS[map.photo] && SCENARIO_VISUALS[map.photo].src ? map.photo : null;
+    const svgKey = map.svg && typeof GLOSSARY_SVGS !== 'undefined' && GLOSSARY_SVGS[map.svg] ? map.svg : null;
+    if (!photoKey && !svgKey) return '';
+
+    const hasBoth = Boolean(photoKey && svgKey);
+    const photoObj = photoKey ? SCENARIO_VISUALS[photoKey] : null;
+    const cardId = (isCard ? 'fcVis_' : 'qVis_') + (photoKey || svgKey);
+
+    const titleText = photoObj
+      ? ('📷 現場實景示意圖 · ' + photoObj.title)
+      : ('📐 線路／結構原理圖 · ' + (map.svgLabel || '工程示意圖'));
+
+    const tabsHtml = hasBoth ? `
+      <div class="visual-mode-tabs" role="tablist">
+        <button type="button" class="visual-mode-btn active" data-vis-switch="photo" data-vis-target="${escHtml(cardId)}">📷 實景圖</button>
+        <button type="button" class="visual-mode-btn" data-vis-switch="svg" data-vis-target="${escHtml(cardId)}">📐 原理圖</button>
+      </div>
+    ` : '';
+
+    const zoomBtnHtml = photoObj ? `
+      <button type="button" class="visual-zoom-btn" data-vis-zoom="${escHtml(photoKey)}">🔍 放大睇清</button>
+    ` : '';
+
+    const photoPaneHtml = photoObj ? `
+      <div class="visual-pane-photo" data-vis-pane="photo">
+        <div class="visual-img-wrap" data-vis-zoom="${escHtml(photoKey)}" title="點擊放大檢視高清標註圖">
+          <img src="${escHtml(photoObj.src)}" alt="${escHtml(photoObj.title)}" loading="lazy" decoding="async">
+        </div>
+        <div class="visual-card-foot">
+          ${escHtml(photoObj.caption)}<span class="visual-disclaimer">（教學模擬示意圖）</span>
+        </div>
+      </div>
+    ` : '';
+
+    const svgEntry = svgKey ? GLOSSARY_SVGS[svgKey] : null;
+    const svgMarkup = svgEntry ? (typeof svgEntry === 'string' ? svgEntry : (svgEntry.svg || '')) : '';
+    const svgCap = (svgEntry && svgEntry.cap) ? svgEntry.cap : (map.svgLabel || '離線 SVG 工程原理圖');
+    const svgPaneHtml = svgMarkup ? `
+      <div class="visual-pane-svg${photoObj ? ' hidden' : ''}" data-vis-pane="svg">
+        <div class="visual-svg-wrap">${svgMarkup}</div>
+        <div class="visual-card-foot">📐 ${escHtml(svgCap)}</div>
+      </div>
+    ` : '';
+
+    return `
+      <div class="visual-card" id="${escHtml(cardId)}">
+        <div class="visual-card-head">
+          <span class="visual-card-title">${escHtml(titleText)}</span>
+          <div class="visual-head-controls">
+            ${tabsHtml}
+            ${zoomBtnHtml}
+          </div>
+        </div>
+        ${photoPaneHtml}
+        ${svgPaneHtml}
+      </div>
+    `;
+  }
+
+  function openVisualLightbox(photoKey) {
+    const v = SCENARIO_VISUALS[photoKey];
+    if (!v || !v.src) return;
+    const modal = document.getElementById('visualLightboxModal');
+    const img = document.getElementById('lightboxImg');
+    const title = document.getElementById('lightboxTitle');
+    const cap = document.getElementById('lightboxCaption');
+    if (!modal || !img) return;
+    img.src = v.src;
+    img.alt = v.title;
+    if (title) title.textContent = '📷 ' + v.title;
+    if (cap) cap.textContent = v.caption;
+    modal.classList.remove('hidden');
+  }
+
+  // Delegated click handler for visual zoom & photo/SVG tab switcher (never flips flashcards!)
+  document.addEventListener('click', (e) => {
+    const swBtn = e.target.closest('[data-vis-switch]');
+    if (swBtn) {
+      e.stopPropagation();
+      const mode = swBtn.getAttribute('data-vis-switch');
+      const targetId = swBtn.getAttribute('data-vis-target');
+      const card = targetId ? document.getElementById(targetId) : swBtn.closest('.visual-card');
+      if (!card) return;
+      card.querySelectorAll('[data-vis-switch]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-vis-switch') === mode);
+      });
+      const pPane = card.querySelector('[data-vis-pane="photo"]');
+      const sPane = card.querySelector('[data-vis-pane="svg"]');
+      if (pPane) pPane.classList.toggle('hidden', mode !== 'photo');
+      if (sPane) sPane.classList.toggle('hidden', mode !== 'svg');
+      const zBtn = card.querySelector('.visual-zoom-btn');
+      if (zBtn) zBtn.classList.toggle('hidden', mode !== 'photo');
+      return;
+    }
+    const zoomEl = e.target.closest('[data-vis-zoom]');
+    if (zoomEl) {
+      e.stopPropagation();
+      openVisualLightbox(zoomEl.getAttribute('data-vis-zoom'));
+    }
+  });
+
+  const visualLightboxModalEl = document.getElementById('visualLightboxModal');
+  if (visualLightboxModalEl) {
+    const closeLbBtn = document.getElementById('closeLightboxBtn');
+    if (closeLbBtn) closeLbBtn.addEventListener('click', () => visualLightboxModalEl.classList.add('hidden'));
+    visualLightboxModalEl.addEventListener('click', (e) => {
+      if (e.target === visualLightboxModalEl) visualLightboxModalEl.classList.add('hidden');
+    });
+  }
 
 
   // Init (v10.2 Full Auto-Save Resume + Auto Cloud Sync)
