@@ -1963,6 +1963,24 @@
   .visual-zoom-btn:hover {
     background: rgba(56, 189, 248, 0.22);
   }
+  .visual-guide-btn {
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    background: rgba(245, 158, 11, 0.14);
+    color: var(--warn);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    touch-action: manipulation;
+    font-family: inherit;
+  }
+  .visual-guide-btn:hover {
+    background: rgba(245, 158, 11, 0.24);
+  }
+  #visualLightboxModal {
+    z-index: 65;
+  }
   .visual-img-wrap {
     position: relative;
     cursor: zoom-in;
@@ -2048,6 +2066,316 @@
       width: 98vw;
       padding: 12px;
     }
+  }
+
+
+  /* ===== v10.5 HK SUPPLY GUIDE (TRANSFORMER / STAR Y / SUBSTATION ARCHITECTURE) ===== */
+  .supply-guide-card {
+    --sg-canvas: #0b1220;
+    --sg-node: #111c32;
+    --sg-border: #334155;
+    --sg-fg: #f1f5f9;
+    --sg-muted: #94a3b8;
+    --sg-l1: #f59e0b;
+    --sg-l2: #cbd5e1;
+    --sg-l3: #94a3b8;
+    --sg-n: #60a5fa;
+    --sg-pe: #34d399;
+    --sg-red: #fb7185;
+    --sg-util: #38bdf8;
+    --sg-bldg: #fbbf24;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    max-width: 100%;
+    overflow: hidden;
+    text-align: left;
+  }
+  [data-theme="light"] .supply-guide-card {
+    --sg-canvas: #f8fafc;
+    --sg-node: #ffffff;
+    --sg-border: #94a3b8;
+    --sg-fg: #0f172a;
+    --sg-muted: #475569;
+    --sg-l1: #b45309;
+    --sg-l2: #1e293b;
+    --sg-l3: #64748b;
+    --sg-n: #1d4ed8;
+    --sg-pe: #15803d;
+    --sg-red: #dc2626;
+    --sg-util: #0284c7;
+    --sg-bldg: #d97706;
+  }
+  .sg-intro {
+    font-size: 12.2px;
+    color: var(--text-muted);
+    margin: 0 0 10px;
+    line-height: 1.5;
+  }
+  .sg-main-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sg-main-tab {
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    touch-action: manipulation;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+  .sg-main-tab:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .sg-main-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0b1120;
+  }
+  [data-theme="light"] .sg-main-tab.active {
+    color: #ffffff;
+  }
+  .sg-sub-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .sg-sub-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 11.6px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    touch-action: manipulation;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .sg-sub-btn:hover {
+    border-color: var(--accent);
+  }
+  .sg-sub-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .sg-photo-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .sg-photo-title {
+    font-size: 12.2px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .sg-photo-frame {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--sg-canvas);
+  }
+  .sg-photo-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: contain;
+    background: #0b1120;
+  }
+  .sg-compare-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  @media (min-width: 640px) {
+    .sg-compare-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .sg-compare-box {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.2px;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+  .sg-compare-box h4 {
+    margin: 0 0 5px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .sg-compare-box ul {
+    margin: 0;
+    padding-left: 16px;
+  }
+  .sg-compare-box li {
+    margin-bottom: 3px;
+  }
+  .sg-takeaway {
+    margin-top: 10px;
+    padding: 8px 11px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  [data-theme="light"] .sg-takeaway {
+    border-color: rgba(2, 132, 199, 0.32);
+  }
+  .sg-svg-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--sg-canvas);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+  }
+  .sg-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+  }
+  .sg-svg-star {
+    min-width: 520px;
+    max-width: 660px;
+  }
+  .sg-svg-arch {
+    min-width: 560px;
+    max-width: 680px;
+  }
+  .sg-node {
+    cursor: pointer;
+  }
+  .sg-node:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .sg-scroll-hint {
+    display: none;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin: 6px 0 0;
+    text-align: center;
+  }
+  @media (max-width: 560px) {
+    .sg-scroll-hint {
+      display: block;
+    }
+    .supply-guide-card {
+      padding: 11px;
+    }
+    .sg-main-tab {
+      font-size: 11.4px;
+      padding: 6px 9px;
+      white-space: normal;
+      flex: 1 1 auto;
+      text-align: center;
+    }
+    .sg-sub-btn {
+      font-size: 11px;
+      padding: 5px 8px;
+    }
+  }
+  .sg-caption {
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid var(--border);
+    font-size: 12.2px;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+  .sg-caption strong {
+    color: var(--text);
+  }
+  .sg-arch-detail {
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px 16px;
+    font-size: 12.2px;
+    line-height: 1.55;
+  }
+  @media (min-width: 600px) {
+    .sg-arch-detail {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .sg-arch-detail .sg-span-2 {
+    grid-column: 1 / -1;
+    color: var(--text-muted);
+  }
+  .sg-arch-lbl {
+    color: var(--text-muted);
+  }
+  .sg-arch-val {
+    color: var(--text);
+    font-weight: 700;
+  }
+  /* Modal wrapper */
+  .supply-guide-modal {
+    max-width: 780px !important;
+    width: 96vw !important;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 14px 16px !important;
+  }
+  #supplyGuideModalSlot .supply-guide-card {
+    border: none;
+    padding: 4px 0 0;
+    background: transparent;
+  }
+  .gloss-guide-btn-wrap {
+    margin-top: 10px;
+  }
+  .gloss-guide-btn {
+    width: 100%;
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    background: rgba(245, 158, 11, 0.14);
+    color: var(--warn);
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    touch-action: manipulation;
+    transition: background 0.15s ease, border-color 0.15s ease;
+    text-align: center;
+  }
+  .gloss-guide-btn:hover {
+    background: rgba(245, 158, 11, 0.24);
+    border-color: var(--warn);
   }
 
 </style>
@@ -2318,6 +2646,263 @@
           </tr>
         </tbody>
       </table>
+    </div>
+
+
+    <div class="section-title">⚡ 變壓器、星形接法 (Uo=220V) 與香港供電架構圖解</div>
+    <div id="supplyGuideCheatSlot">
+      <div class="supply-guide-card" id="hkSupplyGuideWidget">
+        <p class="sg-intro">一次過睇清獨立座地<strong>油浸式／乾式變壓器</strong>外型、<strong>星形接法（Star / Y）與星點直接接地</strong>（點解 Uo = 220V 而相間係 380V），同埋香港變壓站 → 總掣房 MSB/MET → 各層 DB 點劃分 <strong>Ze</strong> 同 <strong>R1 + R2</strong>。</p>
+
+        <div class="sg-main-tabs" role="tablist" aria-label="供電與變壓器互動圖解分頁">
+          <button type="button" class="sg-main-tab active" data-sg-tab="transformer" role="tab" aria-selected="true">🏭 油浸式 vs 乾式變壓器</button>
+          <button type="button" class="sg-main-tab" data-sg-tab="star" role="tab" aria-selected="false">⭐ 星形接法與星點接地 (Uo=220V)</button>
+          <button type="button" class="sg-main-tab" data-sg-tab="arch" role="tab" aria-selected="false">🏗️ 變壓站 → MSB/MET → DB 架構</button>
+        </div>
+
+        <!-- TAB 1: Oil-Immersed vs Dry-Type Transformer Photo -->
+        <div class="sg-panel" data-sg-panel="transformer">
+          <div class="sg-photo-bar">
+            <span class="sg-photo-title">11 kV / 380–220 V 獨立座地配電變壓器實景對比</span>
+            <button type="button" class="visual-zoom-btn" data-vis-zoom="transformer_comparison">🔍 放大睇清</button>
+          </div>
+          <div class="sg-photo-frame visual-img-wrap" data-vis-zoom="transformer_comparison" title="點擊放大檢視變壓器對比圖">
+            <img id="sgTransformerImg" src="" alt="油浸式與乾式環氧澆注變壓器對比圖" loading="lazy" decoding="async">
+          </div>
+          <div class="sg-compare-grid">
+            <div class="sg-compare-box">
+              <h4>油浸式變壓器（Oil-Immersed Transformer）</h4>
+              <ul>
+                <li>獨立座地重型鋼箱，內裝絕緣及冷卻用變壓器油</li>
+                <li>四周設有垂直<strong>散熱片（Cooling Radiator Fins）</strong>及頂部<strong>儲油枕（Conservator Tank）</strong></li>
+                <li>頂部裝有高／低壓陶瓷套管（HV / LV Bushings）</li>
+                <li>底部須設混凝土<strong>集油堤（Oil Containment Bund）</strong>防漏油</li>
+              </ul>
+            </div>
+            <div class="sg-compare-box">
+              <h4>乾式環氧澆注變壓器（Dry-Type Cast-Resin Transformer）</h4>
+              <ul>
+                <li>開放式室內機組，直接見到三個垂直<strong>環氧樹脂線圈（L1 / L2 / L3）</strong></li>
+                <li>線圈套於疊片鐵芯，頂部設銅製 LV 母線端子</li>
+                <li>靠<strong>空氣自然／強制散熱，無油箱</strong>，免做集油堤土木工程</li>
+                <li>香港現代大廈室內變壓站最常見</li>
+              </ul>
+            </div>
+          </div>
+          <div class="sg-takeaway">
+            <strong>重點：</strong>呢兩款都唔係「掣櫃（Switchboard）」——兩者都係獨立座地降壓機器（<strong>11 kV → 380 V / 220 V</strong>），通常由中電／港燈擁有並設於變壓站內。 <span class="visual-disclaimer">（教學模擬示意圖）</span>
+          </div>
+        </div>
+
+        <!-- TAB 2: Interactive 3-Mode Star (Y) Connection & Solidly Earthed Star Point -->
+        <div class="sg-panel hidden" data-sg-panel="star">
+          <div class="sg-sub-tabs" role="tablist" aria-label="星形接法檢視模式">
+            <button type="button" class="sg-sub-btn active" data-star-mode="l2e" role="tab" aria-selected="true">1. 相線對地 (Uo = 220 V)</button>
+            <button type="button" class="sg-sub-btn" data-star-mode="l2l" role="tab" aria-selected="false">2. 相間電壓 (U = 380 V)</button>
+            <button type="button" class="sg-sub-btn" data-star-mode="fault" role="tab" aria-selected="false">3. 接地故障迴路 (If = Uo / Zs)</button>
+          </div>
+          <div class="sg-svg-scroll">
+            <svg id="hkStarSvg" class="sg-svg sg-svg-star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" role="img" aria-label="三相星形接法次級線圈與星點直接接地示意圖">
+              <defs>
+                <marker id="arrSgFaultRed" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#ef4444"/>
+                </marker>
+                <marker id="arrSgFaultGreen" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#16a34a"/>
+                </marker>
+                <marker id="arrSgVmAmber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#f59e0b"/>
+                </marker>
+                <marker id="arrSgVmBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#0ea5e9"/>
+                </marker>
+              </defs>
+
+              <rect x="12" y="12" width="336" height="246" rx="10" fill="none" stroke="var(--sg-border)" stroke-width="1.5" stroke-dasharray="6,4"/>
+              <text x="26" y="33" font-size="12" font-weight="700" fill="var(--sg-muted)">Transformer Secondary (Star / Y — 3Φ 4-Wire)</text>
+
+              <path d="M160,104 A26,26 0 0,1 184,137" fill="none" stroke="var(--sg-border)" stroke-width="1.2" stroke-dasharray="3,2"/>
+              <text x="176" y="106" font-size="12" fill="var(--sg-muted)">120°</text>
+
+              <line x1="160" y1="128" x2="160" y2="96" stroke="var(--sg-l1)" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M160,96 C149,96 149,84 160,84 C149,84 149,72 160,72 C149,72 149,60 160,60" fill="none" stroke="var(--sg-l1)" stroke-width="3.4" stroke-linecap="round"/>
+              <line x1="160" y1="60" x2="160" y2="46" stroke="var(--sg-l1)" stroke-width="3.2"/>
+              <line x1="160" y1="46" x2="352" y2="46" stroke="var(--sg-l1)" stroke-width="3.2"/>
+              <circle cx="352" cy="46" r="4.5" fill="var(--sg-l1)"/>
+              <text x="364" y="51" font-size="13" font-weight="700" fill="var(--sg-l1)">L1 (Brown)</text>
+
+              <line x1="160" y1="128" x2="196" y2="148" stroke="var(--sg-l2)" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M196,148 C202,138 214,144 208,155 C214,144 226,151 220,162 C226,151 238,158 232,169" fill="none" stroke="var(--sg-l2)" stroke-width="3.4" stroke-linecap="round"/>
+              <line x1="232" y1="169" x2="262" y2="186" stroke="var(--sg-l2)" stroke-width="3.2"/>
+              <line x1="262" y1="186" x2="352" y2="186" stroke="var(--sg-l2)" stroke-width="3.2"/>
+              <circle cx="352" cy="186" r="4.5" fill="var(--sg-l2)"/>
+              <text x="364" y="191" font-size="13" font-weight="700" fill="var(--sg-fg)">L2 (Black)</text>
+
+              <line x1="160" y1="128" x2="124" y2="148" stroke="var(--sg-l3)" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M124,148 C118,138 106,144 112,155 C106,144 94,151 100,162 C94,151 82,158 88,169" fill="none" stroke="var(--sg-l3)" stroke-width="3.4" stroke-linecap="round"/>
+              <line x1="88" y1="169" x2="58" y2="186" stroke="var(--sg-l3)" stroke-width="3.2"/>
+              <circle cx="58" cy="186" r="4.5" fill="var(--sg-l3)"/>
+              <text x="26" y="210" font-size="12" font-weight="700" fill="var(--sg-muted)">L3 (Grey)</text>
+
+              <circle cx="160" cy="128" r="7.5" fill="var(--sg-n)" stroke="var(--sg-node)" stroke-width="2"/>
+              <text x="32" y="114" font-size="12" font-weight="700" fill="var(--sg-n)">Star Point</text>
+              <text x="32" y="130" font-size="12" font-weight="600" fill="var(--sg-muted)">(Neutral, 0 V)</text>
+              <line x1="112" y1="120" x2="151" y2="126" stroke="var(--sg-n)" stroke-width="1.4" stroke-dasharray="3,2"/>
+
+              <polyline points="160,128 242,128 242,118 352,118" fill="none" stroke="var(--sg-n)" stroke-width="3"/>
+              <circle cx="352" cy="118" r="4.5" fill="var(--sg-n)"/>
+              <text x="364" y="123" font-size="13" font-weight="700" fill="var(--sg-n)">N (Blue)</text>
+
+              <line x1="160" y1="135" x2="160" y2="210" stroke="var(--sg-pe)" stroke-width="3.6"/>
+              <text x="179" y="194" font-size="12" font-weight="700" fill="var(--sg-pe)">Solid Earth</text>
+              <text x="179" y="210" font-size="12" font-weight="600" fill="var(--sg-pe)">Link (0 V ref)</text>
+              <line x1="138" y1="216" x2="182" y2="216" stroke="var(--sg-pe)" stroke-width="3.2" stroke-linecap="round"/>
+              <line x1="145" y1="224" x2="175" y2="224" stroke="var(--sg-pe)" stroke-width="3" stroke-linecap="round"/>
+              <line x1="152" y1="232" x2="168" y2="232" stroke="var(--sg-pe)" stroke-width="2.6" stroke-linecap="round"/>
+              <text x="160" y="249" font-size="12" font-weight="700" fill="var(--sg-fg)" text-anchor="middle">Substation Earth Bar</text>
+
+              <g id="sgLayerL2e">
+                <line x1="464" y1="46" x2="464" y2="118" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="4,3" marker-start="url(#arrSgVmAmber)" marker-end="url(#arrSgVmAmber)"/>
+                <line x1="448" y1="46" x2="472" y2="46" stroke="#f59e0b" stroke-width="1.6"/>
+                <line x1="436" y1="118" x2="472" y2="118" stroke="#f59e0b" stroke-width="1.6"/>
+                <rect x="480" y="54" width="148" height="58" rx="8" fill="var(--sg-node)" stroke="#f59e0b" stroke-width="2"/>
+                <text x="554" y="77" font-size="14" font-weight="800" fill="var(--sg-bldg)" text-anchor="middle">Uo = 220 V</text>
+                <text x="554" y="96" font-size="12" font-weight="600" fill="var(--sg-fg)" text-anchor="middle">1 coil leg (L1 → N/E)</text>
+
+                <rect x="444" y="138" width="184" height="54" rx="8" fill="var(--sg-node)" stroke="var(--sg-border)" stroke-width="1.4"/>
+                <text x="536" y="160" font-size="12" font-weight="700" fill="var(--sg-fg)" text-anchor="middle">Why N ≈ Earth (0 V)?</text>
+                <text x="536" y="179" font-size="12" fill="var(--sg-muted)" text-anchor="middle">Star point bolted to Earth</text>
+              </g>
+
+              <g id="sgLayerL2l" class="hidden">
+                <line x1="464" y1="46" x2="464" y2="186" stroke="#0ea5e9" stroke-width="2.4" stroke-dasharray="5,3" marker-start="url(#arrSgVmBlue)" marker-end="url(#arrSgVmBlue)"/>
+                <line x1="448" y1="46" x2="472" y2="46" stroke="#0ea5e9" stroke-width="1.6"/>
+                <line x1="448" y1="186" x2="472" y2="186" stroke="#0ea5e9" stroke-width="1.6"/>
+                <rect x="480" y="84" width="148" height="66" rx="8" fill="var(--sg-node)" stroke="#0ea5e9" stroke-width="2"/>
+                <text x="554" y="109" font-size="14" font-weight="800" fill="var(--sg-util)" text-anchor="middle">U = 380 V</text>
+                <text x="554" y="128" font-size="12" font-weight="600" fill="var(--sg-fg)" text-anchor="middle">2 coils at 120° apart</text>
+                <text x="554" y="143" font-size="12" fill="var(--sg-muted)" text-anchor="middle">(220 V × √3 ≈ 380 V)</text>
+              </g>
+
+              <g id="sgLayerFault" class="hidden">
+                <line x1="448" y1="46" x2="496" y2="46" stroke="#ef4444" stroke-width="3.2" marker-end="url(#arrSgFaultRed)"/>
+                <rect x="500" y="26" width="128" height="86" rx="8" fill="var(--sg-node)" stroke="#ef4444" stroke-width="2"/>
+                <text x="564" y="49" font-size="13" font-weight="800" fill="var(--sg-red)" text-anchor="middle">Metal Casing</text>
+                <text x="564" y="68" font-size="12" font-weight="700" fill="var(--sg-fg)" text-anchor="middle">L1 touches case!</text>
+                <text x="564" y="86" font-size="12" fill="var(--sg-muted)" text-anchor="middle">If = 220 V / Zs</text>
+                <text x="564" y="103" font-size="12" font-weight="700" fill="var(--sg-red)" text-anchor="middle">Trips MCB / RCD</text>
+
+                <polyline points="564,112 564,226 186,226" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-dasharray="7,4" marker-end="url(#arrSgFaultGreen)"/>
+                <rect x="358" y="206" width="174" height="36" rx="6" fill="var(--sg-node)" stroke="#16a34a" stroke-width="1.5"/>
+                <text x="445" y="229" font-size="12" font-weight="700" fill="var(--sg-pe)" text-anchor="middle">← CPC (R2) + Ze Return</text>
+
+                <line x1="160" y1="210" x2="160" y2="140" stroke="#16a34a" stroke-width="3.4" stroke-dasharray="5,3" marker-end="url(#arrSgFaultGreen)"/>
+              </g>
+            </svg>
+          </div>
+          <p class="sg-scroll-hint">↔ 左右滑動檢視原尺寸圖解</p>
+          <div id="sgStarCaption" class="sg-caption">
+            <strong>相線對地（Uo = 220 V）：</strong>三組次級線圈各有一端並去同一個中心點，即<strong>星點（Star Point / 中性點 N）</strong>。用粗銅帶直接將星點鎖落變壓站接地銅排（<strong>0 V 參考電位</strong>），所以任何一條火線（L1 / L2 / L3）對 N 或對地都只跨過<strong>一組線圈</strong>，讀數係 <strong>220 V</strong>。
+          </div>
+        </div>
+
+        <!-- TAB 3: Interactive 4-Stage HK Substation -> MSB/MET -> Floor DB Architecture -->
+        <div class="sg-panel hidden" data-sg-panel="arch">
+          <div class="sg-sub-tabs" role="tablist" aria-label="供電架構分級">
+            <button type="button" class="sg-sub-btn" data-arch-stage="rmu" role="tab" aria-selected="false">1. 11 kV RMU</button>
+            <button type="button" class="sg-sub-btn active" data-arch-stage="tx" role="tab" aria-selected="true">2. 變壓器 (Dyn11)</button>
+            <button type="button" class="sg-sub-btn" data-arch-stage="msb" role="tab" aria-selected="false">3. MSB + MET</button>
+            <button type="button" class="sg-sub-btn" data-arch-stage="db" role="tab" aria-selected="false">4. 各層 DB → 最終電路</button>
+          </div>
+          <div class="sg-svg-scroll">
+            <svg id="hkArchSvg" class="sg-svg sg-svg-arch" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" role="img" aria-label="香港變壓站去到低壓總掣房及各層配電箱架構圖">
+              <defs>
+                <marker id="arrSgHv" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#ef4444"/>
+                </marker>
+                <marker id="arrSgLv" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#0ea5e9"/>
+                </marker>
+                <marker id="arrSgAmber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#f59e0b"/>
+                </marker>
+                <marker id="arrSgPe" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#16a34a"/>
+                </marker>
+              </defs>
+
+              <rect x="8" y="10" width="302" height="228" rx="10" fill="none" stroke="var(--sg-util)" stroke-width="1.6" stroke-dasharray="6,4"/>
+              <text x="159" y="30" font-size="12" font-weight="700" fill="var(--sg-util)" text-anchor="middle">CLP / HK Electric Substation (Ze)</text>
+
+              <rect x="370" y="10" width="302" height="228" rx="10" fill="none" stroke="var(--sg-bldg)" stroke-width="1.6" stroke-dasharray="6,4"/>
+              <text x="521" y="30" font-size="12" font-weight="700" fill="var(--sg-bldg)" text-anchor="middle">Building Installation (R1 + R2)</text>
+
+              <line x1="340" y1="6" x2="340" y2="244" stroke="var(--sg-fg)" stroke-width="2" stroke-dasharray="4,3" opacity="0.55"/>
+
+              <g id="sgNodeRmu" data-arch-node="rmu" class="sg-node" role="button" tabindex="0" aria-label="檢視 11 kV RMU 環網櫃">
+                <rect class="sg-node-rect" x="18" y="64" width="112" height="90" rx="8" fill="var(--sg-node)" stroke="var(--sg-border)" stroke-width="2"/>
+                <text x="74" y="86" font-size="12" font-weight="800" fill="var(--sg-fg)" text-anchor="middle">11 kV HV</text>
+                <text x="74" y="103" font-size="12" font-weight="800" fill="var(--sg-fg)" text-anchor="middle">Switchgear</text>
+                <text x="74" y="122" font-size="12" font-weight="600" fill="var(--sg-red)" text-anchor="middle">(RMU Panel)</text>
+                <text x="74" y="140" font-size="12" fill="var(--sg-muted)" text-anchor="middle">Switch / Isolate</text>
+              </g>
+
+              <line x1="130" y1="109" x2="162" y2="109" stroke="#ef4444" stroke-width="2.6" marker-end="url(#arrSgHv)"/>
+              <text x="147" y="98" font-size="12" font-weight="700" fill="var(--sg-red)" text-anchor="middle">11kV</text>
+
+              <g id="sgNodeTx" data-arch-node="tx" class="sg-node" role="button" tabindex="0" aria-label="檢視 11 kV / 380 V 變壓器">
+                <rect class="sg-node-rect" x="166" y="64" width="134" height="90" rx="8" fill="var(--sg-node)" stroke="var(--accent)" stroke-width="2.8"/>
+                <text x="233" y="86" font-size="12" font-weight="800" fill="var(--sg-fg)" text-anchor="middle">Transformer</text>
+                <text x="233" y="104" font-size="12" font-weight="700" fill="var(--sg-util)" text-anchor="middle">11kV → 380/220V</text>
+                <text x="233" y="122" font-size="12" fill="var(--sg-muted)" text-anchor="middle">Oil / Dry-Type</text>
+                <text x="233" y="140" font-size="12" font-weight="700" fill="var(--sg-pe)" text-anchor="middle">Star Pt Earthed ⏚</text>
+              </g>
+
+              <line x1="233" y1="154" x2="233" y2="184" stroke="var(--sg-pe)" stroke-width="2.6"/>
+              <circle cx="233" cy="186" r="4" fill="var(--sg-pe)"/>
+              <text x="168" y="191" font-size="12" font-weight="700" fill="var(--sg-pe)" text-anchor="middle">Substation Earth</text>
+
+              <line x1="300" y1="109" x2="376" y2="109" stroke="#0ea5e9" stroke-width="3" marker-end="url(#arrSgLv)"/>
+              <rect x="307" y="54" width="66" height="36" rx="5" fill="var(--sg-node)" stroke="var(--sg-util)" stroke-width="1"/>
+              <text x="340" y="69" font-size="12" font-weight="700" fill="var(--sg-util)" text-anchor="middle">LV Cable</text>
+              <text x="340" y="84" font-size="12" font-weight="600" fill="var(--sg-util)" text-anchor="middle">Busduct</text>
+
+              <polyline points="436,154 436,186 240,186" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-dasharray="6,3" marker-end="url(#arrSgPe)"/>
+              <rect x="276" y="191" width="128" height="19" rx="4" fill="var(--sg-node)"/>
+              <text x="340" y="205" font-size="12" font-weight="700" fill="var(--sg-pe)" text-anchor="middle">← Earth Return (Ze)</text>
+
+              <rect x="252" y="214" width="176" height="22" rx="5" fill="var(--sg-node)" stroke="var(--sg-border)" stroke-width="1.2"/>
+              <text x="340" y="229" font-size="12" font-weight="700" fill="var(--sg-fg)" text-anchor="middle">◀ Ze  |  Intake  |  R1+R2 ▶</text>
+
+              <g id="sgNodeMsb" data-arch-node="msb" class="sg-node" role="button" tabindex="0" aria-label="檢視 LV 總掣房 MSB 與 MET">
+                <rect class="sg-node-rect" x="380" y="64" width="120" height="90" rx="8" fill="var(--sg-node)" stroke="var(--sg-border)" stroke-width="2"/>
+                <text x="440" y="86" font-size="12" font-weight="800" fill="var(--sg-fg)" text-anchor="middle">LV Switchroom</text>
+                <text x="440" y="104" font-size="12" font-weight="700" fill="var(--sg-bldg)" text-anchor="middle">MSB (ACB/MCCB)</text>
+                <text x="440" y="122" font-size="12" font-weight="700" fill="var(--sg-pe)" text-anchor="middle">+ MET Earth Bar</text>
+                <text x="440" y="140" font-size="12" fill="var(--sg-muted)" text-anchor="middle">Measure Ze here</text>
+              </g>
+
+              <line x1="500" y1="109" x2="538" y2="109" stroke="#f59e0b" stroke-width="2.6" marker-end="url(#arrSgAmber)"/>
+              <text x="520" y="80" font-size="12" font-weight="700" fill="var(--sg-bldg)" text-anchor="middle">Sub-</text>
+              <text x="520" y="95" font-size="12" font-weight="700" fill="var(--sg-bldg)" text-anchor="middle">Mains</text>
+
+              <g id="sgNodeDb" data-arch-node="db" class="sg-node" role="button" tabindex="0" aria-label="檢視各層 DB 與最終電路">
+                <rect class="sg-node-rect" x="542" y="64" width="120" height="90" rx="8" fill="var(--sg-node)" stroke="var(--sg-border)" stroke-width="2"/>
+                <text x="602" y="86" font-size="12" font-weight="800" fill="var(--sg-fg)" text-anchor="middle">Floor DB</text>
+                <text x="602" y="104" font-size="12" font-weight="700" fill="var(--sg-bldg)" text-anchor="middle">MCB / RCBO</text>
+                <text x="602" y="122" font-size="12" fill="var(--sg-muted)" text-anchor="middle">→ Final Circuits</text>
+                <text x="602" y="140" font-size="12" fill="var(--sg-muted)" text-anchor="middle">Sockets / Lights</text>
+              </g>
+            </svg>
+          </div>
+          <p class="sg-scroll-hint">↔ 左右滑動檢視原尺寸圖解 · 點擊方格切換詳情</p>
+          <div class="sg-arch-detail">
+            <div><span class="sg-arch-lbl">擁有者與範圍（Owner &amp; Zone）：</span><span class="sg-arch-val" id="sgArchOwner">中電／港燈 CLP / HK Electric（供電局 · Ze）</span></div>
+            <div><span class="sg-arch-lbl">電壓（Voltage）：</span><span class="sg-arch-val" id="sgArchVolt">11 kV → 380 V / 220 V (Uo = 220 V)</span></div>
+            <div class="sg-span-2" id="sgArchRole">獨立座地油浸式或乾式變壓器（並非掣櫃 Switchboard）。次級線圈採星形接法（Dyn11），星點直接接地確立 Uo = 220 V 相線對地參考電位。</div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="section-title">🔧 實戰故障排查速查 (Troubleshooting Quick Flow)</div>
@@ -2623,6 +3208,18 @@
         <button type="button" class="secondary-btn" id="syncSaveEndpointBtn">儲存節點網址</button>
       </div>
     </details>
+  </div>
+</div>
+
+
+<!-- Interactive HK Supply Guide Modal (re-hosts #hkSupplyGuideWidget cleanly from Cheat Sheet) -->
+<div class="modal-backdrop hidden" id="supplyGuideModal" role="dialog" aria-modal="true" aria-labelledby="supplyGuideModalTitle">
+  <div class="modal supply-guide-modal">
+    <div class="gloss-modal-head">
+      <h3 id="supplyGuideModalTitle" style="margin:0;font-size:15px;">⚡ 變壓器 · 星形接法 (Uo=220V) · 香港供電架構</h3>
+      <button type="button" class="gloss-close-btn" id="closeSupplyGuideModalBtn" aria-label="關閉互動圖解">×</button>
+    </div>
+    <div id="supplyGuideModalSlot"></div>
   </div>
 </div>
 
@@ -5546,7 +6143,7 @@ ${renderSourceBlock(q)}
         if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
         let p = node.parentElement;
         while (p && p !== rootEl) {
-          if (skipTags.has(p.tagName) || p.classList.contains('gloss-term') || p.classList.contains('ctrlf-chip') || p.classList.contains('verbatim-box') || p.classList.contains('verified-badge') || p.classList.contains('unverified-badge') || p.classList.contains('visual-card')) {
+          if (skipTags.has(p.tagName) || p.classList.contains('gloss-term') || p.classList.contains('ctrlf-chip') || p.classList.contains('verbatim-box') || p.classList.contains('verified-badge') || p.classList.contains('unverified-badge') || p.classList.contains('visual-card') || p.classList.contains('supply-guide-card') || p.tagName.toLowerCase() === 'svg') {
             return NodeFilter.FILTER_REJECT;
           }
           p = p.parentElement;
@@ -5667,11 +6264,15 @@ ${renderSourceBlock(q)}
     document.getElementById('glossModalCat').textContent = item.cat;
     document.getElementById('glossModalDesc').textContent = item.desc;
     const svgBox = document.getElementById('glossModalSvg');
+    const sgTabMap = { zs: 'star', ze: 'arch', tns: 'arch', tt: 'arch' };
+    const sgBtnHtml = sgTabMap[id]
+      ? `<div class="gloss-guide-btn-wrap"><button type="button" class="gloss-guide-btn" data-open-supply-guide="${sgTabMap[id]}">⚡ 開啟互動圖解：變壓器 · 星形接地 (Uo=220V) · 供電架構</button></div>`
+      : '';
     if (item.diag && GLOSSARY_SVGS[item.diag]) {
       const d = GLOSSARY_SVGS[item.diag];
-      svgBox.innerHTML = `<div class="gloss-svg-wrap">${d.svg}<div class="gloss-svg-cap">${d.cap}</div></div>`;
+      svgBox.innerHTML = `<div class="gloss-svg-wrap">${d.svg}<div class="gloss-svg-cap">${d.cap}</div>${sgBtnHtml}</div>`;
     } else {
-      svgBox.innerHTML = '';
+      svgBox.innerHTML = sgBtnHtml;
     }
     renderGlossaryPhotoSlot(id);
     document.getElementById('glossaryModal').classList.remove('hidden');
@@ -5682,14 +6283,20 @@ ${renderSourceBlock(q)}
   }
 
   function closeAllModals() {
-    ['glossaryModal', 'resetModal', 'backupModal', 'shortcutsModal', 'syncModal', 'visualLightboxModal'].forEach(id => {
+    const lb = document.getElementById('visualLightboxModal');
+    if (lb && !lb.classList.contains('hidden')) {
+      lb.classList.add('hidden');
+      return;
+    }
+    if (typeof closeSupplyGuideModal === 'function') closeSupplyGuideModal();
+    ['glossaryModal', 'resetModal', 'backupModal', 'shortcutsModal', 'syncModal', 'supplyGuideModal', 'visualLightboxModal'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.classList.add('hidden');
     });
   }
 
   function isAnyModalOpen() {
-    return ['glossaryModal', 'resetModal', 'backupModal', 'shortcutsModal', 'syncModal', 'visualLightboxModal'].some(id => {
+    return ['glossaryModal', 'resetModal', 'backupModal', 'shortcutsModal', 'syncModal', 'supplyGuideModal', 'visualLightboxModal'].some(id => {
       const el = document.getElementById(id);
       return el && !el.classList.contains('hidden');
     });
@@ -5761,6 +6368,7 @@ ${renderSourceBlock(q)}
 
   function switchTab(tab, skipPersist) {
     activeTab = tab;
+    if (tab === 'cheatsheet' && typeof closeSupplyGuideModal === 'function') closeSupplyGuideModal();
     document.querySelectorAll('.tab-btn').forEach(b => {
       b.classList.toggle('active', b.getAttribute('data-tab') === tab);
     });
@@ -7202,10 +7810,10 @@ ${renderSourceBlock(q)}
 
 
   // ==================== v10.4 SCENARIO SITE VISUALS (20) + DEDICATED SVGS (6) + INLINE GLOSSARY SVGS ====================
-  const SCENARIO_VISUALS = {"bess_code26v":{"title":"BESS 電池儲能系統機房安全配置（EMSD CoP 2025 Code 26V）","caption":"即使 AC 總掣已斷開，DC 電池側依然帶電：須設 DC 警告牌、Class II 絕緣接頭、DC 過流保護、AC RCD、Code 11E 等電位接地排及 ≥ 1 m 散熱維修空間。","src":"img/v10/bess_code26v.webp"},"safe_isolation_loto":{"title":"LV 掣櫃安全隔離「驗電三步曲（Prove-Test-Prove）」與 LOTO","caption":"先關總掣並掛鎖掛牌（LOTO），再以 GS38 驗電筆執行：1) 驗電器驗證 → 2) 測相間／對地無電 → 3) 再次於驗電器覆核。","src":"img/v10/safe_isolation_loto.webp"},"ir_test_prep":{"title":"500V DC 絕緣電阻測試（IR Test）前準備與讀數（Code 21B(5)）","caption":"關總掣並拆走 LED 驅動器、調光器、SPD 等電子敏感元件，再以 500V DC 測試 LV 電路（最低合格值 ≥ 1.0 MΩ）。","src":"img/v10/ir_test_prep.webp"},"site_temp_supply":{"title":"地盤臨時電力供應標準配置（EMSD CoP 2025 Code 26K）","caption":"戶外／地盤須用防風雨 IP 級配電箱、30mA RCD 保護插座、裝甲電纜機械保護及有效接地極（Earth Electrode）。","src":"img/v10/site_temp_supply.webp"},"ev_fireman_switch":{"title":"停車場 EV 充電設施「消防員緊急截斷電源掣」（FSD CL 4/2020）","caption":"設於停車場出入口當眼無阻位置、紅箱配清晰標示牌，火警時供消防員一鍵切斷全部 EV 充電電源。","src":"img/v10/ev_fireman_switch.webp"},"fire_stopping_wall":{"title":"防火牆電纜穿孔封堵對比（未封堵 ❌ vs 合規防火填塞 ✅）","caption":"電纜穿過泵房／機房防火牆後必須以合資格防火泥／膨脹封堵料完全密封並貼上認證標牌，維持牆身耐火時效（FRP）。","src":"img/v10/fire_stopping_wall.webp"},"fire_rated_cable_fsi":{"title":"消防裝置紅色獨立電源與抗火電纜金屬支撐（FSD CoP / CL 3/2022）","caption":"消防配電箱與隔離掣須採醒目紅色並標明切勿關掣（獨立供電唔經一般 30mA RCD）；抗火電纜須用全金屬碼仔支撐並與普通灰線分隔。","src":"img/v10/fire_rated_cable_fsi.webp"},"exit_sign_em_light":{"title":"逃生通道出口指示牌與最少 2 盞緊急照明（FSD CoP / PPA/104）","caption":"轉角 EXIT 牌須長期亮著無遮擋；逃生空間設至少 2 盞緊急燈（失電 5 秒內達 ≥90% 照度、地板中點 ≥ 2 lux）。","src":"img/v10/exit_sign_em_light.webp"},"form3b_4b_msb":{"title":"LV 主掣櫃內部分隔比較：Form 3b vs Form 4b（IEC 61439-2）","caption":"兩者均分隔母線與斷路器；關鍵分別在於 Form 3b 出線端子共用同一端子室，而 Form 4b 每條出線端子各有獨立金屬封閉端子箱。","src":"img/v10/form3b_4b_msb.webp"},"ip43_switchboard":{"title":"室內 LV Switchboard「IP43」外殼防護等級圖解（IEC 60529）","caption":"第一位「4」防 \u003e1.0 mm 固體／金屬線進入；第二位「3」防垂直 60° 內噴水滴滲入（靠防滴頂蓋與百葉擋板）。","src":"img/v10/ip43_switchboard.webp"},"busbar_color_coding":{"title":"香港三相四線 LV 銅母線相色標準（ArchSD GS / EMSD CoP）","caption":"標準 IEC 相色由上至下：棕（L1）、黑（L2）、灰（L3）、藍（N）、黃綠（PE），配合承受 50 kA / 1s 短路力嘅絕緣支撐座及力矩標記。","src":"img/v10/busbar_color_coding.webp"},"db_workmanship_defect":{"title":"配電箱現場手工對比（不合格飛線露銅 ❌ vs ArchSD GS 合規 ✅）","caption":"嚴禁飛線凌亂、露銅過長及無護罩；合規手工須整齊理線入槽、每芯配號碼管（Ferrule）及加裝透明帶電母線防護罩。","src":"img/v10/db_workmanship_defect.webp"},"cable_lug_crimp":{"title":"大截面電纜鼻壓接對比（普通鉗夾鬆脫 ❌ vs 液壓六角壓接 ✅）","caption":"185mm² 電纜鼻須以規格液壓六角模壓接、套熱縮管並用扭力扳手上緊再劃扭力油漆標記，防止高阻發熱燒毀。","src":"img/v10/cable_lug_crimp.webp"},"earth_braid_bonding":{"title":"掣櫃活門與金屬線槽跨接接地銅辮（ArchSD GS / Code 11E）","caption":"油漆門鉸與線槽接駁片電阻高，須加裝軟身鍍錫銅辮跨接確保低阻等電位接地連續性。","src":"img/v10/earth_braid_bonding.webp"},"ats_tc_witness":{"title":"自動切換開關（ATS）模擬停電 T&C 見證測試（ArchSD GS Sec D3.1）","caption":"必須在工程監督見證下於 AUTO 模式模擬停電測試自動切換；任何失敗項須查因修復後重新見證測試至合格。","src":"img/v10/ats_tc_witness.webp"},"high_ceiling_scaffold":{"title":"8 米高大堂天花更換燈具：鋁質活動工作台／升降台（SOR GR.10(q)）","caption":"高於一般梯具安全作業高度須採用帶護欄及外伸支腳之合規工作台；審批 SOR 額外棚架費須先核對高度門檻與合約條款。","src":"img/v10/high_ceiling_scaffold.webp"},"ir_thermography_hotspot":{"title":"LV 掣櫃帶負荷紅外線熱成像掃描：L2 電纜頭嚴重熱點（ΔT \u003e 15°C）","caption":"發現 86.4°C 熱點絕不可帶電扭緊螺絲！須評估風險安排停電隔離、拆開清潔重新壓接上扭力，復電滿載後再複掃確認。","src":"img/v10/ir_thermography_hotspot.webp"},"acb_drawout_uvr":{"title":"抽屜式空氣斷路器（ACB）無法合閘／儲能排查要點","caption":"已儲能但唔合閘先查欠壓脫扣器（UVR）線圈電源、控制保險絲、聯鎖鑰匙與搖入定位（CONNECTED）；摩打無聲則先查儲能電源並可手動儲能應急。","src":"img/v10/acb_drawout_uvr.webp"},"fire_alarm_eol_fault":{"title":"傳統火警盤黃色「Zone Fault」開路故障與 EOL 終端電阻排查","caption":"表徵係黃燈非紅燈火警；隔離線路他錶量度呈 OL（∞ 開路），重點檢查斷線、鬆脫探測器底座或遺失 EOL 電阻。","src":"img/v10/fire_alarm_eol_fault.webp"},"apfc_capacitor_harmonic":{"title":"APFC 電容櫃：電容專用接觸器與 7% 抗諧波電抗器（Detuned Reactor）","caption":"串聯 7% 電抗器把諧振點拉低至 ~189Hz 以避開 5 次諧波（250Hz）共振，並配預充阻尼電容接觸器防湧流燒黏觸點。","src":"img/v10/apfc_capacitor_harmonic.webp"}};
+  const SCENARIO_VISUALS = {"bess_code26v":{"title":"BESS 電池儲能系統機房安全配置（EMSD CoP 2025 Code 26V）","caption":"即使 AC 總掣已斷開，DC 電池側依然帶電：須設 DC 警告牌、Class II 絕緣接頭、DC 過流保護、AC RCD、Code 11E 等電位接地排及 ≥ 1 m 散熱維修空間。","src":"img/v10/bess_code26v.webp"},"safe_isolation_loto":{"title":"LV 掣櫃安全隔離「驗電三步曲（Prove-Test-Prove）」與 LOTO","caption":"先關總掣並掛鎖掛牌（LOTO），再以 GS38 驗電筆執行：1) 驗電器驗證 → 2) 測相間／對地無電 → 3) 再次於驗電器覆核。","src":"img/v10/safe_isolation_loto.webp"},"ir_test_prep":{"title":"500V DC 絕緣電阻測試（IR Test）前準備與讀數（Code 21B(5)）","caption":"關總掣並拆走 LED 驅動器、調光器、SPD 等電子敏感元件，再以 500V DC 測試 LV 電路（最低合格值 ≥ 1.0 MΩ）。","src":"img/v10/ir_test_prep.webp"},"site_temp_supply":{"title":"地盤臨時電力供應標準配置（EMSD CoP 2025 Code 26K）","caption":"戶外／地盤須用防風雨 IP 級配電箱、30mA RCD 保護插座、裝甲電纜機械保護及有效接地極（Earth Electrode）。","src":"img/v10/site_temp_supply.webp"},"ev_fireman_switch":{"title":"停車場 EV 充電設施「消防員緊急截斷電源掣」（FSD CL 4/2020）","caption":"設於停車場出入口當眼無阻位置、紅箱配清晰標示牌，火警時供消防員一鍵切斷全部 EV 充電電源。","src":"img/v10/ev_fireman_switch.webp"},"fire_stopping_wall":{"title":"防火牆電纜穿孔封堵對比（未封堵 ❌ vs 合規防火填塞 ✅）","caption":"電纜穿過泵房／機房防火牆後必須以合資格防火泥／膨脹封堵料完全密封並貼上認證標牌，維持牆身耐火時效（FRP）。","src":"img/v10/fire_stopping_wall.webp"},"fire_rated_cable_fsi":{"title":"消防裝置紅色獨立電源與抗火電纜金屬支撐（FSD CoP / CL 3/2022）","caption":"消防配電箱與隔離掣須採醒目紅色並標明切勿關掣（獨立供電唔經一般 30mA RCD）；抗火電纜須用全金屬碼仔支撐並與普通灰線分隔。","src":"img/v10/fire_rated_cable_fsi.webp"},"exit_sign_em_light":{"title":"逃生通道出口指示牌與最少 2 盞緊急照明（FSD CoP / PPA/104）","caption":"轉角 EXIT 牌須長期亮著無遮擋；逃生空間設至少 2 盞緊急燈（失電 5 秒內達 ≥90% 照度、地板中點 ≥ 2 lux）。","src":"img/v10/exit_sign_em_light.webp"},"form3b_4b_msb":{"title":"LV 主掣櫃內部分隔比較：Form 3b vs Form 4b（IEC 61439-2）","caption":"兩者均分隔母線與斷路器；關鍵分別在於 Form 3b 出線端子共用同一端子室，而 Form 4b 每條出線端子各有獨立金屬封閉端子箱。","src":"img/v10/form3b_4b_msb.webp"},"ip43_switchboard":{"title":"室內 LV Switchboard「IP43」外殼防護等級圖解（IEC 60529）","caption":"第一位「4」防 \u003e1.0 mm 固體／金屬線進入；第二位「3」防垂直 60° 內噴水滴滲入（靠防滴頂蓋與百葉擋板）。","src":"img/v10/ip43_switchboard.webp"},"busbar_color_coding":{"title":"香港三相四線 LV 銅母線相色標準（ArchSD GS / EMSD CoP）","caption":"標準 IEC 相色由上至下：棕（L1）、黑（L2）、灰（L3）、藍（N）、黃綠（PE），配合承受 50 kA / 1s 短路力嘅絕緣支撐座及力矩標記。","src":"img/v10/busbar_color_coding.webp"},"db_workmanship_defect":{"title":"配電箱現場手工對比（不合格飛線露銅 ❌ vs ArchSD GS 合規 ✅）","caption":"嚴禁飛線凌亂、露銅過長及無護罩；合規手工須整齊理線入槽、每芯配號碼管（Ferrule）及加裝透明帶電母線防護罩。","src":"img/v10/db_workmanship_defect.webp"},"cable_lug_crimp":{"title":"大截面電纜鼻壓接對比（普通鉗夾鬆脫 ❌ vs 液壓六角壓接 ✅）","caption":"185mm² 電纜鼻須以規格液壓六角模壓接、套熱縮管並用扭力扳手上緊再劃扭力油漆標記，防止高阻發熱燒毀。","src":"img/v10/cable_lug_crimp.webp"},"earth_braid_bonding":{"title":"掣櫃活門與金屬線槽跨接接地銅辮（ArchSD GS / Code 11E）","caption":"油漆門鉸與線槽接駁片電阻高，須加裝軟身鍍錫銅辮跨接確保低阻等電位接地連續性。","src":"img/v10/earth_braid_bonding.webp"},"ats_tc_witness":{"title":"自動切換開關（ATS）模擬停電 T&C 見證測試（ArchSD GS Sec D3.1）","caption":"必須在工程監督見證下於 AUTO 模式模擬停電測試自動切換；任何失敗項須查因修復後重新見證測試至合格。","src":"img/v10/ats_tc_witness.webp"},"high_ceiling_scaffold":{"title":"8 米高大堂天花更換燈具：鋁質活動工作台／升降台（SOR GR.10(q)）","caption":"高於一般梯具安全作業高度須採用帶護欄及外伸支腳之合規工作台；審批 SOR 額外棚架費須先核對高度門檻與合約條款。","src":"img/v10/high_ceiling_scaffold.webp"},"ir_thermography_hotspot":{"title":"LV 掣櫃帶負荷紅外線熱成像掃描：L2 電纜頭嚴重熱點（ΔT \u003e 15°C）","caption":"發現 86.4°C 熱點絕不可帶電扭緊螺絲！須評估風險安排停電隔離、拆開清潔重新壓接上扭力，復電滿載後再複掃確認。","src":"img/v10/ir_thermography_hotspot.webp"},"acb_drawout_uvr":{"title":"抽屜式空氣斷路器（ACB）無法合閘／儲能排查要點","caption":"已儲能但唔合閘先查欠壓脫扣器（UVR）線圈電源、控制保險絲、聯鎖鑰匙與搖入定位（CONNECTED）；摩打無聲則先查儲能電源並可手動儲能應急。","src":"img/v10/acb_drawout_uvr.webp"},"fire_alarm_eol_fault":{"title":"傳統火警盤黃色「Zone Fault」開路故障與 EOL 終端電阻排查","caption":"表徵係黃燈非紅燈火警；隔離線路他錶量度呈 OL（∞ 開路），重點檢查斷線、鬆脫探測器底座或遺失 EOL 電阻。","src":"img/v10/fire_alarm_eol_fault.webp"},"apfc_capacitor_harmonic":{"title":"APFC 電容櫃：電容專用接觸器與 7% 抗諧波電抗器（Detuned Reactor）","caption":"串聯 7% 電抗器把諧振點拉低至 ~189Hz 以避開 5 次諧波（250Hz）共振，並配預充阻尼電容接觸器防湧流燒黏觸點。","src":"img/v10/apfc_capacitor_harmonic.webp"},"transformer_comparison":{"title":"11 kV / 380–220 V 獨立座地配電變壓器對比：油浸式 vs 乾式環氧澆注","caption":"左為油浸式（散熱片、儲油枕、陶瓷套管及集油堤）；右為乾式環氧澆注（三組紅色澆注線圈 L1/L2/L3、空氣散熱無油箱）。兩者皆非掣櫃，星點直接接地確立 Uo = 220 V。","src":"img/v10/transformer_comparison.webp"}};
   const SCENARIO_EXTRA_SVGS = {"disconn_time_11b":{"cap":"EMSD CoP 2025 Code 11B & 11I（HK 220V/380V, Uo=220V）：區分配電電路／\u003e32A（≤5s）、等電位區內 ≤32A 固定設備（≤0.4s，區外 ≤0.2s）、插座（≤30mA RCD）及 DB 等電位聯結（≤50 Zs/Uo 或 Code 11E）","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 226\" role=\"img\" aria-label=\"EMSD CoP 2025 Code 11B Disconnection Time Hierarchy\"\u003e\n      \u003cdefs\u003e\n        \u003cmarker id=\"arrD11B\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"\u003e\u003cpath d=\"M0,0 L8,4 L0,8 Z\" fill=\"#a78bfa\"/\u003e\u003c/marker\u003e\n        \u003cmarker id=\"arrD11G\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"\u003e\u003cpath d=\"M0,0 L8,4 L0,8 Z\" fill=\"#34d399\"/\u003e\u003c/marker\u003e\n        \u003cmarker id=\"arrD11A\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"\u003e\u003cpath d=\"M0,0 L8,4 L0,8 Z\" fill=\"#fbbf24\"/\u003e\u003c/marker\u003e\n      \u003c/defs\u003e\n      \u003crect x=\"2\" y=\"2\" width=\"556\" height=\"222\" rx=\"10\" fill=\"#0b1220\" stroke=\"#1e293b\"/\u003e\n      \u003cg font-family=\"system-ui,sans-serif\"\u003e\n        \u003ctext x=\"280\" y=\"20\" fill=\"#38bdf8\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\"\u003eEMSD CoP 2025 Code 11B &amp; 11I — 香港 220V/380V (Uo = 220V) TN 系統自動斷電時間分層\u003c/text\u003e\n\n        \u003c!-- Supply / MSB --\u003e\n        \u003crect x=\"14\" y=\"32\" width=\"118\" height=\"62\" rx=\"8\" fill=\"#111c32\" stroke=\"#38bdf8\" stroke-width=\"1.6\"/\u003e\n        \u003ctext x=\"73\" y=\"51\" fill=\"#38bdf8\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"800\"\u003e變壓器 / 主掣櫃 MSB\u003c/text\u003e\n        \u003ctext x=\"73\" y=\"66\" fill=\"#e2e8f0\" text-anchor=\"middle\" font-size=\"9.5\"\u003eUo = 220V (TN-S)\u003c/text\u003e\n        \u003ctext x=\"73\" y=\"81\" fill=\"#94a3b8\" text-anchor=\"middle\" font-size=\"8.8\"\u003e外部阻抗 Ze + MEB\u003c/text\u003e\n\n        \u003c!-- Distribution Circuit Arrow --\u003e\n        \u003cline x1=\"132\" y1=\"63\" x2=\"294\" y2=\"63\" stroke=\"#a78bfa\" stroke-width=\"2.6\" marker-end=\"url(#arrD11B)\"/\u003e\n        \u003crect x=\"146\" y=\"35\" width=\"136\" height=\"22\" rx=\"5\" fill=\"#231942\" stroke=\"#a78bfa\" stroke-width=\"1.2\"/\u003e\n        \u003ctext x=\"214\" y=\"50\" fill=\"#ddd6fe\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"800\"\u003e配電電路 Distribution ≤ 5s\u003c/text\u003e\n        \u003ctext x=\"214\" y=\"79\" fill=\"#c4b5fd\" text-anchor=\"middle\" font-size=\"8.5\"\u003eCode 11B(b)(v) &amp; Table 11(10)–(12)\u003c/text\u003e\n\n        \u003c!-- Sub-DB --\u003e\n        \u003crect x=\"298\" y=\"32\" width=\"248\" height=\"62\" rx=\"8\" fill=\"#172033\" stroke=\"#a78bfa\" stroke-width=\"1.6\"/\u003e\n        \u003ctext x=\"422\" y=\"50\" fill=\"#e9d5ff\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"800\"\u003e分層配電箱 DB（同時供插座＋固定設備）\u003c/text\u003e\n        \u003ctext x=\"422\" y=\"65\" fill=\"#cbd5e1\" text-anchor=\"middle\" font-size=\"8.8\"\u003eDB 至主等電位聯結保護導體阻抗 ≤ 50·Zs/Uo Ω\u003c/text\u003e\n        \u003ctext x=\"422\" y=\"80\" fill=\"#94a3b8\" text-anchor=\"middle\" font-size=\"8.5\"\u003e或按 Code 11E 於 DB 設等電位聯結（Code 11B(b)(v)）\u003c/text\u003e\n\n        \u003c!-- 3 Branch Arrows down from DB --\u003e\n        \u003cpath d=\"M350,94 L350,108 L98,108 L98,120\" fill=\"none\" stroke=\"#34d399\" stroke-width=\"2\" marker-end=\"url(#arrD11G)\"/\u003e\n        \u003cline x1=\"280\" y1=\"108\" x2=\"280\" y2=\"120\" stroke=\"#fbbf24\" stroke-width=\"2\" marker-end=\"url(#arrD11A)\"/\u003e\n        \u003cpath d=\"M350,108 L462,108 L462,120\" fill=\"none\" stroke=\"#a78bfa\" stroke-width=\"2\" marker-end=\"url(#arrD11B)\"/\u003e\n\n        \u003c!-- Branch 1: Socket Outlets --\u003e\n        \u003crect x=\"14\" y=\"123\" width=\"168\" height=\"68\" rx=\"8\" fill=\"#0d261f\" stroke=\"#34d399\" stroke-width=\"1.5\"/\u003e\n        \u003ctext x=\"98\" y=\"140\" fill=\"#34d399\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"800\"\u003e1. 插座最終電路\u003c/text\u003e\n        \u003ctext x=\"98\" y=\"156\" fill=\"#ecfdf5\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"800\"\u003e強制 ≤ 30mA RCD\u003c/text\u003e\n        \u003ctext x=\"98\" y=\"170\" fill=\"#a7f3d0\" text-anchor=\"middle\" font-size=\"8.8\"\u003e≤ 0.4s 斷電（Code 11B(b)(i)）\u003c/text\u003e\n        \u003ctext x=\"98\" y=\"183\" fill=\"#94a3b8\" text-anchor=\"middle\" font-size=\"8.2\"\u003e保障人身手握電器防觸電\u003c/text\u003e\n\n        \u003c!-- Branch 2: Fixed Equipment \u003c=32A --\u003e\n        \u003crect x=\"194\" y=\"123\" width=\"172\" height=\"68\" rx=\"8\" fill=\"#271d0c\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/\u003e\n        \u003ctext x=\"280\" y=\"140\" fill=\"#fbbf24\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"800\"\u003e2. 固定設備最終電路 (≤ 32A)\u003c/text\u003e\n        \u003ctext x=\"280\" y=\"156\" fill=\"#fef3c7\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"800\"\u003e等電位區內：≤ 0.4s\u003c/text\u003e\n        \u003ctext x=\"280\" y=\"170\" fill=\"#fde68a\" text-anchor=\"middle\" font-size=\"8.8\"\u003eCode 11B(b)(ii)（非 5 秒！）\u003c/text\u003e\n        \u003ctext x=\"280\" y=\"183\" fill=\"#cbd5e1\" text-anchor=\"middle\" font-size=\"8.2\"\u003e等電位區外：≤ 0.2s（11B(b)(iii)）\u003c/text\u003e\n\n        \u003c!-- Branch 3: \u003e32A / Distribution / Essential --\u003e\n        \u003crect x=\"378\" y=\"123\" width=\"168\" height=\"68\" rx=\"8\" fill=\"#1e1633\" stroke=\"#a78bfa\" stroke-width=\"1.5\"/\u003e\n        \u003ctext x=\"462\" y=\"140\" fill=\"#c4b5fd\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"800\"\u003e3. &gt; 32A／配電／重要電路\u003c/text\u003e\n        \u003ctext x=\"462\" y=\"156\" fill=\"#f5f3ff\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"800\"\u003e允許斷電：≤ 5s\u003c/text\u003e\n        \u003ctext x=\"462\" y=\"170\" fill=\"#ddd6fe\" text-anchor=\"middle\" font-size=\"8.8\"\u003eCode 11B(b) Note 1\u003c/text\u003e\n        \u003ctext x=\"462\" y=\"183\" fill=\"#cbd5e1\" text-anchor=\"middle\" font-size=\"8.2\"\u003e含 Cat 3／非公眾重要／維生設備\u003c/text\u003e\n\n        \u003c!-- Formula bar --\u003e\n        \u003crect x=\"14\" y=\"198\" width=\"532\" height=\"20\" rx=\"5\" fill=\"#111c32\" stroke=\"#334155\"/\u003e\n        \u003ctext x=\"280\" y=\"212\" fill=\"#f1f5f9\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\"\u003eZs = Ze + (R1 + R2)　｜　故障電流 If = Uo / Zs (Uo = 220V)　｜　實測 Zs 須 ≤ Table 11(8)–(12) 上限\u003c/text\u003e\n      \u003c/g\u003e\n    \u003c/svg\u003e"},"rcd_test_points":{"cap":"30mA RCD（IΔn = 30mA）三點法定測試準則：0.5×IΔn (15mA) 不可跳、1×IΔn (30mA) ≤300ms、5×IΔn (150mA) ≤40ms","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 162\" role=\"img\" aria-label=\"30mA RCD Three Test Points\"\u003e\n      \u003crect x=\"2\" y=\"2\" width=\"536\" height=\"158\" rx=\"10\" fill=\"#0b1220\" stroke=\"#1e293b\"/\u003e\n      \u003cg font-family=\"system-ui,sans-serif\"\u003e\n        \u003ctext x=\"270\" y=\"22\" fill=\"#38bdf8\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\"\u003e30mA RCD（IEC 61008 / 61009）三點測試合格準則\u003c/text\u003e\n\n        \u003crect x=\"16\" y=\"34\" width=\"160\" height=\"94\" rx=\"8\" fill=\"#111c32\" stroke=\"#64748b\" stroke-width=\"1.6\"/\u003e\n        \u003ctext x=\"96\" y=\"54\" fill=\"#94a3b8\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\"\u003e0.5 × IΔn 測試\u003c/text\u003e\n        \u003ctext x=\"96\" y=\"76\" fill=\"#e2e8f0\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\"\u003e15 mA\u003c/text\u003e\n        \u003crect x=\"34\" y=\"86\" width=\"124\" height=\"20\" rx=\"5\" fill=\"#1e293b\" stroke=\"#94a3b8\"/\u003e\n        \u003ctext x=\"96\" y=\"100\" fill=\"#f8fafc\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"800\"\u003e不可跳掣 (No Trip)\u003c/text\u003e\n        \u003ctext x=\"96\" y=\"120\" fill=\"#94a3b8\" text-anchor=\"middle\" font-size=\"8.5\"\u003e防止正常背景漏電誤跳\u003c/text\u003e\n\n        \u003crect x=\"190\" y=\"34\" width=\"160\" height=\"94\" rx=\"8\" fill=\"#0d261f\" stroke=\"#34d399\" stroke-width=\"1.8\"/\u003e\n        \u003ctext x=\"270\" y=\"54\" fill=\"#6ee7b7\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\"\u003e1 × IΔn 額定測試\u003c/text\u003e\n        \u003ctext x=\"270\" y=\"76\" fill=\"#34d399\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\"\u003e30 mA\u003c/text\u003e\n        \u003crect x=\"208\" y=\"86\" width=\"124\" height=\"20\" rx=\"5\" fill=\"#064e3b\" stroke=\"#34d399\"/\u003e\n        \u003ctext x=\"270\" y=\"100\" fill=\"#ecfdf5\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"800\"\u003e必須 ≤ 300 ms 跳掣\u003c/text\u003e\n        \u003ctext x=\"270\" y=\"120\" fill=\"#a7f3d0\" text-anchor=\"middle\" font-size=\"8.5\"\u003eCOP_E_2025 p.168 基本要求\u003c/text\u003e\n\n        \u003crect x=\"364\" y=\"34\" width=\"160\" height=\"94\" rx=\"8\" fill=\"#2b1623\" stroke=\"#fb7185\" stroke-width=\"1.8\"/\u003e\n        \u003ctext x=\"444\" y=\"54\" fill=\"#fda4af\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\"\u003e5 × IΔn 速斷測試\u003c/text\u003e\n        \u003ctext x=\"444\" y=\"76\" fill=\"#fb7185\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\"\u003e150 mA\u003c/text\u003e\n        \u003crect x=\"382\" y=\"86\" width=\"124\" height=\"20\" rx=\"5\" fill=\"#4c0519\" stroke=\"#fb7185\"/\u003e\n        \u003ctext x=\"444\" y=\"100\" fill=\"#fff1f2\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"800\"\u003e必須 ≤ 40 ms 跳掣\u003c/text\u003e\n        \u003ctext x=\"444\" y=\"120\" fill=\"#fecdd3\" text-anchor=\"middle\" font-size=\"8.5\"\u003eArchSD TCP-EE-2022 附加保護\u003c/text\u003e\n\n        \u003ctext x=\"270\" y=\"148\" fill=\"#cbd5e1\" text-anchor=\"middle\" font-size=\"9.2\" font-weight=\"700\"\u003e須覆蓋 0° 及 180° 相角並按「T」測試掣核實機械動作；RCD 只屬附加保護，不可取代基本防護\u003c/text\u003e\n      \u003c/g\u003e\n    \u003c/svg\u003e"},"polarity_switch":{"cap":"極性測試（Polarity Test）：單極開關必須接於火線（Line）；錯斷中性線（Neutral）會令燈座關掣後仍帶 220V 危險電壓","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 172\" role=\"img\" aria-label=\"Single-pole Switch Polarity Wrong vs Correct\"\u003e\n      \u003crect x=\"2\" y=\"2\" width=\"536\" height=\"168\" rx=\"10\" fill=\"#0b1220\" stroke=\"#1e293b\"/\u003e\n      \u003cg font-family=\"system-ui,sans-serif\"\u003e\n        \u003c!-- Left: WRONG --\u003e\n        \u003crect x=\"14\" y=\"14\" width=\"250\" height=\"144\" rx=\"8\" fill=\"#231019\" stroke=\"#fb7185\" stroke-width=\"1.6\"/\u003e\n        \u003ctext x=\"139\" y=\"33\" fill=\"#fb7185\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"800\"\u003e❌ 不合格：單極掣錯斷中性線 (N)\u003c/text\u003e\n        \u003cline x1=\"28\" y1=\"62\" x2=\"210\" y2=\"62\" stroke=\"#b45309\" stroke-width=\"3\"/\u003e\n        \u003ctext x=\"74\" y=\"54\" fill=\"#fbbf24\" font-size=\"9\" font-weight=\"700\"\u003eL 火線（棕 220V 長通！）\u003c/text\u003e\n        \u003ccircle cx=\"224\" cy=\"84\" r=\"18\" fill=\"#450a0a\" stroke=\"#fb7185\" stroke-width=\"2\"/\u003e\n        \u003ctext x=\"224\" y=\"81\" fill=\"#fecaca\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"800\"\u003e燈座\u003c/text\u003e\n        \u003ctext x=\"224\" y=\"93\" fill=\"#fb7185\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"800\"\u003e⚡220V\u003c/text\u003e\n        \u003cline x1=\"210\" y1=\"62\" x2=\"224\" y2=\"66\" stroke=\"#b45309\" stroke-width=\"3\"/\u003e\n        \u003cline x1=\"224\" y1=\"102\" x2=\"224\" y2=\"112\" stroke=\"#38bdf8\" stroke-width=\"3\"/\u003e\n        \u003cline x1=\"224\" y1=\"112\" x2=\"145\" y2=\"112\" stroke=\"#38bdf8\" stroke-width=\"3\"/\u003e\n        \u003cline x1=\"145\" y1=\"112\" x2=\"112\" y2=\"98\" stroke=\"#fb7185\" stroke-width=\"2.6\"/\u003e\n        \u003ccircle cx=\"145\" cy=\"112\" r=\"3\" fill=\"#38bdf8\"/\u003e\u003ccircle cx=\"105\" cy=\"112\" r=\"3\" fill=\"#38bdf8\"/\u003e\n        \u003cline x1=\"105\" y1=\"112\" x2=\"28\" y2=\"112\" stroke=\"#38bdf8\" stroke-width=\"3\"/\u003e\n        \u003ctext x=\"125\" y=\"128\" fill=\"#fda4af\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\"\u003e開關 (OFF) 錯裝喺 N 線\u003c/text\u003e\n        \u003ctext x=\"139\" y=\"147\" fill=\"#fecdd3\" text-anchor=\"middle\" font-size=\"9.2\" font-weight=\"800\"\u003e關掣後燈頭依然帶電 → 換膽觸電致命！\u003c/text\u003e\n\n        \u003c!-- Right: CORRECT --\u003e\n        \u003crect x=\"276\" y=\"14\" width=\"250\" height=\"144\" rx=\"8\" fill=\"#0d261f\" stroke=\"#34d399\" stroke-width=\"1.6\"/\u003e\n        \u003ctext x=\"401\" y=\"33\" fill=\"#34d399\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"800\"\u003e✅ 合格：單極掣正確切斷火線 (L)\u003c/text\u003e\n        \u003cline x1=\"290\" y1=\"62\" x2=\"365\" y2=\"62\" stroke=\"#b45309\" stroke-width=\"3\"/\u003e\n        \u003cline x1=\"365\" y1=\"62\" x2=\"398\" y2=\"48\" stroke=\"#34d399\" stroke-width=\"2.6\"/\u003e\n        \u003ccircle cx=\"365\" cy=\"62\" r=\"3\" fill=\"#fbbf24\"/\u003e\u003ccircle cx=\"405\" cy=\"62\" r=\"3\" fill=\"#94a3b8\"/\u003e\n        \u003cline x1=\"405\" y1=\"62\" x2=\"486\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"2.6\" stroke-dasharray=\"5,3\"/\u003e\n        \u003ctext x=\"385\" y=\"78\" fill=\"#6ee7b7\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\"\u003e單極掣 (OFF) 切斷 L 火線\u003c/text\u003e\n        \u003ccircle cx=\"486\" cy=\"86\" r=\"18\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/\u003e\n        \u003ctext x=\"486\" y=\"83\" fill=\"#d1fae5\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"800\"\u003e燈座\u003c/text\u003e\n        \u003ctext x=\"486\" y=\"95\" fill=\"#34d399\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"800\"\u003e✓ 0V\u003c/text\u003e\n        \u003cline x1=\"486\" y1=\"104\" x2=\"486\" y2=\"112\" stroke=\"#38bdf8\" stroke-width=\"3\"/\u003e\n        \u003cline x1=\"486\" y1=\"112\" x2=\"290\" y2=\"112\" stroke=\"#38bdf8\" stroke-width=\"3\"/\u003e\n        \u003ctext x=\"385\" y=\"128\" fill=\"#93c5fd\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\"\u003eN 中性線（藍）直通無中斷\u003c/text\u003e\n        \u003ctext x=\"401\" y=\"147\" fill=\"#a7f3d0\" text-anchor=\"middle\" font-size=\"9.2\" font-weight=\"800\"\u003e關掣後燈頭完全無電 → 符合極性測試\u003c/text\u003e\n      \u003c/g\u003e\n    \u003c/svg\u003e"},"ev_dc_blinding":{"cap":"EV 充電直流漏電風險：≥6mA 平滑直流會令普通 Type A RCD 磁芯飽和「盲化」失效，必須配 Type B RCD 或內置 6mA RDC-DD (IEC 62955) + Type A","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 172\" role=\"img\" aria-label=\"EV Smooth DC Leakage Type A Blinding vs Type B and RDC-DD\"\u003e\n      \u003crect x=\"2\" y=\"2\" width=\"536\" height=\"168\" rx=\"10\" fill=\"#0b1220\" stroke=\"#1e293b\"/\u003e\n      \u003cg font-family=\"system-ui,sans-serif\"\u003e\n        \u003c!-- Left: Dangerous --\u003e\n        \u003crect x=\"14\" y=\"14\" width=\"250\" height=\"144\" rx=\"8\" fill=\"#231019\" stroke=\"#fb7185\" stroke-width=\"1.6\"/\u003e\n        \u003ctext x=\"139\" y=\"33\" fill=\"#fb7185\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"800\"\u003e❌ 危險：EV 淨配普通 Type A RCD\u003c/text\u003e\n        \u003crect x=\"28\" y=\"45\" width=\"96\" height=\"36\" rx=\"6\" fill=\"#3b1122\" stroke=\"#fb7185\"/\u003e\n        \u003ctext x=\"76\" y=\"60\" fill=\"#fecdd3\" text-anchor=\"middle\" font-size=\"9.2\" font-weight=\"700\"\u003eEV 充電故障\u003c/text\u003e\n        \u003ctext x=\"76\" y=\"73\" fill=\"#fb7185\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"800\"\u003e≥ 6mA 平滑 DC\u003c/text\u003e\n        \u003ctext x=\"139\" y=\"67\" fill=\"#fb7185\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\"\u003e→\u003c/text\u003e\n        \u003crect x=\"154\" y=\"45\" width=\"98\" height=\"36\" rx=\"6\" fill=\"#450a0a\" stroke=\"#f59e0b\"/\u003e\n        \u003ctext x=\"203\" y=\"60\" fill=\"#fde68a\" text-anchor=\"middle\" font-size=\"9.2\" font-weight=\"800\"\u003eType A 鐵芯\u003c/text\u003e\n        \u003ctext x=\"203\" y=\"73\" fill=\"#fb7185\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"800\"\u003e磁飽和盲化！\u003c/text\u003e\n        \u003crect x=\"28\" y=\"92\" width=\"224\" height=\"54\" rx=\"6\" fill=\"#180a10\" stroke=\"#7f1d1d\"/\u003e\n        \u003ctext x=\"140\" y=\"109\" fill=\"#fda4af\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"800\"\u003e後果：RCD 盲化 (Blinding)\u003c/text\u003e\n        \u003ctext x=\"140\" y=\"124\" fill=\"#e2e8f0\" text-anchor=\"middle\" font-size=\"8.8\"\u003e即使隨後發生致命 AC 觸電漏電，\u003c/text\u003e\n        \u003ctext x=\"140\" y=\"138\" fill=\"#fb7185\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"700\"\u003eType A 亦可能完全唔跳掣！\u003c/text\u003e\n\n        \u003c!-- Right: Compliant --\u003e\n        \u003crect x=\"276\" y=\"14\" width=\"250\" height=\"144\" rx=\"8\" fill=\"#0d261f\" stroke=\"#34d399\" stroke-width=\"1.6\"/\u003e\n        \u003ctext x=\"401\" y=\"33\" fill=\"#34d399\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"800\"\u003e✅ 合規防護（兩種方案擇一）\u003c/text\u003e\n        \u003crect x=\"290\" y=\"44\" width=\"222\" height=\"42\" rx=\"6\" fill=\"#064e3b\" stroke=\"#34d399\"/\u003e\n        \u003ctext x=\"401\" y=\"60\" fill=\"#ecfdf5\" text-anchor=\"middle\" font-size=\"9.8\" font-weight=\"800\"\u003e方案 1：每路獨立 Type B RCD\u003c/text\u003e\n        \u003ctext x=\"401\" y=\"76\" fill=\"#a7f3d0\" text-anchor=\"middle\" font-size=\"8.6\"\u003e同時偵測 AC + 脈動 DC + 平滑 DC 漏電\u003c/text\u003e\n        \u003crect x=\"290\" y=\"94\" width=\"222\" height=\"42\" rx=\"6\" fill=\"#102a43\" stroke=\"#38bdf8\"/\u003e\n        \u003ctext x=\"401\" y=\"110\" fill=\"#e0f2fe\" text-anchor=\"middle\" font-size=\"9.6\" font-weight=\"800\"\u003e方案 2：6mA RDC-DD + Type A RCD\u003c/text\u003e\n        \u003ctext x=\"401\" y=\"126\" fill=\"#bae6fd\" text-anchor=\"middle\" font-size=\"8.6\"\u003e充電樁內置 IEC 62955 ≥6mA DC 切斷\u003c/text\u003e\n        \u003ctext x=\"401\" y=\"150\" fill=\"#fde68a\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"700\"\u003e⚠ 嚴禁喺 EV 充電電路使用普通 Type AC RCD\u003c/text\u003e\n      \u003c/g\u003e\n    \u003c/svg\u003e"},"star_delta_trip":{"cap":"星三角（Star-Delta）轉接瞬間跳掣排查：Timer 時間過短未起足轉速、Delta 相序接錯、機械/電氣聯鎖失效引致接觸器重疊拉弧","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 168\" role=\"img\" aria-label=\"Star-Delta Transition Trip Diagnostics\"\u003e\n      \u003cdefs\u003e\n        \u003cmarker id=\"arrSdC\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"\u003e\u003cpath d=\"M0,0 L8,4 L0,8 Z\" fill=\"#38bdf8\"/\u003e\u003c/marker\u003e\n        \u003cmarker id=\"arrSdA\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"\u003e\u003cpath d=\"M0,0 L8,4 L0,8 Z\" fill=\"#f59e0b\"/\u003e\u003c/marker\u003e\n      \u003c/defs\u003e\n      \u003crect x=\"2\" y=\"2\" width=\"536\" height=\"164\" rx=\"10\" fill=\"#0b1220\" stroke=\"#1e293b\"/\u003e\n      \u003cg font-family=\"system-ui,sans-serif\"\u003e\n        \u003ctext x=\"270\" y=\"22\" fill=\"#38bdf8\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\"\u003e星三角（Star-Delta）水泵啟動切換瞬間跳掣排查\u003c/text\u003e\n\n        \u003crect x=\"14\" y=\"36\" width=\"144\" height=\"90\" rx=\"8\" fill=\"#111c32\" stroke=\"#38bdf8\" stroke-width=\"1.6\"/\u003e\n        \u003ctext x=\"86\" y=\"55\" fill=\"#38bdf8\" text-anchor=\"middle\" font-size=\"10.2\" font-weight=\"800\"\u003e1. 星形啟動 (Star Y)\u003c/text\u003e\n        \u003ctext x=\"86\" y=\"72\" fill=\"#e2e8f0\" text-anchor=\"middle\" font-size=\"9\"\u003eKM_Main + KM_Star 吸合\u003c/text\u003e\n        \u003ctext x=\"86\" y=\"88\" fill=\"#93c5fd\" text-anchor=\"middle\" font-size=\"8.8\"\u003e繞組電壓降為 1/√3\u003c/text\u003e\n        \u003ctext x=\"86\" y=\"103\" fill=\"#94a3b8\" text-anchor=\"middle\" font-size=\"8.5\"\u003e起動電流降為 1/3\u003c/text\u003e\n        \u003ctext x=\"86\" y=\"118\" fill=\"#cbd5e1\" text-anchor=\"middle\" font-size=\"8.5\"\u003e須加速至 ~80% 轉速\u003c/text\u003e\n\n        \u003cline x1=\"158\" y1=\"81\" x2=\"184\" y2=\"81\" stroke=\"#38bdf8\" stroke-width=\"2.4\" marker-end=\"url(#arrSdC)\"/\u003e\n\n        \u003crect x=\"188\" y=\"36\" width=\"164\" height=\"90\" rx=\"8\" fill=\"#271c0c\" stroke=\"#f59e0b\" stroke-width=\"1.8\"/\u003e\n        \u003ctext x=\"270\" y=\"55\" fill=\"#fbbf24\" text-anchor=\"middle\" font-size=\"10.2\" font-weight=\"800\"\u003e2. Y → Δ 切換瞬間 ★\u003c/text\u003e\n        \u003ctext x=\"270\" y=\"72\" fill=\"#fde68a\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\"\u003e三大跳掣元兇：\u003c/text\u003e\n        \u003ctext x=\"270\" y=\"87\" fill=\"#fef3c7\" text-anchor=\"middle\" font-size=\"8.6\"\u003e① Timer 太短 → 轉速未夠湧流大\u003c/text\u003e\n        \u003ctext x=\"270\" y=\"102\" fill=\"#fecaca\" text-anchor=\"middle\" font-size=\"8.6\"\u003e② 聯鎖失效 → KM_Y/Δ 重疊短路\u003c/text\u003e\n        \u003ctext x=\"270\" y=\"117\" fill=\"#fde68a\" text-anchor=\"middle\" font-size=\"8.6\"\u003e③ 機械卡滯 → 負載過重過載\u003c/text\u003e\n\n        \u003cline x1=\"352\" y1=\"81\" x2=\"378\" y2=\"81\" stroke=\"#f59e0b\" stroke-width=\"2.4\" marker-end=\"url(#arrSdA)\"/\u003e\n\n        \u003crect x=\"382\" y=\"36\" width=\"144\" height=\"90\" rx=\"8\" fill=\"#0d261f\" stroke=\"#34d399\" stroke-width=\"1.6\"/\u003e\n        \u003ctext x=\"454\" y=\"55\" fill=\"#34d399\" text-anchor=\"middle\" font-size=\"10.2\" font-weight=\"800\"\u003e3. 三角形運行 (Delta Δ)\u003c/text\u003e\n        \u003ctext x=\"454\" y=\"72\" fill=\"#d1fae5\" text-anchor=\"middle\" font-size=\"9\"\u003eKM_Star 先斷 → KM_Δ 吸合\u003c/text\u003e\n        \u003ctext x=\"454\" y=\"88\" fill=\"#a7f3d0\" text-anchor=\"middle\" font-size=\"8.8\"\u003e繞組承受滿壓 380V\u003c/text\u003e\n        \u003ctext x=\"454\" y=\"103\" fill=\"#fde68a\" text-anchor=\"middle\" font-size=\"8.5\"\u003e必查 Δ 側六線相序\u003c/text\u003e\n        \u003ctext x=\"454\" y=\"118\" fill=\"#94a3b8\" text-anchor=\"middle\" font-size=\"8.5\"\u003e錯接即反轉／相間短路\u003c/text\u003e\n\n        \u003ctext x=\"270\" y=\"148\" fill=\"#f1f5f9\" text-anchor=\"middle\" font-size=\"9.2\" font-weight=\"700\"\u003e排查：先安全隔離 → 核對 Timer 時間 + KM_Y/KM_Δ 機械電氣雙聯鎖 + 六線接駁與泵軸靈活度\u003c/text\u003e\n      \u003c/g\u003e\n    \u003c/svg\u003e"},"borrowed_neutral":{"cap":"共用／跨接中性線（Borrowed / Crossed Neutral）：火線經 RCBO A 出、回流誤走 RCBO B 中性線，兩路齊開即因 L-N 電流失衡跳掣","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 178\" role=\"img\" aria-label=\"Borrowed or Crossed Neutral Tripping RCBO\"\u003e\n      \u003cdefs\u003e\n        \u003cmarker id=\"arrBnR\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"\u003e\u003cpath d=\"M0,0 L8,4 L0,8 Z\" fill=\"#fb7185\"/\u003e\u003c/marker\u003e\n        \u003cmarker id=\"arrBnB\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"\u003e\u003cpath d=\"M0,0 L8,4 L0,8 Z\" fill=\"#38bdf8\"/\u003e\u003c/marker\u003e\n      \u003c/defs\u003e\n      \u003crect x=\"2\" y=\"2\" width=\"536\" height=\"174\" rx=\"10\" fill=\"#0b1220\" stroke=\"#1e293b\"/\u003e\n      \u003cg font-family=\"system-ui,sans-serif\"\u003e\n        \u003ctext x=\"270\" y=\"20\" fill=\"#fb7185\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\"\u003e共用／跨接中性線（Borrowed Neutral）引致 RCBO 跳掣原理\u003c/text\u003e\n\n        \u003c!-- RCBO A --\u003e\n        \u003crect x=\"16\" y=\"34\" width=\"136\" height=\"48\" rx=\"7\" fill=\"#2b1623\" stroke=\"#fb7185\" stroke-width=\"1.8\"/\u003e\n        \u003ctext x=\"84\" y=\"52\" fill=\"#fda4af\" text-anchor=\"middle\" font-size=\"10.2\" font-weight=\"800\"\u003eRCBO A (30mA)\u003c/text\u003e\n        \u003ctext x=\"84\" y=\"67\" fill=\"#fecdd3\" text-anchor=\"middle\" font-size=\"8.8\"\u003eL 出 5A / N 返 0A → 跳！\u003c/text\u003e\n\n        \u003c!-- RCBO B --\u003e\n        \u003crect x=\"16\" y=\"100\" width=\"136\" height=\"48\" rx=\"7\" fill=\"#2b1623\" stroke=\"#f59e0b\" stroke-width=\"1.8\"/\u003e\n        \u003ctext x=\"84\" y=\"118\" fill=\"#fde68a\" text-anchor=\"middle\" font-size=\"10.2\" font-weight=\"800\"\u003eRCBO B (30mA)\u003c/text\u003e\n        \u003ctext x=\"84\" y=\"133\" fill=\"#fef3c7\" text-anchor=\"middle\" font-size=\"8.8\"\u003eL 出 5A / N 返 10A → 跳！\u003c/text\u003e\n\n        \u003c!-- Loads --\u003e\n        \u003crect x=\"380\" y=\"34\" width=\"142\" height=\"44\" rx=\"7\" fill=\"#111c32\" stroke=\"#38bdf8\" stroke-width=\"1.5\"/\u003e\n        \u003ctext x=\"451\" y=\"52\" fill=\"#e0f2fe\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"800\"\u003eLighting A (5A)\u003c/text\u003e\n        \u003ctext x=\"451\" y=\"67\" fill=\"#fb7185\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\"\u003e誤借 B 路中性線回流！\u003c/text\u003e\n\n        \u003crect x=\"380\" y=\"102\" width=\"142\" height=\"44\" rx=\"7\" fill=\"#111c32\" stroke=\"#38bdf8\" stroke-width=\"1.5\"/\u003e\n        \u003ctext x=\"451\" y=\"120\" fill=\"#e0f2fe\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"800\"\u003eLighting B (5A)\u003c/text\u003e\n        \u003ctext x=\"451\" y=\"135\" fill=\"#93c5fd\" text-anchor=\"middle\" font-size=\"8.5\"\u003e正常回流至 RCBO B\u003c/text\u003e\n\n        \u003c!-- L_A wire --\u003e\n        \u003cline x1=\"152\" y1=\"48\" x2=\"376\" y2=\"48\" stroke=\"#b45309\" stroke-width=\"2.6\" marker-end=\"url(#arrBnR)\"/\u003e\n        \u003ctext x=\"266\" y=\"42\" fill=\"#fbbf24\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\"\u003eL_A 火線出 5A →\u003c/text\u003e\n\n        \u003c!-- Unused N_A --\u003e\n        \u003cline x1=\"152\" y1=\"70\" x2=\"315\" y2=\"70\" stroke=\"#475569\" stroke-width=\"1.8\" stroke-dasharray=\"4,4\"/\u003e\n        \u003ctext x=\"234\" y=\"83\" fill=\"#94a3b8\" text-anchor=\"middle\" font-size=\"8.2\"\u003eN_A 斷開 / 0A 回流\u003c/text\u003e\n\n        \u003c!-- Borrowed N path from Load A down to N_B --\u003e\n        \u003cpath d=\"M380,68 L344,68 L344,136 L156,136\" fill=\"none\" stroke=\"#fb7185\" stroke-width=\"2.6\" stroke-dasharray=\"6,3\" marker-end=\"url(#arrBnR)\"/\u003e\n        \u003ctext x=\"266\" y=\"149\" fill=\"#fda4af\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"800\"\u003e← 借用 N_B 合併回流 10A (ΔI = 5A &gt;&gt; 30mA)\u003c/text\u003e\n\n        \u003c!-- L_B wire --\u003e\n        \u003cline x1=\"152\" y1=\"114\" x2=\"376\" y2=\"114\" stroke=\"#b45309\" stroke-width=\"2.4\" marker-end=\"url(#arrBnB)\"/\u003e\n        \u003ctext x=\"248\" y=\"108\" fill=\"#fbbf24\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"700\"\u003eL_B 火線出 5A →\u003c/text\u003e\n        \u003cline x1=\"380\" y1=\"136\" x2=\"344\" y2=\"136\" stroke=\"#38bdf8\" stroke-width=\"2.4\"/\u003e\n\n        \u003ctext x=\"270\" y=\"167\" fill=\"#f1f5f9\" text-anchor=\"middle\" font-size=\"9.2\" font-weight=\"700\"\u003e對策：安全斷電隔離，逐條核對 L-N 配對並將 Lighting A 中性線接回 RCBO A 獨立 N 端\u003c/text\u003e\n      \u003c/g\u003e\n    \u003c/svg\u003e"}};
-  const MCQ_VISUAL_MAP = {"e1":{"photo":"ir_test_prep"},"e3":{"photo":"ir_test_prep"},"e4":{"svg":"rcd_test_points","svgLabel":"30mA RCD 三點測試準則（15mA / 30mA / 150mA）"},"e8":{"svg":"disconn_time_11b","svgTabLabel":"📐 斷電時間分層","svgLabel":"EMSD CoP 2025 Code 11B/11I 自動斷電時間分層圖","svg2":"zs_loop","svg2TabLabel":"🔁 Zs 電流迴路 (Ze+R1+R2)","svg2Label":"Zs = Ze + (R1 + R2) 接地故障閉合迴路圖"},"e15":{"photo":"bess_code26v"},"e17":{"svg":"polarity_switch","svgLabel":"單極開關極性測試（錯斷 N 線 vs 正確切斷 L 線）"},"e19":{"photo":"safe_isolation_loto","svg":"loto","svgLabel":"LOTO 安全隔離與 Prove-Test-Prove 流程圖"},"e20":{"photo":"site_temp_supply","svg":"earthing_sys","svgLabel":"TN-S 與 TT 獨立接地極保護原理圖"},"f2":{"svg":"em_light","svgLabel":"緊急照明後備時間與系統分類（Maintained / Non-maintained）"},"f3":{"photo":"exit_sign_em_light","svg":"em_light","svgLabel":"緊急照明切換反應（≤5s）與地板照度架構圖"},"f4":{"svg":"em_light","svgLabel":"中央電池式緊急照明容量餘量架構圖"},"f6":{"photo":"exit_sign_em_light","svg":"em_light","svgLabel":"最少 2 盞緊急燈冗餘配置圖"},"f8":{"photo":"exit_sign_em_light"},"f9":{"photo":"fire_rated_cable_fsi"},"f10":{"photo":"fire_rated_cable_fsi"},"f12":{"svg":"ats_power","svgLabel":"消防泵後備發電機與 ATS 自動雙電源切換原理圖"},"f13":{"photo":"ev_fireman_switch"},"f14":{"photo":"ev_fireman_switch"},"f17":{"photo":"fire_rated_cable_fsi"},"f18":{"svg":"em_light","svgLabel":"停電自動亮燈之緊急照明架構圖"},"f20":{"photo":"fire_stopping_wall"},"g1":{"photo":"form3b_4b_msb","svg":"form3b_4b","svgLabel":"Form 3b vs Form 4b 內部分隔結構圖"},"g2":{"photo":"ip43_switchboard"},"g5":{"photo":"busbar_color_coding"},"g9":{"svg":"breaker_hier","svgLabel":"ACB → MCCB → MCB 上下游保護選擇性層級圖"},"g11":{"photo":"db_workmanship_defect"},"g12":{"photo":"ir_thermography_hotspot"},"g14":{"photo":"cable_lug_crimp"},"g16":{"photo":"earth_braid_bonding"},"g18":{"photo":"ats_tc_witness","svg":"ats_power","svgLabel":"市電 / 後備發電機 ATS 自動切換原理圖"},"s10":{"photo":"high_ceiling_scaffold"},"t1":{"svg":"rcbo","svgLabel":"共用 30mA RCD 保護多路 MCB：為何需逐路隔離排查漏電"},"t3":{"photo":"acb_drawout_uvr"},"t4":{"photo":"acb_drawout_uvr"},"t5":{"svg":"zs_loop","svgLabel":"接地故障環路阻抗 Zs = Ze + (R1+R2) 分解排查圖"},"t8":{"svg":"triplen","svgLabel":"三次諧波（Triplen Harmonics）中性線疊加過熱原理圖"},"t9":{"svg":"ev_dc_blinding","svgLabel":"EV ≥6mA 平滑直流令 Type A RCD 磁飽和盲化原理圖"},"t10":{"photo":"ats_tc_witness","svg":"ats_power","svgLabel":"ATS 市電／發電機雙電源切換邏輯圖"},"t11":{"photo":"apfc_capacitor_harmonic","svg":"apfc_switch","svgLabel":"APFC 電容專用接觸器預充電阻切換原理圖"},"t12":{"photo":"apfc_capacitor_harmonic","svg":"detuned","svgLabel":"7% 抗諧波電抗器避開 5 次諧波共振頻率圖"},"t13":{"photo":"ir_thermography_hotspot"},"t14":{"svg":"em_light","svgLabel":"緊急照明電池後備與充電切換原理圖"},"t15":{"photo":"fire_alarm_eol_fault","svg":"fs_loop","svgLabel":"傳統火警分區 EOL 終端電阻開路／短路監控原理圖"},"t16":{"svg":"fs_loop","svgLabel":"火警盤 24V DC 浮地監測與 Earth Fault 對地故障原理圖"},"t17":{"svg":"star_delta_trip","svgLabel":"星三角（Star-Delta）切換瞬間跳掣三大元兇排查圖"},"t18":{"svg":"borrowed_neutral","svgLabel":"共用／跨接中性線（Borrowed Neutral）引致 RCBO 跳掣圖"},"t19":{"svg":"ghosting","svgLabel":"LED 關掣微閃（電容耦合感應電壓 Ghosting）原理圖"}};
-  const FC_VISUAL_MAP = {"IR Test":{"photo":"ir_test_prep"},"RCD 30mA":{"svg":"rcd_test_points","svgLabel":"30mA RCD 三點測試合格準則"},"Disconnection Time":{"svg":"disconn_time_11b","svgTabLabel":"📐 斷電時間分層","svgLabel":"EMSD CoP 2025 Code 11B/11I 自動斷電時間分層圖","svg2":"zs_loop","svg2TabLabel":"🔁 Zs 電流迴路 (Ze+R1+R2)","svg2Label":"Zs = Ze + (R1 + R2) 接地故障閉合迴路圖"},"Safe Isolation":{"photo":"safe_isolation_loto","svg":"loto","svgLabel":"LOTO 與驗電三步曲流程圖"},"Emergency Lighting":{"photo":"exit_sign_em_light","svg":"em_light","svgLabel":"緊急照明後備架構圖"},"Lux Levels":{"photo":"exit_sign_em_light"},"Battery Margin":{"svg":"em_light","svgLabel":"中央電池緊急照明系統圖"},"EV Fire Safety":{"photo":"ev_fireman_switch"},"Fire-rated Cable":{"photo":"fire_rated_cable_fsi"},"Fire Stopping":{"photo":"fire_stopping_wall"},"Form 3b vs 4b":{"photo":"form3b_4b_msb","svg":"form3b_4b","svgLabel":"Form 3b vs Form 4b 結構圖"},"IP43":{"photo":"ip43_switchboard"},"Thermography":{"photo":"ir_thermography_hotspot"},"Torque & Lugs":{"photo":"cable_lug_crimp"},"Discrimination":{"svg":"breaker_hier","svgLabel":"ACB → MCCB → MCB 保護選擇性層級圖"},"RCD 跳掣排查":{"svg":"rcbo","svgLabel":"共用 RCD 保護多路 MCB 排查示意圖"},"ACB 唔合閘":{"photo":"acb_drawout_uvr"},"Neutral Overheating":{"svg":"triplen","svgLabel":"三次諧波中性線疊加原理圖"},"EV DC Leakage":{"svg":"ev_dc_blinding","svgLabel":"EV 平滑直流盲化 Type A RCD 原理與對策圖"},"Fire Alarm Zone":{"photo":"fire_alarm_eol_fault","svg":"fs_loop","svgLabel":"火警分區 EOL / 浮地 Earth Fault 迴路圖"},"APFC Capacitor":{"photo":"apfc_capacitor_harmonic","svg":"detuned","svgLabel":"7% 電抗器抗諧波原理圖"},"IR Hotspot":{"photo":"ir_thermography_hotspot"},"Borrowed Neutral":{"svg":"borrowed_neutral","svgLabel":"共用中性線引致 RCBO 電流失衡跳掣圖"}};
+  const MCQ_VISUAL_MAP = {"e1":{"photo":"ir_test_prep"},"e3":{"photo":"ir_test_prep"},"e4":{"svg":"rcd_test_points","svgLabel":"30mA RCD 三點測試準則（15mA / 30mA / 150mA）"},"e8":{"svg":"disconn_time_11b","svgTabLabel":"📐 斷電時間分層","svgLabel":"EMSD CoP 2025 Code 11B/11I 自動斷電時間分層圖","svg2":"zs_loop","svg2TabLabel":"🔁 Zs 電流迴路 (Ze+R1+R2)","svg2Label":"Zs = Ze + (R1 + R2) 接地故障閉合迴路圖","supplyGuideTab":"star"},"e15":{"photo":"bess_code26v"},"e17":{"svg":"polarity_switch","svgLabel":"單極開關極性測試（錯斷 N 線 vs 正確切斷 L 線）"},"e19":{"photo":"safe_isolation_loto","svg":"loto","svgLabel":"LOTO 安全隔離與 Prove-Test-Prove 流程圖"},"e20":{"photo":"site_temp_supply","svg":"earthing_sys","svgLabel":"TN-S 與 TT 獨立接地極保護原理圖","supplyGuideTab":"arch"},"f2":{"svg":"em_light","svgLabel":"緊急照明後備時間與系統分類（Maintained / Non-maintained）"},"f3":{"photo":"exit_sign_em_light","svg":"em_light","svgLabel":"緊急照明切換反應（≤5s）與地板照度架構圖"},"f4":{"svg":"em_light","svgLabel":"中央電池式緊急照明容量餘量架構圖"},"f6":{"photo":"exit_sign_em_light","svg":"em_light","svgLabel":"最少 2 盞緊急燈冗餘配置圖"},"f8":{"photo":"exit_sign_em_light"},"f9":{"photo":"fire_rated_cable_fsi"},"f10":{"photo":"fire_rated_cable_fsi"},"f12":{"svg":"ats_power","svgLabel":"消防泵後備發電機與 ATS 自動雙電源切換原理圖"},"f13":{"photo":"ev_fireman_switch"},"f14":{"photo":"ev_fireman_switch"},"f17":{"photo":"fire_rated_cable_fsi"},"f18":{"svg":"em_light","svgLabel":"停電自動亮燈之緊急照明架構圖"},"f20":{"photo":"fire_stopping_wall"},"g1":{"photo":"form3b_4b_msb","svg":"form3b_4b","svgLabel":"Form 3b vs Form 4b 內部分隔結構圖"},"g2":{"photo":"ip43_switchboard"},"g5":{"photo":"busbar_color_coding"},"g9":{"svg":"breaker_hier","svgLabel":"ACB → MCCB → MCB 上下游保護選擇性層級圖"},"g11":{"photo":"db_workmanship_defect"},"g12":{"photo":"ir_thermography_hotspot"},"g14":{"photo":"cable_lug_crimp"},"g16":{"photo":"earth_braid_bonding"},"g18":{"photo":"ats_tc_witness","svg":"ats_power","svgLabel":"市電 / 後備發電機 ATS 自動切換原理圖"},"s10":{"photo":"high_ceiling_scaffold"},"t1":{"svg":"rcbo","svgLabel":"共用 30mA RCD 保護多路 MCB：為何需逐路隔離排查漏電"},"t3":{"photo":"acb_drawout_uvr"},"t4":{"photo":"acb_drawout_uvr"},"t5":{"svg":"zs_loop","svgLabel":"接地故障環路阻抗 Zs = Ze + (R1+R2) 分解排查圖","supplyGuideTab":"arch"},"t8":{"svg":"triplen","svgLabel":"三次諧波（Triplen Harmonics）中性線疊加過熱原理圖"},"t9":{"svg":"ev_dc_blinding","svgLabel":"EV ≥6mA 平滑直流令 Type A RCD 磁飽和盲化原理圖"},"t10":{"photo":"ats_tc_witness","svg":"ats_power","svgLabel":"ATS 市電／發電機雙電源切換邏輯圖"},"t11":{"photo":"apfc_capacitor_harmonic","svg":"apfc_switch","svgLabel":"APFC 電容專用接觸器預充電阻切換原理圖"},"t12":{"photo":"apfc_capacitor_harmonic","svg":"detuned","svgLabel":"7% 抗諧波電抗器避開 5 次諧波共振頻率圖"},"t13":{"photo":"ir_thermography_hotspot"},"t14":{"svg":"em_light","svgLabel":"緊急照明電池後備與充電切換原理圖"},"t15":{"photo":"fire_alarm_eol_fault","svg":"fs_loop","svgLabel":"傳統火警分區 EOL 終端電阻開路／短路監控原理圖"},"t16":{"svg":"fs_loop","svgLabel":"火警盤 24V DC 浮地監測與 Earth Fault 對地故障原理圖"},"t17":{"svg":"star_delta_trip","svgLabel":"星三角（Star-Delta）切換瞬間跳掣三大元兇排查圖"},"t18":{"svg":"borrowed_neutral","svgLabel":"共用／跨接中性線（Borrowed Neutral）引致 RCBO 跳掣圖"},"t19":{"svg":"ghosting","svgLabel":"LED 關掣微閃（電容耦合感應電壓 Ghosting）原理圖"}};
+  const FC_VISUAL_MAP = {"IR Test":{"photo":"ir_test_prep"},"RCD 30mA":{"svg":"rcd_test_points","svgLabel":"30mA RCD 三點測試合格準則"},"Disconnection Time":{"svg":"disconn_time_11b","svgTabLabel":"📐 斷電時間分層","svgLabel":"EMSD CoP 2025 Code 11B/11I 自動斷電時間分層圖","svg2":"zs_loop","svg2TabLabel":"🔁 Zs 電流迴路 (Ze+R1+R2)","svg2Label":"Zs = Ze + (R1 + R2) 接地故障閉合迴路圖","supplyGuideTab":"star"},"Safe Isolation":{"photo":"safe_isolation_loto","svg":"loto","svgLabel":"LOTO 與驗電三步曲流程圖"},"Emergency Lighting":{"photo":"exit_sign_em_light","svg":"em_light","svgLabel":"緊急照明後備架構圖"},"Lux Levels":{"photo":"exit_sign_em_light"},"Battery Margin":{"svg":"em_light","svgLabel":"中央電池緊急照明系統圖"},"EV Fire Safety":{"photo":"ev_fireman_switch"},"Fire-rated Cable":{"photo":"fire_rated_cable_fsi"},"Fire Stopping":{"photo":"fire_stopping_wall"},"Form 3b vs 4b":{"photo":"form3b_4b_msb","svg":"form3b_4b","svgLabel":"Form 3b vs Form 4b 結構圖"},"IP43":{"photo":"ip43_switchboard"},"Thermography":{"photo":"ir_thermography_hotspot"},"Torque & Lugs":{"photo":"cable_lug_crimp"},"Discrimination":{"svg":"breaker_hier","svgLabel":"ACB → MCCB → MCB 保護選擇性層級圖"},"RCD 跳掣排查":{"svg":"rcbo","svgLabel":"共用 RCD 保護多路 MCB 排查示意圖"},"ACB 唔合閘":{"photo":"acb_drawout_uvr"},"Neutral Overheating":{"svg":"triplen","svgLabel":"三次諧波中性線疊加原理圖"},"EV DC Leakage":{"svg":"ev_dc_blinding","svgLabel":"EV 平滑直流盲化 Type A RCD 原理與對策圖"},"Fire Alarm Zone":{"photo":"fire_alarm_eol_fault","svg":"fs_loop","svgLabel":"火警分區 EOL / 浮地 Earth Fault 迴路圖"},"APFC Capacitor":{"photo":"apfc_capacitor_harmonic","svg":"detuned","svgLabel":"7% 電抗器抗諧波原理圖"},"IR Hotspot":{"photo":"ir_thermography_hotspot"},"Borrowed Neutral":{"svg":"borrowed_neutral","svgLabel":"共用中性線引致 RCBO 電流失衡跳掣圖"}};
 
   function getVisualEntryForItem(item, isCard) {
     if (!item) return null;
@@ -7257,6 +7865,10 @@ ${renderSourceBlock(q)}
       <button type="button" class="visual-zoom-btn" data-vis-zoom="${escHtml(photoKey)}">🔍 放大睇清</button>
     ` : '';
 
+    const guideBtnHtml = map.supplyGuideTab ? `
+      <button type="button" class="visual-guide-btn" data-open-supply-guide="${escHtml(map.supplyGuideTab)}">⚡ 變壓器／星形／架構圖</button>
+    ` : '';
+
     const photoPaneHtml = photoObj ? `
       <div class="visual-pane-photo" data-vis-pane="photo">
         <div class="visual-img-wrap" data-vis-zoom="${escHtml(photoKey)}" title="點擊放大檢視高清標註圖">
@@ -7290,6 +7902,7 @@ ${renderSourceBlock(q)}
           <span class="visual-card-title">${escHtml(titleText)}</span>
           <div class="visual-head-controls">
             ${tabsHtml}
+            ${guideBtnHtml}
             ${zoomBtnHtml}
           </div>
         </div>
@@ -7352,6 +7965,176 @@ ${renderSourceBlock(q)}
     if (closeLbBtn) closeLbBtn.addEventListener('click', () => visualLightboxModalEl.classList.add('hidden'));
     visualLightboxModalEl.addEventListener('click', (e) => {
       if (e.target === visualLightboxModalEl) visualLightboxModalEl.classList.add('hidden');
+    });
+  }
+
+
+  // ==================== v10.5 INTERACTIVE HK SUPPLY GUIDE ====================
+  const sgWidgetEl = document.getElementById('hkSupplyGuideWidget');
+  const sgCheatSlotEl = document.getElementById('supplyGuideCheatSlot');
+  const sgModalEl = document.getElementById('supplyGuideModal');
+  const sgModalSlotEl = document.getElementById('supplyGuideModalSlot');
+
+  // Bind offline/web transformer comparison photo from SCENARIO_VISUALS
+  const sgTxImgEl = document.getElementById('sgTransformerImg');
+  if (sgTxImgEl && typeof SCENARIO_VISUALS !== 'undefined' && SCENARIO_VISUALS.transformer_comparison && SCENARIO_VISUALS.transformer_comparison.src) {
+    sgTxImgEl.src = SCENARIO_VISUALS.transformer_comparison.src;
+  }
+
+  const SG_STAR_CAPTIONS = {
+    l2e: '<strong>相線對地（Uo = 220 V）：</strong>三組次級線圈各有一端並去同一個中心點，即<strong>星點（Star Point / 中性點 N）</strong>。用粗銅帶直接將星點鎖落變壓站接地銅排（<strong>0 V 參考電位</strong>），所以任何一條火線（L1 / L2 / L3）對 N 或對地都只跨過<strong>一組線圈</strong>，讀數係 <strong>220 V</strong>。',
+    l2l: '<strong>相間電壓（U = 380 V）：</strong>量度兩條唔同相線（例如 L1 與 L2）係跨過<strong>兩組相位相差 120° 嘅線圈</strong>。向量相加後結果係 <strong>220 V × √3 = 380 V</strong>（供三相摩打、冷氣機組等大功率設備使用）。',
+    fault: '<strong>接地故障迴路（If = Uo / Zs）：</strong>當 L1 火線誤碰金屬外殼，故障電流會經 L1（R1）流出，並透過 <strong>CPC 水線（R2）</strong> 同 <strong>供電局外部接地路徑（Ze）</strong> 返去<strong>已接地嘅星點</strong>。推動整條迴路嘅電壓正正係 <strong>Uo = 220 V</strong>——所以星點直接接地先至可以令 MCB / MCCB 及時跳掣！'
+  };
+
+  const SG_ARCH_DATA = {
+    rmu: {
+      owner: '中電／港燈 CLP / HK Electric（供電局 · Ze 上游）',
+      volt: '11 kV 三相（高壓 HV）',
+      role: '變壓站內供電局嘅高壓環網開關掣櫃（Ring Main Unit / RMU），負責於變壓器上游進行 11 kV 進線開關與隔離保護。'
+    },
+    tx: {
+      owner: '中電／港燈 CLP / HK Electric（供電局 · Ze）',
+      volt: '11 kV → 380 V / 220 V (Uo = 220 V)',
+      role: '獨立座地油浸式或乾式變壓器（並非掣櫃 Switchboard）。次級線圈採星形接法（Dyn11），星點直接接地確立 Uo = 220 V 相線對地參考電位。'
+    },
+    msb: {
+      owner: '大廈業主／管理處（電力裝置起點 Intake）',
+      volt: '380 V 3Φ / 220 V 1Φ（低壓 LV）',
+      role: '低壓總掣房內嘅主掣櫃（MSB：ACB / MCCB）及總接地匯流排（MET）。呢個接駁點係分界線：左邊屬樓外 Ze（實測 Ze 位置），右邊開始屬樓內 R1 + R2。'
+    },
+    db: {
+      owner: '大廈業主／租戶（用戶端 · R1 + R2）',
+      volt: '380 V / 220 V（最終電路 Final Circuits）',
+      role: '上升總線／支線（Sub-Mains）供電至各層配電箱 Floor DB（MCB / RCBO / RCD），再分出插座、照明及固定設備。樓內電纜電阻構成 R1（火線）+ R2（水線 CPC）。'
+    }
+  };
+
+  function setSupplyGuideTab(tab) {
+    if (!sgWidgetEl) return;
+    const valid = ['transformer', 'star', 'arch'].includes(tab) ? tab : 'transformer';
+    sgWidgetEl.querySelectorAll('[data-sg-tab]').forEach(btn => {
+      const active = btn.getAttribute('data-sg-tab') === valid;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    sgWidgetEl.querySelectorAll('[data-sg-panel]').forEach(panel => {
+      panel.classList.toggle('hidden', panel.getAttribute('data-sg-panel') !== valid);
+    });
+  }
+
+  function setSupplyStarMode(mode) {
+    const valid = ['l2e', 'l2l', 'fault'].includes(mode) ? mode : 'l2e';
+    const layerMap = {
+      l2e: document.getElementById('sgLayerL2e'),
+      l2l: document.getElementById('sgLayerL2l'),
+      fault: document.getElementById('sgLayerFault')
+    };
+    Object.keys(layerMap).forEach(k => {
+      if (layerMap[k]) layerMap[k].classList.toggle('hidden', k !== valid);
+    });
+    if (sgWidgetEl) {
+      sgWidgetEl.querySelectorAll('[data-star-mode]').forEach(btn => {
+        const active = btn.getAttribute('data-star-mode') === valid;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+    const capEl = document.getElementById('sgStarCaption');
+    if (capEl && SG_STAR_CAPTIONS[valid]) capEl.innerHTML = SG_STAR_CAPTIONS[valid];
+  }
+
+  function setSupplyArchStage(stage) {
+    if (!SG_ARCH_DATA[stage]) return;
+    if (sgWidgetEl) {
+      sgWidgetEl.querySelectorAll('[data-arch-stage]').forEach(btn => {
+        const active = btn.getAttribute('data-arch-stage') === stage;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      sgWidgetEl.querySelectorAll('[data-arch-node]').forEach(node => {
+        const rect = node.querySelector('.sg-node-rect');
+        const active = node.getAttribute('data-arch-node') === stage;
+        if (rect) {
+          rect.setAttribute('stroke', active ? 'var(--accent)' : 'var(--sg-border)');
+          rect.setAttribute('stroke-width', active ? '2.8' : '2');
+        }
+      });
+    }
+    const dOwner = document.getElementById('sgArchOwner');
+    const dVolt = document.getElementById('sgArchVolt');
+    const dRole = document.getElementById('sgArchRole');
+    if (dOwner) dOwner.textContent = SG_ARCH_DATA[stage].owner;
+    if (dVolt) dVolt.textContent = SG_ARCH_DATA[stage].volt;
+    if (dRole) dRole.textContent = SG_ARCH_DATA[stage].role;
+  }
+
+  function openSupplyGuideModal(initialTab) {
+    if (!sgModalEl || !sgWidgetEl || !sgModalSlotEl) return;
+    const gm = document.getElementById('glossaryModal');
+    if (gm && !gm.classList.contains('hidden')) gm.classList.add('hidden');
+    if (sgWidgetEl.parentNode !== sgModalSlotEl) {
+      sgModalSlotEl.appendChild(sgWidgetEl);
+    }
+    setSupplyGuideTab(initialTab || 'star');
+    sgModalEl.classList.remove('hidden');
+  }
+
+  function closeSupplyGuideModal() {
+    if (sgModalEl) sgModalEl.classList.add('hidden');
+    if (sgWidgetEl && sgCheatSlotEl && sgWidgetEl.parentNode !== sgCheatSlotEl) {
+      sgCheatSlotEl.appendChild(sgWidgetEl);
+    }
+  }
+
+  if (sgWidgetEl) {
+    sgWidgetEl.addEventListener('click', (e) => {
+      const mainTab = e.target.closest('[data-sg-tab]');
+      if (mainTab) {
+        e.stopPropagation();
+        setSupplyGuideTab(mainTab.getAttribute('data-sg-tab'));
+        return;
+      }
+      const starBtn = e.target.closest('[data-star-mode]');
+      if (starBtn) {
+        e.stopPropagation();
+        setSupplyStarMode(starBtn.getAttribute('data-star-mode'));
+        return;
+      }
+      const stageBtn = e.target.closest('[data-arch-stage]');
+      if (stageBtn) {
+        e.stopPropagation();
+        setSupplyArchStage(stageBtn.getAttribute('data-arch-stage'));
+        return;
+      }
+      const archNode = e.target.closest('[data-arch-node]');
+      if (archNode) {
+        e.stopPropagation();
+        setSupplyArchStage(archNode.getAttribute('data-arch-node'));
+      }
+    });
+    sgWidgetEl.addEventListener('keydown', (e) => {
+      const archNode = e.target.closest('[data-arch-node]');
+      if (archNode && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        e.stopPropagation();
+        setSupplyArchStage(archNode.getAttribute('data-arch-node'));
+      }
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-open-supply-guide]');
+    if (!trigger) return;
+    e.stopPropagation();
+    openSupplyGuideModal(trigger.getAttribute('data-open-supply-guide'));
+  });
+
+  if (sgModalEl) {
+    const closeBtn = document.getElementById('closeSupplyGuideModalBtn');
+    if (closeBtn) closeBtn.addEventListener('click', closeSupplyGuideModal);
+    sgModalEl.addEventListener('click', (e) => {
+      if (e.target === sgModalEl) closeSupplyGuideModal();
     });
   }
 
