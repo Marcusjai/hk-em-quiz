@@ -1657,6 +1657,25 @@
     overflow-wrap: anywhere;
     word-break: break-word;
   }
+  .pill-toggle.unseen.active {
+    background: var(--ok-soft);
+    border-color: var(--ok);
+    color: var(--ok);
+  }
+  .coverage-pill {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ok);
+    background: var(--ok-soft);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-radius: 999px;
+    padding: 1px 8px;
+    white-space: nowrap;
+  }
+  [data-theme="light"] .coverage-pill {
+    color: #15803d;
+    border-color: rgba(22, 163, 74, 0.36);
+  }
   .source-line, .source-top, .ctrlf-row, .source-link, .ctrlf-chip {
     max-width: 100%;
     overflow-wrap: anywhere;
@@ -2547,6 +2566,9 @@
 
     <div class="controls-row">
       <div class="controls-group">
+        <button type="button" class="pill-toggle unseen" id="unseenToggle">
+          🆕 只做未做題 <span id="unseenCount">(100)</span>
+        </button>
         <button type="button" class="pill-toggle" id="mistakeToggle">
           ❌ 只做錯題 <span id="mistakeCount">(0)</span>
         </button>
@@ -5099,6 +5121,7 @@
   let quizCat = '全部';
   let mistakeOnly = false;
   let bookmarkOnly = false;
+  let unseenOnly = false;
   let sessionList = []; // array of question indices for current round
   let sessionRecords = {}; // quizPos -> { picked }
   let quizPos = 0;
@@ -5123,6 +5146,9 @@
       bestStreak: 0,
       mistakes: [],
       bookmarks: [],
+      answeredIds: [],
+      seenCounts: {},
+      lastRoundIds: [],
       catStats: {
         'EMSD CoP': { correct: 0, total: 0 },
         'FSD CoP': { correct: 0, total: 0 },
@@ -5144,9 +5170,45 @@
       if (!raw) return defaultState();
       const parsed = JSON.parse(raw);
       const base = defaultState();
+      const validIds = new Set(QUESTIONS.map(q => q.id));
+      const cleanMistakes = Array.isArray(parsed.mistakes) ? [...new Set(parsed.mistakes.filter(id => validIds.has(id)))] : [];
+      const cleanBookmarks = Array.isArray(parsed.bookmarks) ? [...new Set(parsed.bookmarks.filter(id => validIds.has(id)))] : [];
+      const cleanSeen = {};
+      if (parsed.seenCounts && typeof parsed.seenCounts === 'object') {
+        Object.keys(parsed.seenCounts).forEach(id => {
+          if (!validIds.has(id)) return;
+          const n = Math.floor(Number(parsed.seenCounts[id]) || 0);
+          if (n > 0) cleanSeen[id] = n;
+        });
+      }
+      const ansSet = new Set();
+      if (Array.isArray(parsed.answeredIds)) {
+        parsed.answeredIds.forEach(id => { if (validIds.has(id)) ansSet.add(id); });
+      } else if (parsed.answeredIds === undefined) {
+        cleanMistakes.forEach(id => ansSet.add(id));
+        const pqs = parsed.quizSession;
+        if (pqs && Array.isArray(pqs.ids) && pqs.records && typeof pqs.records === 'object') {
+          Object.keys(pqs.records).forEach(k => {
+            const idxNum = Number(k);
+            const rec = pqs.records[k];
+            if (!isNaN(idxNum) && idxNum >= 0 && idxNum < pqs.ids.length && rec && typeof rec.picked === 'number') {
+              const qid = pqs.ids[idxNum];
+              if (validIds.has(qid)) ansSet.add(qid);
+            }
+          });
+        }
+      }
+      Object.keys(cleanSeen).forEach(id => ansSet.add(id));
+      ansSet.forEach(id => { if (!cleanSeen[id] || cleanSeen[id] < 1) cleanSeen[id] = 1; });
+      const cleanLastRound = Array.isArray(parsed.lastRoundIds)
+        ? [...new Set(parsed.lastRoundIds.filter(id => validIds.has(id)))]
+        : [];
       const merged = Object.assign(base, parsed, {
-        mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
-        bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
+        mistakes: cleanMistakes,
+        bookmarks: cleanBookmarks,
+        answeredIds: [...ansSet],
+        seenCounts: cleanSeen,
+        lastRoundIds: cleanLastRound,
         catStats: Object.assign(base.catStats, parsed.catStats || {})
       });
       return merged;
@@ -5214,14 +5276,41 @@
   }
 
   function buildSessionList(skipPersist) {
-    let pool = QUESTIONS.map((q, idx) => ({ q, idx })).filter(({ q }) => {
+    if (sessionList.length > 0) {
+      state.lastRoundIds = sessionList
+        .map(i => (QUESTIONS[i] ? QUESTIONS[i].id : null))
+        .filter(Boolean);
+    }
+    if (!Array.isArray(state.answeredIds)) state.answeredIds = [];
+    if (!state.seenCounts || typeof state.seenCounts !== 'object') state.seenCounts = {};
+    const answeredSet = new Set(state.answeredIds);
+    const seenMap = state.seenCounts;
+    const prevSet = new Set(Array.isArray(state.lastRoundIds) ? state.lastRoundIds : []);
+
+    const candidates = QUESTIONS.map((q, idx) => ({ q, idx })).filter(({ q }) => {
       if (quizCat !== '全部' && q.cat !== quizCat) return false;
       if (mistakeOnly && !state.mistakes.includes(q.id)) return false;
       if (bookmarkOnly && !state.bookmarks.includes(q.id)) return false;
+      if (unseenOnly && answeredSet.has(q.id)) return false;
       return true;
-    }).map(x => x.idx);
+    });
 
-    pool = shuffleArray(pool);
+    // Tiered Unseen-First -> Least-Seen -> Anti-Consecutive-Repeat draw
+    const buckets = new Map();
+    candidates.forEach(({ q, idx }) => {
+      const cnt = Math.max(0, Math.floor(Number(seenMap[q.id]) || 0));
+      if (!buckets.has(cnt)) buckets.set(cnt, []);
+      buckets.get(cnt).push({ id: q.id, idx });
+    });
+    const sortedCounts = [...buckets.keys()].sort((a, b) => a - b);
+    let pool = [];
+    sortedCounts.forEach(cnt => {
+      const items = buckets.get(cnt);
+      const notPrev = shuffleArray(items.filter(x => !prevSet.has(x.id)).map(x => x.idx));
+      const inPrev = shuffleArray(items.filter(x => prevSet.has(x.id)).map(x => x.idx));
+      pool = pool.concat(notPrev, inPrev);
+    });
+
     if (state.sessionLen !== 'all') {
       const cap = parseInt(state.sessionLen, 10);
       if (!isNaN(cap) && pool.length > cap) {
@@ -5254,8 +5343,10 @@
   function syncFilterButtonsUI() {
     const mt = document.getElementById('mistakeToggle');
     const bt = document.getElementById('bookmarkToggle');
+    const ut = document.getElementById('unseenToggle');
     if (mt) mt.classList.toggle('active', mistakeOnly);
     if (bt) bt.classList.toggle('active', bookmarkOnly);
+    if (ut) ut.classList.toggle('active', unseenOnly);
   }
 
   function renderStats() {
@@ -5267,6 +5358,11 @@
     document.getElementById('mistakeCount').textContent = `(${state.mistakes.length})`;
     const bc = document.getElementById('bookmarkCount');
     if (bc) bc.textContent = `(${state.bookmarks.length})`;
+    const uc = document.getElementById('unseenCount');
+    if (uc) {
+      const doneCount = Array.isArray(state.answeredIds) ? state.answeredIds.length : 0;
+      uc.textContent = `(${Math.max(0, QUESTIONS.length - doneCount)})`;
+    }
   }
 
   function getWeakestCategory() {
@@ -5312,6 +5408,7 @@
         quizCat = cat;
         mistakeOnly = false;
         bookmarkOnly = false;
+        unseenOnly = false;
         syncFilterButtonsUI();
         buildSessionList();
         renderQuizFilterChips();
@@ -5380,15 +5477,24 @@
 
   function renderQuiz() {
     const container = document.getElementById('quizContainer');
+    const ansSetForCov = new Set(Array.isArray(state.answeredIds) ? state.answeredIds : []);
+    const scopeQs = quizCat === '全部' ? QUESTIONS : QUESTIONS.filter(x => x.cat === quizCat);
+    const scopeTotal = scopeQs.length;
+    const scopeDone = scopeQs.filter(x => ansSetForCov.has(x.id)).length;
+    const scopeLeft = Math.max(0, scopeTotal - scopeDone);
 
     if (sessionList.length === 0) {
-      const emptyTitle = bookmarkOnly
-        ? '暫無「標記唔熟」題目'
-        : (mistakeOnly ? '錯題本暫時清零！' : '此分類暫無題目');
-      const emptyDesc = bookmarkOnly
-        ? '做題時按右上角「☆ 標記唔熟」或鍵盤 M，即可把重點難題加入專屬複習清單。'
-        : (mistakeOnly ? '做得好！目前呢個分類冇答錯嘅題目。可以關閉「只做錯題」繼續挑戰其他題。' : '請選擇其他分類再試。');
-      const hasSpecialFilter = mistakeOnly || bookmarkOnly;
+      const emptyTitle = unseenOnly
+        ? `太強啦！${quizCat === '全部' ? '全部 100 題' : '此分類全部 ' + scopeTotal + ' 題'}已經刷完一輪！`
+        : (bookmarkOnly
+          ? '暫無「標記唔熟」題目'
+          : (mistakeOnly ? '錯題本暫時清零！' : '此分類暫無題目'));
+      const emptyDesc = unseenOnly
+        ? '每一題都已經作答過至少一次。按下面返回智能溫習模式，系統會優先抽最少見、且唔同於上一輪嘅題目。'
+        : (bookmarkOnly
+          ? '做題時按右上角「☆ 標記唔熟」或鍵盤 M，即可把重點難題加入專屬複習清單。'
+          : (mistakeOnly ? '做得好！目前呢個分類冇答錯嘅題目。可以關閉「只做錯題」繼續挑戰其他題。' : '請選擇其他分類再試。'));
+      const hasSpecialFilter = mistakeOnly || bookmarkOnly || unseenOnly;
       container.innerHTML = `
         <div class="panel empty-state">
           <div style="font-size:36px;">${bookmarkOnly ? '⭐' : '🎉'}</div>
@@ -5402,6 +5508,7 @@
         btn.addEventListener('click', () => {
           mistakeOnly = false;
           bookmarkOnly = false;
+          unseenOnly = false;
           syncFilterButtonsUI();
           buildSessionList();
           renderQuiz();
@@ -5415,9 +5522,9 @@
         <div class="panel empty-state">
           <div style="font-size:38px;">🏆</div>
           <h3>完成今輪 ${sessionList.length} 題快練！</h3>
-          <p>累積答對 ${state.score} / ${state.attempted}，最佳連對 ${state.bestStreak} 題。${state.mistakes.length > 0 ? `目前錯題本有 ${state.mistakes.length} 題` : '錯題本已清零'}${state.bookmarks.length > 0 ? `，標記唔熟 ${state.bookmarks.length} 題。` : '，狀態大勇！'}</p>
+          <p><strong>題庫覆蓋：已做 ${scopeDone} / ${scopeTotal} 題（尚餘 ${scopeLeft} 題未做）</strong><br>累積答對 ${state.score} / ${state.attempted}，最佳連對 ${state.bestStreak} 題。${state.mistakes.length > 0 ? `目前錯題本有 ${state.mistakes.length} 題` : '錯題本已清零'}${state.bookmarks.length > 0 ? `，標記唔熟 ${state.bookmarks.length} 題。` : '，狀態大勇！'}</p>
           <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-            <button type="button" class="primary-btn" id="restartRoundBtn">🔀 再抽新一輪</button>
+            <button type="button" class="primary-btn" id="restartRoundBtn">🔀 再抽新一輪${scopeLeft > 0 ? '（優先未做題）' : '（最少見優先）'}</button>
             ${state.mistakes.length > 0 && !mistakeOnly ? '<button type="button" class="secondary-btn" id="goMistakesBtn">❌ 只做錯題</button>' : ''}
             ${state.bookmarks.length > 0 && !bookmarkOnly ? '<button type="button" class="secondary-btn" id="goBookmarksBtn">⭐ 只做標記題</button>' : ''}
           </div>
@@ -5432,6 +5539,7 @@
         gm.addEventListener('click', () => {
           mistakeOnly = true;
           bookmarkOnly = false;
+          unseenOnly = false;
           syncFilterButtonsUI();
           buildSessionList();
           renderQuiz();
@@ -5442,6 +5550,7 @@
         gb.addEventListener('click', () => {
           bookmarkOnly = true;
           mistakeOnly = false;
+          unseenOnly = false;
           syncFilterButtonsUI();
           buildSessionList();
           renderQuiz();
@@ -5505,7 +5614,7 @@ ${renderSourceBlock(q)}
     container.innerHTML = `
       <div class="progress-wrap">
         <div class="progress-meta">
-          <span>進度：第 ${quizPos + 1} / ${sessionList.length} 題（本輪）</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">進度：第 ${quizPos + 1} / ${sessionList.length} 題（本輪）<span class="coverage-pill">已做 ${scopeDone}/${scopeTotal} 題</span></span>
           <span>${progressPct}%</span>
         </div>
         <div class="progress-track">
@@ -5562,6 +5671,11 @@ ${renderSourceBlock(q)}
     answeredCurrent = true;
     lastPicked = picked;
     sessionRecords[quizPos] = { picked };
+
+    if (!Array.isArray(state.answeredIds)) state.answeredIds = [];
+    if (!state.seenCounts || typeof state.seenCounts !== 'object') state.seenCounts = {};
+    if (!state.answeredIds.includes(q.id)) state.answeredIds.push(q.id);
+    state.seenCounts[q.id] = Math.max(0, Math.floor(Number(state.seenCounts[q.id]) || 0)) + 1;
 
     const isOk = picked === q.ans;
     state.attempted++;
@@ -6607,9 +6721,23 @@ ${renderSourceBlock(q)}
     });
   });
 
+  document.getElementById('unseenToggle').addEventListener('click', () => {
+    unseenOnly = !unseenOnly;
+    if (unseenOnly) {
+      mistakeOnly = false;
+      bookmarkOnly = false;
+    }
+    syncFilterButtonsUI();
+    buildSessionList();
+    renderQuiz();
+  });
+
   document.getElementById('mistakeToggle').addEventListener('click', () => {
     mistakeOnly = !mistakeOnly;
-    if (mistakeOnly) bookmarkOnly = false;
+    if (mistakeOnly) {
+      bookmarkOnly = false;
+      unseenOnly = false;
+    }
     syncFilterButtonsUI();
     buildSessionList();
     renderQuiz();
@@ -6617,7 +6745,10 @@ ${renderSourceBlock(q)}
 
   document.getElementById('bookmarkToggle').addEventListener('click', () => {
     bookmarkOnly = !bookmarkOnly;
-    if (bookmarkOnly) mistakeOnly = false;
+    if (bookmarkOnly) {
+      mistakeOnly = false;
+      unseenOnly = false;
+    }
     syncFilterButtonsUI();
     buildSessionList();
     renderQuiz();
@@ -6632,6 +6763,7 @@ ${renderSourceBlock(q)}
     quizCat = weakest.cat;
     mistakeOnly = false;
     bookmarkOnly = false;
+    unseenOnly = false;
     syncFilterButtonsUI();
     buildSessionList();
     renderQuizFilterChips();
@@ -6642,7 +6774,7 @@ ${renderSourceBlock(q)}
   document.getElementById('shuffleQuizBtn').addEventListener('click', () => {
     buildSessionList();
     renderQuiz();
-    showToast('已抽取新一輪題目');
+    showToast('已抽取新一輪題目（優先未做題）');
   });
 
   // Reset modal
@@ -6664,6 +6796,7 @@ ${renderSourceBlock(q)}
     quizCat = '全部';
     mistakeOnly = false;
     bookmarkOnly = false;
+    unseenOnly = false;
     fcCat = '全部';
     fcList = FLASHCARDS.slice();
     fcPos = 0;
@@ -7070,6 +7203,7 @@ ${renderSourceBlock(q)}
       cat: CATEGORIES.includes(quizCat) ? quizCat : '全部',
       mistakeOnly: Boolean(mistakeOnly),
       bookmarkOnly: Boolean(bookmarkOnly),
+      unseenOnly: Boolean(unseenOnly),
       ids: validIds,
       records: cleanRecs,
       pos: Math.max(0, Math.min(quizPos, validIds.length))
@@ -7091,10 +7225,16 @@ ${renderSourceBlock(q)}
       quizCat = CATEGORIES.includes(qs.cat) ? qs.cat : '全部';
       mistakeOnly = Boolean(qs.mistakeOnly);
       bookmarkOnly = Boolean(qs.bookmarkOnly);
-      if (mistakeOnly && bookmarkOnly) bookmarkOnly = false;
+      unseenOnly = Boolean(qs.unseenOnly);
+      if (mistakeOnly) {
+        bookmarkOnly = false;
+        unseenOnly = false;
+      } else if (bookmarkOnly) {
+        unseenOnly = false;
+      }
       if (Array.isArray(qs.ids)) {
         const mapped = qs.ids.map(id => idToIndex.get(id)).filter(idx => typeof idx === 'number');
-        if (mapped.length > 0 || mistakeOnly || bookmarkOnly) {
+        if (mapped.length > 0 || mistakeOnly || bookmarkOnly || unseenOnly) {
           sessionList = mapped;
           sessionRecords = {};
           if (qs.records && typeof qs.records === 'object') {
@@ -7523,6 +7663,7 @@ ${renderSourceBlock(q)}
     if (!st || typeof st !== 'object') return true;
     const hasRecs = st.quizSession && st.quizSession.records && Object.keys(st.quizSession.records).length > 0;
     return (Number(st.attempted) || 0) === 0 &&
+      (!Array.isArray(st.answeredIds) || st.answeredIds.length === 0) &&
       (!Array.isArray(st.bookmarks) || st.bookmarks.length === 0) &&
       (!Array.isArray(st.mistakes) || st.mistakes.length === 0) &&
       !hasRecs &&
@@ -7541,6 +7682,43 @@ ${renderSourceBlock(q)}
         total: Math.max(0, Number(s && s.total) || 0)
       };
     });
+    const cleanMistakes = Array.isArray(raw.mistakes) ? [...new Set(raw.mistakes.filter(id => validIds.has(id)))] : [];
+    const cleanBookmarks = Array.isArray(raw.bookmarks) ? [...new Set(raw.bookmarks.filter(id => validIds.has(id)))] : [];
+    const cleanSeenCounts = {};
+    if (raw.seenCounts && typeof raw.seenCounts === 'object') {
+      Object.keys(raw.seenCounts).forEach(id => {
+        if (!validIds.has(id)) return;
+        const n = Math.floor(Number(raw.seenCounts[id]) || 0);
+        if (n > 0) cleanSeenCounts[id] = n;
+      });
+    }
+    const ansSet = new Set();
+    if (Array.isArray(raw.answeredIds)) {
+      raw.answeredIds.forEach(id => {
+        if (validIds.has(id)) ansSet.add(id);
+      });
+    } else if (raw.answeredIds === undefined) {
+      // Backwards-compatible migration from pre-tracking state
+      cleanMistakes.forEach(id => ansSet.add(id));
+      const qs = raw.quizSession;
+      if (qs && Array.isArray(qs.ids) && qs.records && typeof qs.records === 'object') {
+        Object.keys(qs.records).forEach(k => {
+          const n = Number(k);
+          const rec = qs.records[k];
+          if (!isNaN(n) && n >= 0 && n < qs.ids.length && rec && typeof rec.picked === 'number') {
+            const qid = qs.ids[n];
+            if (validIds.has(qid)) ansSet.add(qid);
+          }
+        });
+      }
+    }
+    Object.keys(cleanSeenCounts).forEach(id => ansSet.add(id));
+    ansSet.forEach(id => {
+      if (!cleanSeenCounts[id] || cleanSeenCounts[id] < 1) cleanSeenCounts[id] = 1;
+    });
+    const cleanLastRoundIds = Array.isArray(raw.lastRoundIds)
+      ? [...new Set(raw.lastRoundIds.filter(id => validIds.has(id)))]
+      : [];
     return {
       theme: raw.theme === 'light' ? 'light' : 'dark',
       sessionLen: ['5', '10', '20', 'all'].includes(String(raw.sessionLen)) ? String(raw.sessionLen) : '10',
@@ -7548,8 +7726,11 @@ ${renderSourceBlock(q)}
       attempted: Math.max(0, Number(raw.attempted) || 0),
       streak: Math.max(0, Number(raw.streak) || 0),
       bestStreak: Math.max(0, Number(raw.bestStreak) || 0),
-      mistakes: Array.isArray(raw.mistakes) ? [...new Set(raw.mistakes.filter(id => validIds.has(id)))] : [],
-      bookmarks: Array.isArray(raw.bookmarks) ? [...new Set(raw.bookmarks.filter(id => validIds.has(id)))] : [],
+      mistakes: cleanMistakes,
+      bookmarks: cleanBookmarks,
+      answeredIds: [...ansSet],
+      seenCounts: cleanSeenCounts,
+      lastRoundIds: cleanLastRoundIds,
       catStats: catStats,
       updatedAt: Math.max(0, Number(raw.updatedAt) || 0),
       resetAt: Math.max(0, Number(raw.resetAt) || 0),
@@ -7570,11 +7751,26 @@ ${renderSourceBlock(q)}
     const cloudNewer = c.updatedAt >= l.updatedAt;
     const primary = cloudNewer ? c : l;
     const statsSrc = c.attempted > l.attempted ? c : (l.attempted > c.attempted ? l : primary);
+    const mergedAnswered = [...new Set([...(l.answeredIds || []), ...(c.answeredIds || [])])];
+    const mergedSeen = {};
+    const allSeenKeys = new Set([
+      ...Object.keys(l.seenCounts || {}),
+      ...Object.keys(c.seenCounts || {}),
+      ...mergedAnswered
+    ]);
+    allSeenKeys.forEach(id => {
+      const lv = Math.floor(Number(l.seenCounts && l.seenCounts[id]) || 0);
+      const cv = Math.floor(Number(c.seenCounts && c.seenCounts[id]) || 0);
+      mergedSeen[id] = Math.max(1, lv, cv);
+    });
     return Object.assign({}, primary, {
       score: statsSrc.score,
       attempted: statsSrc.attempted,
       catStats: statsSrc.catStats,
       mistakes: statsSrc.mistakes,
+      answeredIds: mergedAnswered,
+      seenCounts: mergedSeen,
+      lastRoundIds: Array.isArray(primary.lastRoundIds) ? primary.lastRoundIds : [],
       bestStreak: Math.max(l.bestStreak, c.bestStreak),
       bookmarks: [...new Set([...(l.bookmarks || []), ...(c.bookmarks || [])])],
       updatedAt: Math.max(l.updatedAt, c.updatedAt, Date.now())
@@ -8339,8 +8535,13 @@ ${renderSourceBlock(q)}
 
   const justPairedFromUrl = handleUrlHashPairing();
   applyFullStateToUI();
-  // Persist initial generated session locally so first reload preserves exact question set
-  if (!state.quizSession) {
+  // Persist initial generated session or migrated answeredIds locally without touching updatedAt
+  let needsInitialSave = !state.quizSession;
+  try {
+    const rawCheck = localStorage.getItem(STORAGE_KEY);
+    if (rawCheck && rawCheck.indexOf('"answeredIds"') === -1) needsInitialSave = true;
+  } catch (e) {}
+  if (needsInitialSave) {
     captureRuntimeToState();
     saveState();
   }
