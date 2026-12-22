@@ -2503,8 +2503,8 @@
       </div>
     </div>
     <div class="header-actions">
-      <button type="button" class="icon-btn sync-status-btn is-synced" id="syncBtn" aria-label="自動儲存與跨裝置雲端同步" title="自動儲存狀態與跨裝置雲端同步">
-        <span id="syncDot" class="sync-dot"></span><span id="syncLabel">已自動存</span>
+      <button type="button" class="icon-btn sync-status-btn is-synced" id="syncBtn" aria-label="本機儲存與跨裝置雲端同步" title="目前僅本機儲存；點擊配對即可開啟手機與電腦自動雲端同步">
+        <span id="syncDot" class="sync-dot"></span><span id="syncLabel">僅本機存</span>
       </button>
       <button type="button" class="icon-btn" id="shortcutsBtn" aria-label="鍵盤快捷鍵說明" title="鍵盤快捷鍵 (?)">
         <span>⌨️</span><span class="btn-hide-xs">快捷鍵</span>
@@ -7095,6 +7095,7 @@ ${renderSourceBlock(q)}
       token: '',
       deviceId: makeRandomDeviceId(),
       lastSyncedAt: 0,
+      cloudUpdatedAt: 0,
       dirty: false
     };
     try {
@@ -7109,6 +7110,7 @@ ${renderSourceBlock(q)}
       if (!cfg.deviceId || typeof cfg.deviceId !== 'string') cfg.deviceId = makeRandomDeviceId();
       if (typeof cfg.token !== 'string') cfg.token = '';
       cfg.lastSyncedAt = Number(cfg.lastSyncedAt) || 0;
+      cfg.cloudUpdatedAt = Number(cfg.cloudUpdatedAt) || 0;
       cfg.dirty = Boolean(cfg.dirty);
       return cfg;
     } catch (e) {
@@ -7194,7 +7196,7 @@ ${renderSourceBlock(q)}
         cloudEl.textContent = detailText || '同步金鑰無效或連線失敗';
         cloudEl.className = 'sync-status-val err';
       } else {
-        cloudEl.textContent = '已連線 Cloudflare 雲端（自動雙向同步）';
+        cloudEl.textContent = '已連線 Cloudflare 雲端（答題即時上傳 · 每 30 秒及切回視窗自動拉取）';
         cloudEl.className = 'sync-status-val cloud';
       }
     }
@@ -7217,7 +7219,7 @@ ${renderSourceBlock(q)}
         setSyncIndicator('cloud-ok', '☁️ 已同步', '已自動同步至 Cloudflare 雲端（' + t + '）');
       }
     } else {
-      setSyncIndicator('local-ok', '已自動存', '本機已自動儲存所有進度、本輪位置與速記卡；點擊可配對跨裝置雲端同步');
+      setSyncIndicator('local-ok', '僅本機存', '目前僅本機儲存；點擊配對即可開啟手機與電腦自動雲端同步');
     }
   }
 
@@ -7359,7 +7361,7 @@ ${renderSourceBlock(q)}
       saveSyncConfig();
       scheduleCloudPush(o.immediate ? 0 : 900, Boolean(o.force));
     } else if (ok) {
-      setSyncIndicator('local-ok', '✓ 已自動存', '本機已自動儲存（' + formatSyncClock(Date.now()) + '）');
+      setSyncIndicator('local-ok', '✓ 僅本機存', '已儲存於本機（僅此裝置，點擊可配對雲端同步 · ' + formatSyncClock(Date.now()) + '）');
     }
   }
 
@@ -7705,6 +7707,16 @@ ${renderSourceBlock(q)}
       (Number(st.resetAt) || 0) === 0;
   }
 
+  function hasRealProgress(st) {
+    if (!st || typeof st !== 'object') return false;
+    const hasRecs = st.quizSession && st.quizSession.records && Object.keys(st.quizSession.records).length > 0;
+    return (Number(st.attempted) || 0) > 0 ||
+      (Array.isArray(st.answeredIds) && st.answeredIds.length > 0) ||
+      (Array.isArray(st.bookmarks) && st.bookmarks.length > 0) ||
+      (Array.isArray(st.mistakes) && st.mistakes.length > 0) ||
+      Boolean(hasRecs);
+  }
+
   function sanitizeIncomingState(raw) {
     const base = defaultState();
     if (!raw || typeof raw !== 'object') return base;
@@ -7775,17 +7787,26 @@ ${renderSourceBlock(q)}
     };
   }
 
-  function mergeStates(localSt, cloudSt) {
+  function mergeStates(localSt, cloudSt, opts) {
     const l = sanitizeIncomingState(localSt);
     const c = sanitizeIncomingState(cloudSt);
-    if (c.resetAt > l.updatedAt) return c;
-    if (l.resetAt > c.updatedAt) return l;
+    const ignoreReset = Boolean(opts && opts.ignoreReset);
+    if (!ignoreReset) {
+      if (c.resetAt > l.updatedAt) return c;
+      if (l.resetAt > c.updatedAt) return l;
+    }
     if (isPristineState(l) && !isPristineState(c)) return c;
     if (isPristineState(c) && !isPristineState(l)) return l;
 
     const cloudNewer = c.updatedAt >= l.updatedAt;
     const primary = cloudNewer ? c : l;
-    const statsSrc = c.attempted > l.attempted ? c : (l.attempted > c.attempted ? l : primary);
+    const lAnsLen = Array.isArray(l.answeredIds) ? l.answeredIds.length : 0;
+    const cAnsLen = Array.isArray(c.answeredIds) ? c.answeredIds.length : 0;
+    const statsSrc = c.attempted > l.attempted
+      ? c
+      : (l.attempted > c.attempted
+        ? l
+        : (cAnsLen > lAnsLen ? c : (lAnsLen > cAnsLen ? l : primary)));
     const mergedAnswered = [...new Set([...(l.answeredIds || []), ...(c.answeredIds || [])])];
     const mergedSeen = {};
     const allSeenKeys = new Set([
@@ -7808,6 +7829,7 @@ ${renderSourceBlock(q)}
       lastRoundIds: Array.isArray(primary.lastRoundIds) ? primary.lastRoundIds : [],
       bestStreak: Math.max(l.bestStreak, c.bestStreak),
       bookmarks: [...new Set([...(l.bookmarks || []), ...(c.bookmarks || [])])],
+      resetAt: ignoreReset ? 0 : Math.max(l.resetAt, c.resetAt),
       updatedAt: Math.max(l.updatedAt, c.updatedAt, Date.now())
     });
   }
@@ -7869,6 +7891,7 @@ ${renderSourceBlock(q)}
       const body = JSON.stringify({
         version: 10,
         updatedAt: Number(state.updatedAt) || Date.now(),
+        baseUpdatedAt: Number(syncConfig.cloudUpdatedAt) || 0,
         resetAt: Number(state.resetAt) || 0,
         deviceId: syncConfig.deviceId,
         force: Boolean(o.force),
@@ -7892,20 +7915,25 @@ ${renderSourceBlock(q)}
       }
       const data = await res.json();
       if (data && data.stale && data.data && data.data.state) {
-        // Cloud had a newer state — merge intelligently and push once
+        // Cloud had a newer or concurrent write from another device — merge & push once
         const cloudSt = sanitizeIncomingState(Object.assign({}, data.data.state, {
           updatedAt: data.data.updatedAt || data.data.state.updatedAt,
           resetAt: data.data.resetAt || data.data.state.resetAt
         }));
+        const remoteUpdated = Number(data.data.updatedAt) || cloudSt.updatedAt || 0;
         state = mergeStates(state, cloudSt);
-        state.updatedAt = Math.max(state.updatedAt, (Number(data.data.updatedAt) || 0) + 1);
-        saveState();
+        state.updatedAt = Math.max(state.updatedAt, remoteUpdated + 1, Date.now());
+        syncConfig.cloudUpdatedAt = remoteUpdated;
         applyFullStateToUI();
+        captureRuntimeToState();
+        saveSyncConfig();
+        saveState();
         syncInFlight = false;
         return await pushToCloud({ force: true, silent: true });
       }
       syncConfig.dirty = false;
       syncConfig.lastSyncedAt = Date.now();
+      syncConfig.cloudUpdatedAt = Number(data && data.updatedAt) || Number(state.updatedAt) || Date.now();
       saveSyncConfig();
       setSyncIndicator('cloud-ok', '☁️ 已同步', '已自動同步至 Cloudflare 雲端（' + formatSyncClock(syncConfig.lastSyncedAt) + '）');
       return true;
@@ -7951,25 +7979,74 @@ ${renderSourceBlock(q)}
           return { ok: true, action: 'pushed-initial' };
         }
         syncConfig.lastSyncedAt = Date.now();
+        syncConfig.cloudUpdatedAt = 0;
         syncConfig.dirty = false;
         saveSyncConfig();
         setSyncIndicator('cloud-ok', '☁️ 已同步', '已連線 Cloudflare 雲端（尚未有進度）');
         return { ok: true, action: 'empty' };
       }
 
+      captureRuntimeToState();
       const cloudSt = sanitizeIncomingState(Object.assign({}, rec.state, {
         updatedAt: Number(rec.updatedAt) || Number(rec.state.updatedAt) || 0,
         resetAt: Number(rec.resetAt) || Number(rec.state.resetAt) || 0
       }));
       const localUpdatedAt = Number(state.updatedAt) || 0;
       const cloudUpdatedAt = Number(cloudSt.updatedAt) || 0;
+      const hasNeverSynced = !syncConfig.lastSyncedAt || Boolean(o.isPairing);
+
+      if (hasNeverSynced) {
+        const localHasProg = hasRealProgress(state);
+        const cloudHasProg = hasRealProgress(cloudSt);
+        if (!localHasProg && cloudHasProg) {
+          state = cloudSt;
+          applyFullStateToUI();
+          captureRuntimeToState();
+          saveState();
+          syncConfig.dirty = false;
+          syncConfig.lastSyncedAt = Date.now();
+          syncConfig.cloudUpdatedAt = cloudUpdatedAt;
+          saveSyncConfig();
+          setSyncIndicator('cloud-ok', '☁️ 已同步', '已從雲端還原進度（' + formatSyncClock(syncConfig.lastSyncedAt) + '）');
+          if (o.toastOnUpdate) showToast('☁️ 已從雲端同步進度（答對 ' + state.score + '/' + state.attempted + '）');
+          return { ok: true, action: 'adopted-cloud' };
+        }
+        if (localHasProg && !cloudHasProg) {
+          syncConfig.cloudUpdatedAt = cloudUpdatedAt;
+          saveSyncConfig();
+          syncInFlight = false;
+          await pushToCloud({ force: true, silent: o.silent });
+          return { ok: true, action: 'pushed-initial' };
+        }
+        if (localHasProg && cloudHasProg) {
+          state = mergeStates(state, cloudSt, { ignoreReset: true });
+          state.updatedAt = Math.max(localUpdatedAt, cloudUpdatedAt, Date.now()) + 1;
+          syncConfig.cloudUpdatedAt = cloudUpdatedAt;
+          applyFullStateToUI();
+          captureRuntimeToState();
+          saveSyncConfig();
+          saveState();
+          syncInFlight = false;
+          await pushToCloud({ force: true, silent: true });
+          if (o.toastOnUpdate) showToast('☁️ 首次配對已智能合併雙邊裝置進度');
+          return { ok: true, action: 'merged-initial' };
+        }
+        syncConfig.dirty = false;
+        syncConfig.lastSyncedAt = Date.now();
+        syncConfig.cloudUpdatedAt = cloudUpdatedAt;
+        saveSyncConfig();
+        setSyncIndicator('cloud-ok', '☁️ 已同步', '已連線 Cloudflare 雲端（尚未有進度）');
+        return { ok: true, action: 'up-to-date' };
+      }
 
       if (cloudSt.resetAt > localUpdatedAt) {
         state = cloudSt;
-        saveState();
         applyFullStateToUI();
+        captureRuntimeToState();
+        saveState();
         syncConfig.dirty = false;
         syncConfig.lastSyncedAt = Date.now();
+        syncConfig.cloudUpdatedAt = cloudUpdatedAt;
         saveSyncConfig();
         setSyncIndicator('cloud-ok', '☁️ 已同步', '已同步雲端重置狀態（' + formatSyncClock(syncConfig.lastSyncedAt) + '）');
         if (o.toastOnUpdate) showToast('☁️ 已同步雲端進度');
@@ -7978,10 +8055,12 @@ ${renderSourceBlock(q)}
 
       if (isPristineState(state) && !isPristineState(cloudSt)) {
         state = cloudSt;
-        saveState();
         applyFullStateToUI();
+        captureRuntimeToState();
+        saveState();
         syncConfig.dirty = false;
         syncConfig.lastSyncedAt = Date.now();
+        syncConfig.cloudUpdatedAt = cloudUpdatedAt;
         saveSyncConfig();
         setSyncIndicator('cloud-ok', '☁️ 已同步', '已從雲端還原進度（' + formatSyncClock(syncConfig.lastSyncedAt) + '）');
         if (o.toastOnUpdate) showToast('☁️ 已從雲端同步進度（答對 ' + state.score + '/' + state.attempted + '）');
@@ -7990,21 +8069,26 @@ ${renderSourceBlock(q)}
 
       if (!syncConfig.dirty && cloudUpdatedAt > localUpdatedAt) {
         state = cloudSt;
-        saveState();
         applyFullStateToUI();
+        captureRuntimeToState();
+        saveState();
         syncConfig.dirty = false;
         syncConfig.lastSyncedAt = Date.now();
+        syncConfig.cloudUpdatedAt = cloudUpdatedAt;
         saveSyncConfig();
         setSyncIndicator('cloud-ok', '☁️ 已同步', '已同步最新雲端進度（' + formatSyncClock(syncConfig.lastSyncedAt) + '）');
         if (o.toastOnUpdate) showToast('☁️ 已同步其他裝置嘅最新進度');
         return { ok: true, action: 'adopted-newer' };
       }
 
-      if (syncConfig.dirty && cloudUpdatedAt > (syncConfig.lastSyncedAt || 0) && rec.deviceId !== syncConfig.deviceId) {
+      if (syncConfig.dirty && cloudUpdatedAt > (syncConfig.cloudUpdatedAt || 0) && rec.deviceId !== syncConfig.deviceId) {
         state = mergeStates(state, cloudSt);
         state.updatedAt = Math.max(localUpdatedAt, cloudUpdatedAt, Date.now()) + 1;
-        saveState();
+        syncConfig.cloudUpdatedAt = cloudUpdatedAt;
         applyFullStateToUI();
+        captureRuntimeToState();
+        saveSyncConfig();
+        saveState();
         syncInFlight = false;
         await pushToCloud({ force: true, silent: true });
         if (o.toastOnUpdate) showToast('☁️ 已智能合併雙邊裝置進度');
@@ -8018,6 +8102,7 @@ ${renderSourceBlock(q)}
       }
 
       syncConfig.lastSyncedAt = Date.now();
+      syncConfig.cloudUpdatedAt = cloudUpdatedAt;
       syncConfig.dirty = false;
       saveSyncConfig();
       setSyncIndicator('cloud-ok', '☁️ 已同步', '雲端與本機已是最新（' + formatSyncClock(syncConfig.lastSyncedAt) + '）');
@@ -8039,7 +8124,12 @@ ${renderSourceBlock(q)}
       const rawEp = (params.get('ep') || '').trim();
       if (!rawToken) return false;
 
+      const tokenChanged = syncConfig.token !== rawToken;
       syncConfig.token = rawToken;
+      if (tokenChanged) {
+        syncConfig.lastSyncedAt = 0;
+        syncConfig.cloudUpdatedAt = 0;
+      }
       if (rawEp && /^https?:\/\//i.test(rawEp)) {
         syncConfig.endpoint = rawEp.replace(/\/+$/, '');
       }
@@ -8081,10 +8171,15 @@ ${renderSourceBlock(q)}
         showToast('請先貼上 Sync Key');
         return;
       }
+      const tokenChanged = syncConfig.token !== token;
       syncConfig.token = token;
+      if (tokenChanged) {
+        syncConfig.lastSyncedAt = 0;
+        syncConfig.cloudUpdatedAt = 0;
+      }
       saveSyncConfig();
       if (keyInput) keyInput.value = '';
-      const res = await pullFromCloud({ pushIfEmpty: true, toastOnUpdate: false });
+      const res = await pullFromCloud({ pushIfEmpty: true, toastOnUpdate: true, isPairing: true });
       if (res && res.reason === 'unauthorized') {
         syncConfig.token = '';
         saveSyncConfig();
@@ -8125,6 +8220,8 @@ ${renderSourceBlock(q)}
     syncDisconnectBtn.addEventListener('click', () => {
       syncConfig.token = '';
       syncConfig.dirty = false;
+      syncConfig.lastSyncedAt = 0;
+      syncConfig.cloudUpdatedAt = 0;
       saveSyncConfig();
       renderSyncModalUI();
       showToast('已取消雲端配對（本機進度已完整保留）');
@@ -8181,6 +8278,27 @@ ${renderSourceBlock(q)}
       }
     }
   });
+
+  // Auto-pull when browser window regains focus (e.g. side-by-side desktop + phone)
+  window.addEventListener('focus', () => {
+    if (!isCloudConfigured() || syncInFlight) return;
+    if (syncConfig.dirty) {
+      pushToCloud({ silent: true });
+    } else if (Date.now() - syncLastPullTs > 4000) {
+      pullFromCloud({ silent: true, toastOnUpdate: true });
+    }
+  });
+
+  // Background periodic pull every 30s while active & no modal open
+  setInterval(() => {
+    if (!isCloudConfigured() || document.visibilityState !== 'visible' || syncInFlight || syncPushTimer) return;
+    if (typeof isAnyModalOpen === 'function' && isAnyModalOpen()) return;
+    if (syncConfig.dirty) {
+      pushToCloud({ silent: true });
+    } else if (Date.now() - syncLastPullTs >= 25000) {
+      pullFromCloud({ silent: true, toastOnUpdate: true });
+    }
+  }, 30000);
 
 
   // ==================== v10.4 SCENARIO SITE VISUALS (20) + DEDICATED SVGS (7) + INLINE GLOSSARY SVGS ====================
@@ -8585,7 +8703,7 @@ ${renderSourceBlock(q)}
     showToast('✅ 已透過配對連結連線雲端同步！');
   }
   if (isCloudConfigured()) {
-    pullFromCloud({ pushIfEmpty: justPairedFromUrl, toastOnUpdate: true });
+    pullFromCloud({ pushIfEmpty: justPairedFromUrl, toastOnUpdate: true, isPairing: justPairedFromUrl });
   }
 
   // Initialize Glossary Tab, Modal & Cheat Sheet inline linking
