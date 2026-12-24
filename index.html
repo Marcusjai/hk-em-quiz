@@ -1742,6 +1742,26 @@
   .feedback-body {
     white-space: pre-line;
   }
+  .feedback-body strong,
+  .q-text strong,
+  .fc-ans strong {
+    font-weight: 800;
+    color: var(--text);
+  }
+  .exp-code {
+    display: inline;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.91em;
+    padding: 0.5px 5px;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    color: var(--text);
+  }
+  [data-theme="light"] .exp-code {
+    background: rgba(2, 132, 199, 0.08);
+    border-color: rgba(2, 132, 199, 0.22);
+  }
   .q-top-left {
     display: inline-flex;
     align-items: center;
@@ -5350,6 +5370,14 @@
       .replace(/"/g, '&quot;');
   }
 
+  function formatRichTextHtml(str) {
+    return escHtml(str)
+      .replace(/\*\*([^*\n]+?)\*\*/g, function(_, inner) { return '<strong>' + inner.trim() + '</strong>'; })
+      .replace(/\x60([^\x60\n]+?)\x60/g, function(_, inner) { return '<span class="exp-code">' + inner.trim() + '</span>'; })
+      .replace(/\*\*/g, '')
+      .replace(/\x60/g, '');
+  }
+
   function renderNearestRefsHtml(nearestRef, stopProp) {
     if (!nearestRef) return '';
     const refs = Array.isArray(nearestRef) ? nearestRef : [nearestRef];
@@ -5946,7 +5974,7 @@
             <span>${isOk ? '✅ 答啱！' : `❌ 答錯，正確答案係 ${letters[q.ans]}`}</span>
             <span class="badge ${meta.badge}">${meta.short}</span>
           </div>
-          <p class="feedback-body">${q.exp}</p>
+          <p class="feedback-body">${formatRichTextHtml(q.exp)}</p>
 ${renderScenarioVisualBlock(q, false)}
 ${renderSourceBlock(q)}
         </div>
@@ -5990,7 +6018,7 @@ ${renderSourceBlock(q)}
             </button>
           </div>
         </div>
-        <h2 class="q-text">${q.q}</h2>
+        <h2 class="q-text">${formatRichTextHtml(q.q)}</h2>
         <div class="options-list">${optsHtml}</div>
         ${feedbackHtml}
       </div>
@@ -6097,7 +6125,7 @@ ${renderSourceBlock(q)}
 
     document.getElementById('fcFrontText').textContent = card.front;
     const fcBackEl = document.getElementById('fcBackText');
-    fcBackEl.textContent = card.back;
+    fcBackEl.innerHTML = formatRichTextHtml(card.back);
     linkifyGlossaryInElement(fcBackEl);
     document.getElementById('fcBackRef').textContent = card.ref;
     const fsrc = getSourceForItem(card);
