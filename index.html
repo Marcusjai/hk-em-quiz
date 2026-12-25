@@ -4281,6 +4281,38 @@
   .spr-alarm-blink {
     animation: sprRingBell 0.6s ease-in-out infinite;
   }
+  @keyframes sprBackFlow {
+    from { stroke-dashoffset: 20; }
+    to { stroke-dashoffset: 0; }
+  }
+  .spr-anim-backflow {
+    stroke-dasharray: 6 4;
+    animation: sprBackFlow 0.7s linear infinite;
+  }
+  @keyframes sprDripDown {
+    from { stroke-dashoffset: 18; }
+    to { stroke-dashoffset: 0; }
+  }
+  .spr-anim-drip {
+    stroke-dasharray: 4 5;
+    animation: sprDripDown 0.65s linear infinite;
+  }
+  .spr-leak-pin {
+    cursor: pointer;
+  }
+  .spr-leak-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--spr-border);
+    background: var(--spr-screen);
+    max-width: 100%;
+    box-sizing: border-box;
+  }
   .spr-ctrl-bar {
     display: flex;
     flex-wrap: wrap;
@@ -15699,11 +15731,46 @@ ${(() => {
       badge: 'BSGS 8.1.3.16 & FSD CoP · 三泵壓力開關模擬',
       badgeColor: 'var(--spr-primary)'
     },
+    leak: {
+      badge: '🔍 補壓泵頻密短循環 · 5 大隱蔽微漏剖面',
+      badgeColor: 'var(--spr-warn)'
+    },
     ref: {
       badge: '📐 靜態原理圖 ＋ 68°C 花灑頭實拍 (3 零件標示)',
       badgeColor: 'var(--spr-ok)'
     }
   };
+
+  const SPRINKLER_LEAK_NOTES = {
+    '1': '<strong style="color:var(--spr-err)">① 止回閥 NRV / 報警閥內漏（頭號隱形元兇）：</strong>細鐵鏽或沙粒攝住膠邊，令高壓端 1,000 kPa 水偷偷向後倒流（行內叫 <em>passing</em>）。<strong>點查？</strong>泵房地面完全乾爽，可貼耳聽閥身有冇「嘶嘶」水流聲，或暫關主泵出口閘掣觀察補壓泵係咪即刻唔再短循環！',
+    '2': '<strong style="color:var(--spr-warn)">② 試水放水掣 / 分區閘掣軸封微滲：</strong>末端試水閥關唔實或軸封老化，水珠直接滴落封閉排水斗（Tundish），地面唔會濕。<strong>點查？</strong>逐個檢查放水斗有冇持續滴水、摸下條去水喉有冇特別凍（冰凍代表有水流經過）。',
+    '3': '<strong style="color:var(--spr-primary)">③ 假天花內喉牙 / 卡箍接頭（Victaulic）微滲：</strong>全幢商廈有過千個駁位，生料帶（PTFE）或橡膠圈老化就會逐滴滲水。<strong>點查？</strong>巡查假天花板有冇新水漬或生鏽痕跡，重點睇分支喉頭同花灑跌管接駁位。',
+    '4': '<strong style="color:var(--spr-err)">④ 水泵機械軸封 / 洩壓閥滴漏：</strong>補壓泵或主泵軸心密封件磨損，或洩壓／自動排氣閥關唔實，細水長流滴落泵房地台明渠。<strong>點查？</strong>直接目視泵座底部、集水盤同洩壓喉出口有冇長滴水。',
+    '5': '<strong style="color:var(--spr-warn)">⑤ 管道井豎管 / 地底主管暗漏：</strong>喉管藏於豎井或地底難以目視。<strong>點查？</strong>排除泵房 NRV 同明喉後，跟足 FSD 停機報備程序逐區短暫試關「分區控制閘掣」並觀察壓力錶，鎖定邊一層或邊條豎管跌壓！'
+  };
+
+  function setSprinklerLeakFault(rootEl, faultId) {
+    const key = SPRINKLER_LEAK_NOTES[String(faultId)] ? String(faultId) : '1';
+    if (!rootEl) return;
+    rootEl.setAttribute('data-spr-active-leak', key);
+    rootEl.querySelectorAll('[data-spr-leak-btn]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-spr-leak-btn') === key);
+    });
+    ['1', '2', '3', '4', '5'].forEach(k => {
+      const on = k === key;
+      const fx = rootEl.querySelector('[data-spr-leak-fx="' + k + '"]');
+      if (fx) fx.style.display = on ? '' : 'none';
+      const comp = rootEl.querySelector('[data-spr-leak-comp="' + k + '"]');
+      if (comp) {
+        comp.setAttribute('stroke', on ? 'var(--spr-err)' : 'var(--spr-border)');
+        comp.setAttribute('stroke-width', on ? '2.8' : '1.8');
+      }
+      const pinc = rootEl.querySelector('[data-spr-leak-pinc="' + k + '"]');
+      if (pinc) pinc.setAttribute('r', on ? '12' : '10');
+    });
+    const noteEl = rootEl.querySelector('[data-spr-role="leak-note"]');
+    if (noteEl) noteEl.innerHTML = SPRINKLER_LEAK_NOTES[key];
+  }
 
   let sprinklerSimUidCounter = 0;
 
@@ -15918,11 +15985,12 @@ ${(() => {
       : '';
 
     return '' +
-      '<div class="sprinkler-sim" data-spr-sim="sprinkler_pump_sim" data-spr-active-tab="sim" data-spr-mode="standby" data-spr-duty-run="0" data-spr-standby-run="0" data-spr-jockey-run="0">' +
+      '<div class="sprinkler-sim" data-spr-sim="sprinkler_pump_sim" data-spr-active-tab="sim" data-spr-active-leak="1" data-spr-mode="standby" data-spr-duty-run="0" data-spr-standby-run="0" data-spr-jockey-run="0">' +
         '<div class="bess-bar">' +
-          '<div class="bess-btns" role="group" aria-label="花灑水壓模擬與原理圖實拍分頁">' +
+          '<div class="bess-btns" role="group" aria-label="花灑水壓模擬、微漏剖面與原理圖實拍分頁">' +
             '<button type="button" class="bess-btn active" data-spr-tab="sim">1. 互動水壓模擬</button>' +
-            '<button type="button" class="bess-btn" data-spr-tab="ref">2. 原理圖 ＋ 花灑頭實拍</button>' +
+            '<button type="button" class="bess-btn" data-spr-tab="leak">2. 5 大微漏位置剖面</button>' +
+            '<button type="button" class="bess-btn" data-spr-tab="ref">3. 原理圖 ＋ 花灑頭實拍</button>' +
           '</div>' +
           '<span class="bess-badge" data-spr-role="tab-badge" style="color:' + t.badgeColor + ';border-color:' + t.badgeColor + ';">' + escHtml(t.badge) + '</span>' +
         '</div>' +
@@ -16024,6 +16092,94 @@ ${(() => {
           '</div>' +
         '</div>' +
 
+        '<div data-spr-pane="leak" style="display:none;">' +
+          '<div class="spr-leak-bar" role="group" aria-label="5 大花灑微漏故障位置">' +
+            '<button type="button" class="spr-preset-btn active" data-spr-leak-btn="1">① NRV 止回閥內漏</button>' +
+            '<button type="button" class="spr-preset-btn" data-spr-leak-btn="2">② 試水/閘掣滲漏</button>' +
+            '<button type="button" class="spr-preset-btn" data-spr-leak-btn="3">③ 假天花喉牙/卡箍</button>' +
+            '<button type="button" class="spr-preset-btn" data-spr-leak-btn="4">④ 水泵軸封/洩壓閥</button>' +
+            '<button type="button" class="spr-preset-btn" data-spr-leak-btn="5">⑤ 地底/豎井暗漏</button>' +
+          '</div>' +
+          '<div class="spr-svg-wrap" title="點擊編號切換位置 · 點右上按鈕放大原圖">' +
+            '<div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' +
+            '<svg class="spr-leak-svg" viewBox="0 0 680 248" role="img" aria-label="5 大自動花灑微漏位置大廈剖面圖">' +
+              '<rect x="8" y="114" width="334" height="126" rx="8" fill="var(--spr-card)" stroke="var(--spr-border)" stroke-width="1.5"/>' +
+              '<text x="18" y="132" fill="var(--spr-muted)" font-size="12" font-weight="600">地庫消防泵房 Pump Room</text>' +
+              '<rect x="352" y="10" width="66" height="230" rx="8" fill="var(--spr-card)" stroke="var(--spr-border)" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+              '<text x="385" y="28" text-anchor="middle" fill="var(--spr-muted)" font-size="12" font-weight="600">管道井</text>' +
+              '<rect x="428" y="10" width="244" height="138" rx="8" fill="var(--spr-card)" stroke="var(--spr-border)" stroke-width="1.5"/>' +
+              '<text x="440" y="26" fill="var(--spr-muted)" font-size="12" font-weight="600">樓層假天花內 False Ceiling</text>' +
+              '<line x1="436" y1="118" x2="664" y2="118" stroke="var(--spr-border)" stroke-width="1.5" stroke-dasharray="5 3"/>' +
+              '<text x="550" y="139" text-anchor="middle" fill="var(--spr-muted)" font-size="12">辦公室／商場天花下</text>' +
+              '<rect x="428" y="158" width="244" height="82" rx="8" fill="var(--spr-card)" stroke="var(--spr-border)" stroke-width="1.5"/>' +
+              '<text x="440" y="174" fill="var(--spr-muted)" font-size="12" font-weight="600">排水斗 / 地下總管檢查區</text>' +
+              '<g fill="none" stroke="var(--spr-primary)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.65">' +
+                '<path d="M 96 180 H 142"/>' +
+                '<path d="M 206 180 H 254"/>' +
+                '<path d="M 314 180 H 385 V 85 H 628"/>' +
+                '<path d="M 628 85 V 208" stroke="var(--spr-muted)" stroke-width="3"/>' +
+              '</g>' +
+              '<rect x="20" y="146" width="76" height="68" rx="6" fill="var(--spr-canvas)" stroke="var(--spr-primary)" stroke-width="1.8"/>' +
+              '<rect x="24" y="166" width="68" height="44" rx="4" fill="var(--spr-primary)" opacity="0.18"/>' +
+              '<text x="58" y="174" text-anchor="middle" fill="var(--spr-fg)" font-size="12" font-weight="700">消防水缸</text>' +
+              '<text x="58" y="194" text-anchor="middle" fill="var(--spr-muted)" font-size="12">低壓儲水</text>' +
+              '<rect data-spr-leak-comp="4" x="142" y="156" width="64" height="48" rx="7" fill="var(--spr-canvas)" stroke="var(--spr-border)" stroke-width="1.8"/>' +
+              '<text x="174" y="177" text-anchor="middle" fill="var(--spr-fg)" font-size="12" font-weight="700">消防泵</text>' +
+              '<text x="174" y="195" text-anchor="middle" fill="var(--spr-muted)" font-size="12">機械軸封</text>' +
+              '<rect data-spr-leak-comp="1" x="254" y="154" width="60" height="52" rx="7" fill="var(--spr-canvas)" stroke="var(--spr-err)" stroke-width="2.8"/>' +
+              '<text x="284" y="175" text-anchor="middle" fill="var(--spr-fg)" font-size="12" font-weight="700">NRV 閥</text>' +
+              '<text x="284" y="194" text-anchor="middle" fill="var(--spr-muted)" font-size="12">單向止回</text>' +
+              '<rect data-spr-leak-comp="5" x="373" y="128" width="24" height="24" rx="4" fill="var(--spr-canvas)" stroke="var(--spr-border)" stroke-width="1.8"/>' +
+              '<text x="385" y="116" text-anchor="middle" fill="var(--spr-fg)" font-size="12" font-weight="600">豎管</text>' +
+              '<rect x="444" y="71" width="44" height="28" rx="5" fill="var(--spr-canvas)" stroke="var(--spr-border)" stroke-width="1.6"/>' +
+              '<text x="466" y="89" text-anchor="middle" fill="var(--spr-fg)" font-size="12" font-weight="700">分區掣</text>' +
+              '<rect data-spr-leak-comp="3" x="524" y="72" width="38" height="26" rx="5" fill="var(--spr-canvas)" stroke="var(--spr-border)" stroke-width="1.8"/>' +
+              '<text x="543" y="67" text-anchor="middle" fill="var(--spr-fg)" font-size="12" font-weight="700">卡箍/喉牙</text>' +
+              '<line x1="504" y1="85" x2="504" y2="116" stroke="var(--spr-primary)" stroke-width="2.5"/>' +
+              '<circle cx="504" cy="119" r="4" fill="var(--spr-ok)"/>' +
+              '<rect data-spr-leak-comp="2" x="606" y="71" width="46" height="28" rx="5" fill="var(--spr-canvas)" stroke="var(--spr-border)" stroke-width="1.8"/>' +
+              '<text x="629" y="89" text-anchor="middle" fill="var(--spr-fg)" font-size="12" font-weight="700">放水掣</text>' +
+              '<path d="M 616 206 L 628 222 L 640 206 Z" fill="var(--spr-canvas)" stroke="var(--spr-border)" stroke-width="1.6"/>' +
+              '<text x="606" y="228" text-anchor="end" fill="var(--spr-muted)" font-size="12">封閉排水斗 Tundish</text>' +
+              '<g data-spr-leak-fx="1">' +
+                '<path d="M 326 180 H 214" fill="none" stroke="var(--spr-err)" stroke-width="4" class="spr-anim-backflow"/>' +
+                '<polygon points="212,180 224,173 224,187" fill="var(--spr-err)"/>' +
+                '<rect x="192" y="116" width="144" height="22" rx="5" fill="var(--spr-err)"/>' +
+                '<text x="264" y="131" text-anchor="middle" fill="var(--spr-primary-fg)" font-size="12" font-weight="700">高壓水倒流 · 地下全乾!</text>' +
+              '</g>' +
+              '<g data-spr-leak-fx="2" style="display:none;">' +
+                '<line x1="628" y1="101" x2="628" y2="206" stroke="var(--spr-warn)" stroke-width="4" class="spr-anim-drip"/>' +
+                '<rect x="444" y="182" width="150" height="22" rx="5" fill="var(--spr-warn)"/>' +
+                '<text x="519" y="197" text-anchor="middle" fill="var(--spr-primary-fg)" font-size="12" font-weight="700">偷偷滴落排水斗去水!</text>' +
+              '</g>' +
+              '<g data-spr-leak-fx="3" style="display:none;">' +
+                '<line x1="543" y1="98" x2="543" y2="117" stroke="var(--spr-primary)" stroke-width="3.5" class="spr-anim-drip"/>' +
+                '<ellipse cx="543" cy="119" rx="14" ry="3.5" fill="var(--spr-primary)" opacity="0.5"/>' +
+                '<rect x="444" y="32" width="186" height="21" rx="5" fill="var(--spr-primary)"/>' +
+                '<text x="537" y="46.5" text-anchor="middle" fill="var(--spr-primary-fg)" font-size="12" font-weight="700">假天花膠圈/牙口微滲水珠</text>' +
+              '</g>' +
+              '<g data-spr-leak-fx="4" style="display:none;">' +
+                '<line x1="174" y1="204" x2="174" y2="228" stroke="var(--spr-err)" stroke-width="3.5" class="spr-anim-drip"/>' +
+                '<ellipse cx="174" cy="229" rx="18" ry="3.5" fill="var(--spr-err)" opacity="0.45"/>' +
+                '<rect x="98" y="84" width="152" height="22" rx="5" fill="var(--spr-err)"/>' +
+                '<text x="174" y="99" text-anchor="middle" fill="var(--spr-primary-fg)" font-size="12" font-weight="700">軸封滴水落泵房明渠!</text>' +
+              '</g>' +
+              '<g data-spr-leak-fx="5" style="display:none;">' +
+                '<circle cx="385" cy="140" r="20" fill="var(--spr-warn)" opacity="0.22"/>' +
+                '<line x1="385" y1="152" x2="385" y2="224" stroke="var(--spr-warn)" stroke-width="3.5" class="spr-anim-drip"/>' +
+                '<rect x="438" y="182" width="182" height="22" rx="5" fill="var(--spr-warn)"/>' +
+                '<text x="529" y="197" text-anchor="middle" fill="var(--spr-primary-fg)" font-size="12" font-weight="700">豎井／地底暗滲 · 逐區排查</text>' +
+              '</g>' +
+              '<g class="spr-leak-pin" data-spr-leak-pin="1"><circle data-spr-leak-pinc="1" cx="284" cy="154" r="12" fill="var(--spr-err)" stroke="var(--spr-canvas)" stroke-width="2"/><text x="284" y="158" text-anchor="middle" fill="var(--spr-primary-fg)" font-size="12" font-weight="700">1</text></g>' +
+              '<g class="spr-leak-pin" data-spr-leak-pin="2"><circle data-spr-leak-pinc="2" cx="629" cy="69" r="10" fill="var(--spr-warn)" stroke="var(--spr-canvas)" stroke-width="2"/><text x="629" y="73" text-anchor="middle" fill="var(--spr-primary-fg)" font-size="12" font-weight="700">2</text></g>' +
+              '<g class="spr-leak-pin" data-spr-leak-pin="3"><circle data-spr-leak-pinc="3" cx="543" cy="85" r="10" fill="var(--spr-primary)" stroke="var(--spr-canvas)" stroke-width="2"/><text x="543" y="89" text-anchor="middle" fill="var(--spr-primary-fg)" font-size="12" font-weight="700">3</text></g>' +
+              '<g class="spr-leak-pin" data-spr-leak-pin="4"><circle data-spr-leak-pinc="4" cx="174" cy="156" r="10" fill="var(--spr-err)" stroke="var(--spr-canvas)" stroke-width="2"/><text x="174" y="160" text-anchor="middle" fill="var(--spr-primary-fg)" font-size="12" font-weight="700">4</text></g>' +
+              '<g class="spr-leak-pin" data-spr-leak-pin="5"><circle data-spr-leak-pinc="5" cx="385" cy="140" r="10" fill="var(--spr-warn)" stroke="var(--spr-canvas)" stroke-width="2"/><text x="385" y="144" text-anchor="middle" fill="var(--spr-primary-fg)" font-size="12" font-weight="700">5</text></g>' +
+            '</svg>' +
+          '</div>' +
+          '<div class="spr-status-note" data-spr-role="leak-note">' + SPRINKLER_LEAK_NOTES['1'] + '</div>' +
+        '</div>' +
+
         '<div data-spr-pane="ref" style="display:none;">' +
           '<div class="bess-svg-wrap" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' + staticSvg + '</div>' +
           (photoCardHtml ? '<div class="spr-ref-photo-wrap"><div class="bess-photo-grid">' + photoCardHtml + '</div></div>' : '') +
@@ -16108,7 +16264,7 @@ ${(() => {
       return '⚡ 切換 2 個分頁：一圖串連 ULSD 潔淨柴油 → 曲軸 ≤1,500 rpm → 4 極發電機頭（50 Hz）→ >85% 電氣效率與 ISO 8528-5 PRP 紅線，並對照香港現場及現代機房開架實拍（點擊放大）。';
     }
     if (simKey === 'sprinkler_pump_sim') {
-      return '🚒 切換情景掣或拖動水壓滑桿親身驗證 BSGS 8.1.3.16 & FSD CoP 三級壓力開關與「主／後備泵只可人工手動停泵」紅線；切去第 2 頁可放大靜態原理圖及 68°C 花灑頭實拍標註。';
+      return '🚒 3 大互動分頁：① 水壓模擬驗證 BSGS 8.1.3.16 三級壓力掣與「只可手動停泵」紅線；② 5 大微漏位置剖面圖鎖定補壓泵頻密啟停元兇；③ 放大靜態原理圖與 68°C 花灑頭實拍標註。';
     }
     return '⚡ 併接 L+N 後，LED Driver 壓差 ΔV = 0 V 免受 500V DC 打壞；L–E / N–E 並聯對地仍可查出漏電，但純 L–N 故障會被遮蓋（須另拆 Driver 測 L–N）。仍須先甩配電箱 SPD。';
   }
@@ -16514,6 +16670,20 @@ ${(() => {
       if (simRoot) setSprinklerSimTab(simRoot, sprTab.getAttribute('data-spr-tab'));
       return;
     }
+    const sprLeakBtn = e.target.closest('[data-spr-leak-btn]');
+    if (sprLeakBtn) {
+      e.stopPropagation();
+      const simRoot = sprLeakBtn.closest('[data-spr-sim="sprinkler_pump_sim"]');
+      if (simRoot) setSprinklerLeakFault(simRoot, sprLeakBtn.getAttribute('data-spr-leak-btn'));
+      return;
+    }
+    const sprLeakPin = e.target.closest('[data-spr-leak-pin]');
+    if (sprLeakPin) {
+      e.stopPropagation();
+      const simRoot = sprLeakPin.closest('[data-spr-sim="sprinkler_pump_sim"]');
+      if (simRoot) setSprinklerLeakFault(simRoot, sprLeakPin.getAttribute('data-spr-leak-pin'));
+      return;
+    }
     const sprPreset = e.target.closest('[data-spr-preset]');
     if (sprPreset) {
       e.stopPropagation();
@@ -16665,7 +16835,7 @@ ${(() => {
     }
     if (!e.target.closest('#visualLightboxModal')) {
       const svgZoomTarget = e.target.closest('.svg-zoom-btn, .gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sg-svg-scroll');
-      if (svgZoomTarget && !e.target.closest('button:not(.svg-zoom-btn), a, input, [data-arch-node], [data-open-supply-guide], [data-vis-zoom]')) {
+      if (svgZoomTarget && !e.target.closest('button:not(.svg-zoom-btn), a, input, [data-arch-node], [data-spr-leak-pin], [data-open-supply-guide], [data-vis-zoom]')) {
         const container = svgZoomTarget.classList.contains('svg-zoom-btn')
           ? (svgZoomTarget.closest('.gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sg-svg-scroll, .visual-card') || svgZoomTarget.parentElement)
           : svgZoomTarget;
