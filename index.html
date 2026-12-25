@@ -2205,7 +2205,7 @@
   }
   /* Full-Screen Visual Lightbox Modal */
   #visualLightboxModal {
-    z-index: 80;
+    z-index: 95 !important;
   }
   .lightbox-modal {
     max-width: 980px;
@@ -2216,12 +2216,23 @@
     padding: 14px 16px;
     box-sizing: border-box;
   }
+  @media (min-width: 960px) {
+    .lightbox-modal {
+      max-width: min(95vw, 1360px);
+      width: min(95vw, 1360px);
+      padding: 18px 22px;
+    }
+    .photo-mark-frame.is-lightbox {
+      --stage-h: 64vh;
+    }
+  }
   .lightbox-head {
     align-items: center;
     gap: 8px;
+    flex-wrap: wrap;
   }
   .lightbox-head h3 {
-    flex: 1 1 auto;
+    flex: 1 1 200px;
     min-width: 0;
     line-height: 1.35;
   }
@@ -2230,6 +2241,146 @@
     align-items: center;
     gap: 8px;
     flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .lb-svg-zoom-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+  }
+  .lb-zoom-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 11.4px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .lb-zoom-btn:hover {
+    color: var(--text);
+  }
+  .lb-zoom-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  .lightbox-svg-box {
+    --sg-canvas: #0b1220;
+    --sg-node: #111c32;
+    --sg-border: #334155;
+    --sg-fg: #f1f5f9;
+    --sg-muted: #94a3b8;
+    --sg-l1: #f59e0b;
+    --sg-l2: #cbd5e1;
+    --sg-l3: #94a3b8;
+    --sg-n: #60a5fa;
+    --sg-pe: #34d399;
+    --sg-red: #fb7185;
+    --sg-util: #38bdf8;
+    --sg-bldg: #fbbf24;
+    --ln-canvas: #0b1220; --ln-card: #111c32; --ln-screen: #070d18; --ln-border: #334155; --ln-fg: #f1f5f9; --ln-muted: #94a3b8; --ln-primary: #38bdf8; --ln-warn: #fbbf24; --ln-err: #fb7185; --ln-ok: #34d399;
+    --sd-canvas: #0b1220; --sd-card: #111c32; --sd-screen: #070d18; --sd-border: #334155; --sd-fg: #f1f5f9; --sd-muted: #94a3b8; --sd-primary: #38bdf8; --sd-warn: #fbbf24; --sd-err: #fb7185; --sd-ok: #34d399;
+    --bb-canvas: #0b1220; --bb-card: #111c32; --bb-screen: #070d18; --bb-border: #334155; --bb-fg: #f1f5f9; --bb-muted: #94a3b8; --bb-primary: #38bdf8; --bb-warn: #fbbf24; --bb-err: #fb7185; --bb-ok: #34d399;
+    --sp-canvas: #0b1220; --sp-card: #111c32; --sp-screen: #070d18; --sp-border: #334155; --sp-fg: #f1f5f9; --sp-muted: #94a3b8; --sp-primary: #38bdf8; --sp-warn: #fbbf24; --sp-err: #fb7185; --sp-ok: #34d399;
+    --icw-canvas: #0b1220; --icw-card: #111c32; --icw-screen: #070d18; --icw-border: #334155; --icw-fg: #f1f5f9; --icw-muted: #94a3b8; --icw-primary: #38bdf8; --icw-warn: #fbbf24; --icw-err: #fb7185; --icw-ok: #34d399;
+    --trp-canvas: #0b1220; --trp-card: #111c32; --trp-screen: #070d18; --trp-border: #334155; --trp-fg: #f1f5f9; --trp-muted: #94a3b8; --trp-primary: #38bdf8; --trp-warn: #fbbf24; --trp-err: #fb7185; --trp-ok: #34d399;
+    --bess-canvas: #0b1220; --bess-card: #111c32; --bess-screen: #070d18; --bess-border: #334155; --bess-fg: #f1f5f9; --bess-muted: #94a3b8; --bess-primary: #38bdf8; --bess-warn: #fbbf24; --bess-err: #fb7185; --bess-ok: #34d399;
+    background: #020617;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin: 10px 0 8px;
+    padding: 12px;
+    overflow: auto;
+    max-height: 70vh;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+    text-align: center;
+  }
+  .lightbox-svg-canvas {
+    width: min(100%, 1240px);
+    margin: 0 auto;
+    transition: width 0.16s ease;
+  }
+  .lightbox-svg-canvas svg {
+    display: block;
+    width: 100%;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto;
+  }
+  .svg-zoom-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .svg-zoom-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    background: rgba(56, 189, 248, 0.12);
+    color: #38bdf8;
+    cursor: zoom-in;
+    font-family: inherit;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .svg-zoom-btn:hover {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  [data-theme="light"] .svg-zoom-btn {
+    background: rgba(2, 132, 199, 0.09);
+    border-color: rgba(2, 132, 199, 0.42);
+    color: #0369a1;
+  }
+  [data-theme="light"] .svg-zoom-btn:hover {
+    background: #0284c7;
+    color: #ffffff;
+  }
+  .gloss-svg-wrap,
+  .visual-svg-wrap,
+  .ln-ir-svg-wrap,
+  .sd-svg-wrap,
+  .bb-svg-wrap,
+  .sp-svg-wrap,
+  .icw-svg-wrap,
+  .trp-svg-wrap,
+  .bess-svg-wrap {
+    cursor: zoom-in;
+  }
+  .gloss-svg-wrap:hover,
+  .visual-svg-wrap:hover {
+    border-color: var(--accent);
+  }
+  @media (min-width: 1024px) {
+    .visual-svg-wrap svg,
+    .bess-svg-wrap svg,
+    .ln-ir-svg-wrap svg,
+    .sd-svg-wrap svg,
+    .bb-svg-wrap svg,
+    .sp-svg-wrap svg,
+    .icw-svg-wrap svg,
+    .trp-svg-wrap svg {
+      max-width: 100% !important;
+    }
   }
   .lb-mark-toggle {
     display: inline-flex;
@@ -2497,6 +2648,11 @@
   @media (min-width: 720px) {
     .lb-mark-list {
       grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1180px) {
+    .lb-mark-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
   .lb-mark-row {
@@ -4161,12 +4317,20 @@
       max-height: 94vh;
       padding: 11px;
     }
-    .lightbox-head h3 {
-      font-size: 13.5px !important;
+    .lightbox-head h3#lightboxTitle {
+      font-size: calc(13.5px * var(--fs-scale, 1));
     }
     .lb-mark-toggle {
       font-size: 10.6px;
       padding: 4px 8px;
+    }
+    .lb-zoom-btn {
+      font-size: 10.5px;
+      padding: 3px 7px;
+    }
+    .lightbox-svg-box {
+      padding: 8px;
+      max-height: 62vh;
     }
     .photo-mark-frame.is-lightbox {
       --stage-h: 40vh;
@@ -4382,6 +4546,12 @@
     min-width: 560px;
     max-width: 680px;
   }
+  @media (min-width: 1024px) {
+    .sg-svg-star,
+    .sg-svg-arch {
+      max-width: 100%;
+    }
+  }
   .sg-node {
     cursor: pointer;
   }
@@ -4554,6 +4724,13 @@
     overflow-y: auto;
     padding: 14px 16px !important;
   }
+  @media (min-width: 960px) {
+    .supply-guide-modal {
+      max-width: min(94vw, 1140px) !important;
+      width: min(94vw, 1140px) !important;
+      padding: 20px 24px !important;
+    }
+  }
   #supplyGuideModalSlot .supply-guide-card {
     border: none;
     padding: 4px 0 0;
@@ -4580,6 +4757,307 @@
   .gloss-guide-btn:hover {
     background: rgba(245, 158, 11, 0.24);
     border-color: var(--warn);
+  }
+
+
+  /* ===== DROP 6: WIDESCREEN DESKTOP LAYOUT, 2-COL MODALS/FEEDBACK & GLOBAL FONT SCALE ===== */
+  :root {
+    --fs-scale: 1;
+  }
+  html.font-lg {
+    --fs-scale: 1.12;
+  }
+  html.font-xl {
+    --fs-scale: 1.22;
+  }
+  .q-text {
+    font-size: calc(16px * var(--fs-scale, 1));
+  }
+  .opt-btn {
+    font-size: calc(14.5px * var(--fs-scale, 1));
+  }
+  .feedback-body {
+    font-size: calc(13.8px * var(--fs-scale, 1));
+  }
+  .modal h3.gloss-modal-title {
+    font-size: calc(19px * var(--fs-scale, 1));
+  }
+  .modal h3#lightboxTitle {
+    font-size: calc(15px * var(--fs-scale, 1));
+  }
+  .modal p.gloss-modal-desc {
+    font-size: calc(13.8px * var(--fs-scale, 1));
+    line-height: 1.62;
+    color: var(--text);
+    margin: 0 0 12px 0;
+  }
+  .gloss-plain-txt {
+    font-size: calc(13px * var(--fs-scale, 1));
+  }
+  .gloss-svg-cap {
+    font-size: calc(11.4px * var(--fs-scale, 1));
+  }
+  .verbatim-box {
+    font-size: calc(12px * var(--fs-scale, 1));
+  }
+  .proof-bridge {
+    font-size: calc(12.2px * var(--fs-scale, 1));
+  }
+  .fc-front .fc-title {
+    font-size: calc(19px * var(--fs-scale, 1));
+  }
+  .fc-back .fc-ans {
+    font-size: calc(15px * var(--fs-scale, 1));
+  }
+  .modal p.lightbox-caption {
+    font-size: calc(12.8px * var(--fs-scale, 1));
+    line-height: 1.55;
+    color: var(--text);
+    margin: 0;
+  }
+  .modal p.lightbox-note {
+    font-size: calc(11.4px * var(--fs-scale, 1));
+    color: var(--text-muted);
+    margin: 5px 0 0;
+  }
+  .lb-mark-desc {
+    font-size: calc(11.5px * var(--fs-scale, 1));
+  }
+  .font-scale-btn.is-scaled {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  @media (max-width: 560px) {
+    .header {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .header-actions {
+      flex-wrap: wrap;
+      gap: 5px;
+      max-width: 100%;
+    }
+    .header-actions .icon-btn {
+      padding: 6px 8px;
+      font-size: 12.2px;
+    }
+  }
+  .feedback-split {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .feedback-split-visual,
+  .feedback-split-source {
+    min-width: 0;
+  }
+  .gloss-modal-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .gloss-modal-info,
+  .gloss-modal-visual {
+    min-width: 0;
+  }
+  @media (min-width: 960px) {
+    #glossaryModal .gloss-modal {
+      max-width: min(94vw, 1240px) !important;
+      width: min(94vw, 1240px);
+      padding: 24px 28px !important;
+      max-height: 92vh;
+    }
+    .gloss-modal-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 0.9fr) minmax(500px, 1.4fr);
+      grid-template-rows: auto 1fr;
+      gap: 14px 24px;
+      align-items: start;
+    }
+    .gloss-modal-info {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    #glossPhotoBox {
+      grid-column: 1;
+      grid-row: 2;
+      margin-top: 0;
+    }
+    #glossModalSvg {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      min-width: 0;
+    }
+    #glossModalSvg .gloss-svg-wrap {
+      margin-top: 0;
+      padding: 12px 14px;
+    }
+    .modal h3.gloss-modal-title {
+      font-size: calc(23px * var(--fs-scale, 1));
+    }
+    .modal h3#lightboxTitle {
+      font-size: calc(18px * var(--fs-scale, 1));
+    }
+    .gloss-modal-zh {
+      font-size: calc(16px * var(--fs-scale, 1));
+    }
+    .gloss-modal-full {
+      font-size: calc(13.5px * var(--fs-scale, 1));
+    }
+    .modal p.gloss-modal-desc {
+      font-size: calc(15.5px * var(--fs-scale, 1));
+      line-height: 1.75;
+      color: var(--text);
+    }
+    .gloss-plain-lbl {
+      font-size: calc(12.5px * var(--fs-scale, 1));
+    }
+    .gloss-plain-txt {
+      font-size: calc(15.5px * var(--fs-scale, 1));
+      line-height: 1.7;
+    }
+    .gloss-svg-cap {
+      font-size: calc(13.5px * var(--fs-scale, 1));
+      line-height: 1.55;
+      margin-top: 8px;
+    }
+    #formulaDiagModal .formula-modal {
+      max-width: min(92vw, 1080px) !important;
+      width: min(92vw, 1080px);
+      padding: 24px 28px !important;
+      max-height: 92vh;
+    }
+    .formula-modal-box {
+      font-size: calc(14.5px * var(--fs-scale, 1));
+      padding: 12px 16px;
+    }
+    .formula-modal-note {
+      font-size: calc(13.5px * var(--fs-scale, 1));
+    }
+  }
+  @media (min-width: 1024px) {
+    .app-shell {
+      max-width: min(94vw, 1280px);
+      padding: 26px 28px 56px;
+    }
+    .q-text {
+      font-size: calc(19px * var(--fs-scale, 1));
+      line-height: 1.55;
+    }
+    .feedback-body {
+      font-size: calc(15.5px * var(--fs-scale, 1));
+      line-height: 1.72;
+    }
+    .verbatim-box {
+      font-size: calc(13.8px * var(--fs-scale, 1));
+      line-height: 1.62;
+    }
+    .proof-bridge {
+      font-size: calc(14px * var(--fs-scale, 1));
+      line-height: 1.58;
+    }
+    .modal p.lightbox-caption {
+      font-size: calc(14.8px * var(--fs-scale, 1));
+      line-height: 1.65;
+      color: var(--text);
+    }
+    .modal p.lightbox-note {
+      font-size: calc(12.8px * var(--fs-scale, 1));
+      color: var(--text-muted);
+    }
+    .lb-mark-lbl {
+      font-size: calc(13.5px * var(--fs-scale, 1));
+    }
+    .lb-mark-desc {
+      font-size: calc(12.8px * var(--fs-scale, 1));
+      line-height: 1.55;
+    }
+    .gloss-grid {
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .gloss-card-title {
+      font-size: calc(15.5px * var(--fs-scale, 1));
+    }
+    .gloss-card-zh {
+      font-size: calc(13.5px * var(--fs-scale, 1));
+    }
+    .gloss-card-sub {
+      font-size: calc(12.2px * var(--fs-scale, 1));
+    }
+    .fc-stage {
+      max-width: 1020px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .fc-front .fc-title {
+      font-size: calc(24px * var(--fs-scale, 1));
+    }
+    .fc-back .fc-ans {
+      font-size: calc(16px * var(--fs-scale, 1));
+      line-height: 1.7;
+    }
+    .pillar-card h3 {
+      font-size: calc(17px * var(--fs-scale, 1));
+    }
+    .pillar-card p,
+    .pillar-card li {
+      font-size: calc(14.2px * var(--fs-scale, 1));
+      line-height: 1.6;
+    }
+    .table-wrap table td,
+    .table-wrap table th {
+      font-size: calc(14px * var(--fs-scale, 1));
+      padding: 10px 12px;
+    }
+  }
+  @media (min-width: 1100px) {
+    .options-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .opt-btn {
+      height: 100%;
+      padding: 14px 16px;
+      font-size: calc(15.5px * var(--fs-scale, 1));
+      line-height: 1.5;
+    }
+  }
+  @media (min-width: 1160px) {
+    .feedback-single {
+      max-width: 960px;
+    }
+    .feedback-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.44fr) minmax(0, 0.56fr);
+      grid-template-rows: auto 1fr;
+      gap: 12px 22px;
+      align-items: start;
+    }
+    .feedback-split > .feedback-body {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .feedback-split > .feedback-split-source {
+      grid-column: 1;
+      grid-row: 2;
+    }
+    .feedback-split > .feedback-split-visual {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      position: sticky;
+      top: 16px;
+    }
+    .feedback-split > .feedback-split-visual > .visual-card {
+      margin-top: 0;
+    }
+  }
+  @media (min-width: 1600px) {
+    .app-shell {
+      max-width: min(94vw, 1440px);
+    }
   }
 
 </style>
@@ -4611,6 +5089,9 @@
       </button>
       <button type="button" class="icon-btn" id="backupBtn" aria-label="備份與還原學習進度" title="匯出／匯入 JSON 進度備份">
         <span>💾</span><span class="btn-hide-xs">備份</span>
+      </button>
+      <button type="button" class="icon-btn font-scale-btn" id="fontScaleBtn" aria-label="切換字體大小" title="切換介面字體大小（標準 / 大 / 特大）">
+        <span id="fontScaleIcon">A</span><span id="fontScaleText" class="btn-hide-xs">字體：標準</span>
       </button>
       <button type="button" class="icon-btn" id="themeToggle" aria-label="切換深淺色主題">
         <span id="themeIcon">☀️</span><span id="themeText" class="btn-hide-xs">淺色</span>
@@ -5104,6 +5585,7 @@
             <button type="button" class="sg-sub-btn" data-star-mode="fault" role="tab" aria-selected="false">3. 接地故障迴路 (If = Uo / Zs)</button>
           </div>
           <div class="sg-svg-scroll">
+            <div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>
             <svg id="hkStarSvg" class="sg-svg sg-svg-star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" role="img" aria-label="三相星形接法次級線圈與星點直接接地示意圖">
               <defs>
                 <marker id="arrSgFaultRed" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
@@ -5217,6 +5699,7 @@
             <button type="button" class="sg-sub-btn" data-arch-stage="db" role="tab" aria-selected="false">4. 各層 DB → 最終電路</button>
           </div>
           <div class="sg-svg-scroll">
+            <div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>
             <svg id="hkArchSvg" class="sg-svg sg-svg-arch" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" role="img" aria-label="香港變壓站去到低壓總掣房及各層配電箱架構圖">
               <defs>
                 <marker id="arrSgHv" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
@@ -5487,21 +5970,25 @@
       </div>
       <button type="button" class="gloss-close-btn" id="closeGlossModalBtn" aria-label="關閉術語卡">×</button>
     </div>
-    <span class="gloss-modal-cat" id="glossModalCat"></span>
-    <div class="gloss-modal-plain hidden" id="glossModalPlain"></div>
-    <p class="gloss-modal-desc" id="glossModalDesc"></p>
-    <div id="glossModalSvg"></div>
-    <div class="gloss-photo-box" id="glossPhotoBox">
-      <div class="gloss-photo-head">
-        <span>📷 自訂現場實景相（可選 · 離線 Base64 壓縮儲存）</span>
+    <div class="gloss-modal-grid">
+      <div class="gloss-modal-info">
+        <span class="gloss-modal-cat" id="glossModalCat"></span>
+        <div class="gloss-modal-plain hidden" id="glossModalPlain"></div>
+        <p class="gloss-modal-desc" id="glossModalDesc"></p>
       </div>
-      <div class="gloss-photo-preview hidden" id="glossPhotoPreview">
-        <img id="glossPhotoImg" alt="現場實景相">
-      </div>
-      <div class="gloss-photo-actions">
-        <label class="gloss-photo-btn" for="glossPhotoInput">📁 選擇／拖放本地相片</label>
-        <input type="file" id="glossPhotoInput" accept="image/*" class="hidden">
-        <button type="button" class="gloss-photo-btn danger hidden" id="glossPhotoRemoveBtn">🗑️ 移除相片</button>
+      <div id="glossModalSvg" class="gloss-modal-visual"></div>
+      <div class="gloss-photo-box" id="glossPhotoBox">
+        <div class="gloss-photo-head">
+          <span>📷 自訂現場實景相（可選 · 離線 Base64 壓縮儲存）</span>
+        </div>
+        <div class="gloss-photo-preview hidden" id="glossPhotoPreview">
+          <img id="glossPhotoImg" alt="現場實景相">
+        </div>
+        <div class="gloss-photo-actions">
+          <label class="gloss-photo-btn" for="glossPhotoInput">📁 選擇／拖放本地相片</label>
+          <input type="file" id="glossPhotoInput" accept="image/*" class="hidden">
+          <button type="button" class="gloss-photo-btn danger hidden" id="glossPhotoRemoveBtn">🗑️ 移除相片</button>
+        </div>
       </div>
     </div>
   </div>
@@ -5643,14 +6130,22 @@
 <div class="modal-backdrop hidden" id="visualLightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
   <div class="modal lightbox-modal">
     <div class="gloss-modal-head lightbox-head">
-      <h3 id="lightboxTitle" style="margin:0;font-size:15px;">📷 現場實景示意圖</h3>
+      <h3 id="lightboxTitle" style="margin:0;">📷 現場實景示意圖</h3>
       <div class="lightbox-head-actions">
+        <div class="lb-svg-zoom-bar hidden" id="lbSvgZoomBar" role="group" aria-label="向量圖解縮放比例">
+          <button type="button" class="lb-zoom-btn active" data-lb-svg-zoom="100">100%</button>
+          <button type="button" class="lb-zoom-btn" data-lb-svg-zoom="140">140%</button>
+          <button type="button" class="lb-zoom-btn" data-lb-svg-zoom="180">180%</button>
+        </div>
         <button type="button" class="lb-mark-toggle hidden" id="lbMarkToggle" aria-pressed="true" title="顯示或隱藏相片零件標示">🏷️ 零件標示：開</button>
         <button type="button" class="gloss-close-btn" id="closeLightboxBtn" aria-label="關閉放大圖片">×</button>
       </div>
     </div>
     <div class="lightbox-img-box" id="lightboxImgBox">
       <img id="lightboxImg" class="lightbox-plain-img" src="" alt="現場實景示意圖">
+    </div>
+    <div class="lightbox-svg-box hidden" id="lightboxSvgBox">
+      <div class="lightbox-svg-canvas" id="lightboxSvgCanvas"></div>
     </div>
     <p id="lightboxCaption" class="lightbox-caption"></p>
     <p id="lightboxNote" class="lightbox-note">ℹ️ 標註實景示意圖為教學輔助模擬視覺（非政府官方現場相片）；條文要求請以附載之官方英文原文為準。</p>
@@ -7150,9 +7645,14 @@
             <span>${isOk ? '✅ 答啱！' : `❌ 答錯，正確答案係 ${letters[q.ans]}`}</span>
             <span class="badge ${meta.badge}">${meta.short}</span>
           </div>
-          <p class="feedback-body">${formatRichTextHtml(q.exp)}</p>
-${renderScenarioVisualBlock(q, false)}
-${renderSourceBlock(q)}
+${(() => {
+            const _visHtml = renderScenarioVisualBlock(q, false);
+            const _expHtml = `<p class="feedback-body">${formatRichTextHtml(q.exp)}</p>`;
+            const _srcHtml = renderSourceBlock(q);
+            return _visHtml
+              ? `<div class="feedback-split">${_expHtml}<div class="feedback-split-visual">${_visHtml}</div><div class="feedback-split-source">${_srcHtml}</div></div>`
+              : `<div class="feedback-single">${_expHtml}${_srcHtml}</div>`;
+          })()}
         </div>
         <div class="q-actions">
           <div class="q-nav-group">
@@ -10963,7 +11463,7 @@ ${renderSourceBlock(q)}
         if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
         let p = node.parentElement;
         while (p && p !== rootEl) {
-          if (skipTags.has(p.tagName) || p.classList.contains('gloss-term') || p.classList.contains('ctrlf-chip') || p.classList.contains('verbatim-box') || p.classList.contains('verified-badge') || p.classList.contains('unverified-badge') || p.classList.contains('visual-card') || p.classList.contains('supply-guide-card') || p.classList.contains('ln-ir-sim') || p.classList.contains('sd-sim') || p.classList.contains('bb-sim') || p.classList.contains('sp-sim') || p.classList.contains('icw-sim') || p.classList.contains('fat-sim') || p.classList.contains('trp-sim') || p.classList.contains('bess-sim') || p.classList.contains('mccb-sim') || p.classList.contains('genset-sim') || p.classList.contains('photo-stage') || p.classList.contains('photo-mark-frame') || p.classList.contains('photo-pin-layer') || p.classList.contains('photo-mark-pill') || p.classList.contains('lb-mark-legend') || p.tagName.toLowerCase() === 'svg') {
+          if (skipTags.has(p.tagName) || p.classList.contains('gloss-term') || p.classList.contains('ctrlf-chip') || p.classList.contains('verbatim-box') || p.classList.contains('verified-badge') || p.classList.contains('unverified-badge') || p.classList.contains('visual-card') || p.classList.contains('supply-guide-card') || p.classList.contains('ln-ir-sim') || p.classList.contains('sd-sim') || p.classList.contains('bb-sim') || p.classList.contains('sp-sim') || p.classList.contains('icw-sim') || p.classList.contains('fat-sim') || p.classList.contains('trp-sim') || p.classList.contains('bess-sim') || p.classList.contains('mccb-sim') || p.classList.contains('genset-sim') || p.classList.contains('photo-stage') || p.classList.contains('photo-mark-frame') || p.classList.contains('photo-pin-layer') || p.classList.contains('photo-mark-pill') || p.classList.contains('lb-mark-legend') || p.classList.contains('svg-zoom-bar') || p.classList.contains('svg-zoom-btn') || p.classList.contains('lb-svg-zoom-bar') || p.tagName.toLowerCase() === 'svg') {
             return NodeFilter.FILTER_REJECT;
           }
           p = p.parentElement;
@@ -11099,7 +11599,7 @@ ${renderSourceBlock(q)}
       ? `<div class="gloss-guide-btn-wrap"><button type="button" class="gloss-guide-btn" data-open-supply-guide="${sgTabMap[id]}">⚡ 開啟互動圖解：變壓器 · 星形接地 (Uo=220V) · 供電架構</button></div>`
       : '';
     const extraDiagHtml = (item.diag === 'ghosting' && typeof SCENARIO_EXTRA_SVGS !== 'undefined' && SCENARIO_EXTRA_SVGS.ghosting_diag_fix)
-      ? `<div class="gloss-svg-wrap" style="margin-top:8px;">${SCENARIO_EXTRA_SVGS.ghosting_diag_fix.svg}<div class="gloss-svg-cap">${SCENARIO_EXTRA_SVGS.ghosting_diag_fix.cap}</div></div>`
+      ? `<div class="gloss-svg-wrap" style="margin-top:8px;" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>${SCENARIO_EXTRA_SVGS.ghosting_diag_fix.svg}<div class="gloss-svg-cap">${SCENARIO_EXTRA_SVGS.ghosting_diag_fix.cap}</div></div>`
       : '';
     const irSimHtml = (id === 'ir' && typeof renderLnIrSimHtml === 'function')
       ? `<div class="visual-card" style="margin-top:8px;"><div class="visual-card-head"><span class="visual-card-title">⚡ 互動原理圖 · Code 21B(5)(e)(iv) 併接 (L+N)→E 並聯測 IR</span></div>${renderLnIrSimHtml()}<div class="visual-card-foot">⚡ 併接 L+N 後，LED Driver 壓差 ΔV = 0 V 免受 500V DC 打壞；L–E 漏電照樣被測出，但純 L–N 故障會被遮蓋（仍須先甩配電箱 SPD）。</div></div>`
@@ -11132,7 +11632,7 @@ ${renderSourceBlock(q)}
     } else if (item.diag && GLOSSARY_SVGS[item.diag]) {
       const d = GLOSSARY_SVGS[item.diag];
       const gmSvg = typeof prefixSvgDefs === 'function' ? prefixSvgDefs(d.svg, 'gm_') : d.svg;
-      svgBox.innerHTML = `<div class="gloss-svg-wrap">${gmSvg}<div class="gloss-svg-cap">${d.cap}</div>${sgBtnHtml}</div>${realPhotosHtml}${extraDiagHtml}${irSimHtml}${sdSimHtml}${fatSimHtml}${trpSimHtml}${icwSimHtml}`;
+      svgBox.innerHTML = `<div class="gloss-svg-wrap" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>${gmSvg}<div class="gloss-svg-cap">${d.cap}</div>${sgBtnHtml}</div>${realPhotosHtml}${extraDiagHtml}${irSimHtml}${sdSimHtml}${fatSimHtml}${trpSimHtml}${icwSimHtml}`;
     } else {
       svgBox.innerHTML = sgBtnHtml + realPhotosHtml + extraDiagHtml + irSimHtml + sdSimHtml + fatSimHtml + trpSimHtml + icwSimHtml;
     }
@@ -11147,7 +11647,8 @@ ${renderSourceBlock(q)}
   function closeAllModals() {
     const lb = document.getElementById('visualLightboxModal');
     if (lb && !lb.classList.contains('hidden')) {
-      lb.classList.add('hidden');
+      if (typeof closeVisualLightbox === 'function') closeVisualLightbox();
+      else lb.classList.add('hidden');
       return;
     }
     if (typeof closeSupplyGuideModal === 'function') closeSupplyGuideModal();
@@ -12982,6 +13483,28 @@ ${renderSourceBlock(q)}
     }
   }
 
+  function prefixAllSvgIds(svgStr, prefix) {
+    if (!svgStr || !prefix) return svgStr || '';
+    const ids = [];
+    const idRe = /\sid="([^"]+)"/g;
+    let m;
+    while ((m = idRe.exec(svgStr)) !== null) {
+      if (ids.indexOf(m[1]) === -1) ids.push(m[1]);
+    }
+    if (ids.length === 0) return svgStr;
+    let outSvg = svgStr;
+    for (let i = 0; i < ids.length; i++) {
+      const oldId = ids[i];
+      const newId = prefix + oldId;
+      outSvg = outSvg.split('id="' + oldId + '"').join('id="' + newId + '"');
+      outSvg = outSvg.split('url(#' + oldId + ')').join('url(#' + newId + ')');
+      outSvg = outSvg.split('href="#' + oldId + '"').join('href="#' + newId + '"');
+      outSvg = outSvg.split('xlink:href="#' + oldId + '"').join('xlink:href="#' + newId + '"');
+      outSvg = outSvg.split('aria-labelledby="' + oldId + '"').join('aria-labelledby="' + newId + '"');
+    }
+    return outSvg;
+  }
+
   function prefixSvgDefs(svgStr, prefix) {
     if (!svgStr || !prefix) return svgStr || '';
     const ids = [];
@@ -14726,8 +15249,8 @@ ${renderSourceBlock(q)}
           '</div>' +
           '<span class="bess-badge" data-bess-role="badge" style="color:' + t.badgeColor + ';border-color:' + t.badgeColor + ';">' + escHtml(t.badge) + '</span>' +
         '</div>' +
-        '<div class="bess-svg-wrap" data-bess-pane="supply">' + supSvg + '</div>' +
-        '<div class="bess-svg-wrap" data-bess-pane="arch" style="display:none;">' + archSvg + '</div>' +
+        '<div class="bess-svg-wrap" data-bess-pane="supply" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' + supSvg + '</div>' +
+        '<div class="bess-svg-wrap" data-bess-pane="arch" style="display:none;" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' + archSvg + '</div>' +
         '<div data-bess-pane="real" style="display:none;">' +
           '<div class="bess-real-banner">' +
             '<span class="bess-real-pill">🇭🇰 香港現場實拍優先 (7 張)</span>' +
@@ -14813,7 +15336,7 @@ ${renderSourceBlock(q)}
           '</div>' +
           '<span class="bess-badge" data-mccb-role="badge" style="color:' + t.badgeColor + ';border-color:' + t.badgeColor + ';">' + escHtml(t.badge) + '</span>' +
         '</div>' +
-        '<div class="bess-svg-wrap" data-mccb-pane="diag">' + diagSvg + '</div>' +
+        '<div class="bess-svg-wrap" data-mccb-pane="diag" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' + diagSvg + '</div>' +
         '<div data-mccb-pane="real" style="display:none;">' +
           '<div class="bess-real-banner">' +
             '<span class="bess-real-pill is-overseas">🌍 外國／廠方真實硬體實拍 (5 張)</span>' +
@@ -14889,7 +15412,7 @@ ${renderSourceBlock(q)}
           '</div>' +
           '<span class="bess-badge" data-genset-role="badge" style="color:' + t.badgeColor + ';border-color:' + t.badgeColor + ';">' + escHtml(t.badge) + '</span>' +
         '</div>' +
-        '<div class="bess-svg-wrap" data-genset-pane="diag">' + diagSvg + '</div>' +
+        '<div class="bess-svg-wrap" data-genset-pane="diag" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' + diagSvg + '</div>' +
         '<div data-genset-pane="real" style="display:none;">' +
           '<div class="bess-real-banner">' +
             '<span class="bess-real-pill">🇭🇰 香港現場實拍優先 (1 張)</span>' +
@@ -15093,7 +15616,7 @@ ${renderSourceBlock(q)}
 
     const svgPaneHtml = svgMarkup ? `
       <div class="visual-pane-svg${activePane.key !== 'svg' ? ' hidden' : ''}" data-vis-pane="svg">
-        <div class="visual-svg-wrap">${svgMarkup}</div>
+        <div class="visual-svg-wrap" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>${svgMarkup}</div>
         <div class="visual-card-foot">📐 ${escHtml(svgCap)}</div>
       </div>
     ` : '';
@@ -15107,7 +15630,7 @@ ${renderSourceBlock(q)}
 
     const svg2PaneHtml = svg2Markup ? `
       <div class="visual-pane-svg2${activePane.key !== 'svg2' ? ' hidden' : ''}" data-vis-pane="svg2">
-        <div class="visual-svg-wrap">${svg2Markup}</div>
+        <div class="visual-svg-wrap" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>${svg2Markup}</div>
         <div class="visual-card-foot">🔁 ${escHtml(svg2Cap)}</div>
       </div>
     ` : '';
@@ -15230,16 +15753,101 @@ ${renderSourceBlock(q)}
       '<div class="lb-mark-list">' + rowsHtml + '</div>';
   }
 
+  let lbSvgCloneUid = 0;
+
+  function setLightboxSvgZoom(pct) {
+    const canvas = document.getElementById('lightboxSvgCanvas');
+    const box = document.getElementById('lightboxSvgBox');
+    const zoomBar = document.getElementById('lbSvgZoomBar');
+    const safePct = (pct === 140 || pct === 180) ? pct : 100;
+    if (canvas) {
+      canvas.style.width = safePct === 100 ? '' : (safePct + '%');
+    }
+    if (box && safePct === 100) {
+      box.scrollLeft = 0;
+      box.scrollTop = 0;
+    }
+    if (zoomBar) {
+      zoomBar.querySelectorAll('[data-lb-svg-zoom]').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.getAttribute('data-lb-svg-zoom')) === safePct);
+      });
+    }
+  }
+
+  function closeVisualLightbox() {
+    const modal = document.getElementById('visualLightboxModal');
+    if (modal) modal.classList.add('hidden');
+    clearLightboxActivePin();
+    const svgCanvas = document.getElementById('lightboxSvgCanvas');
+    if (svgCanvas) svgCanvas.innerHTML = '';
+  }
+
+  function openSvgLightbox(svgEl, titleText, captionText) {
+    if (!svgEl) return;
+    const modal = document.getElementById('visualLightboxModal');
+    const imgBox = document.getElementById('lightboxImgBox');
+    const svgBox = document.getElementById('lightboxSvgBox');
+    const svgCanvas = document.getElementById('lightboxSvgCanvas');
+    const zoomBar = document.getElementById('lbSvgZoomBar');
+    const toggleBtn = document.getElementById('lbMarkToggle');
+    const legendEl = document.getElementById('lbMarkLegend');
+    const title = document.getElementById('lightboxTitle');
+    const cap = document.getElementById('lightboxCaption');
+    const noteEl = document.getElementById('lightboxNote');
+    if (!modal || !svgBox || !svgCanvas) return;
+
+    activeLightboxPhotoKey = null;
+    activeLightboxPinN = null;
+    if (imgBox) imgBox.classList.add('hidden');
+    if (toggleBtn) toggleBtn.classList.add('hidden');
+    if (legendEl) {
+      legendEl.innerHTML = '';
+      legendEl.classList.add('hidden');
+    }
+    svgBox.classList.remove('hidden');
+    if (zoomBar) zoomBar.classList.remove('hidden');
+
+    const clone = svgEl.cloneNode(true);
+    clone.style.maxWidth = 'none';
+    clone.style.minWidth = '0';
+    clone.style.width = '100%';
+    clone.style.height = 'auto';
+    const rawHtml = clone.outerHTML;
+    const safeSvgHtml = prefixAllSvgIds(rawHtml, 'lbz' + (++lbSvgCloneUid) + '_');
+    svgCanvas.innerHTML = safeSvgHtml;
+    setLightboxSvgZoom(100);
+
+    const cleanTitle = (titleText && String(titleText).trim())
+      ? String(titleText).trim()
+      : (svgEl.getAttribute('aria-label') || '工程向量原理圖解');
+    if (title) title.textContent = '📐 向量圖解放大 · ' + cleanTitle;
+    if (cap) cap.textContent = captionText ? String(captionText).trim() : '';
+    if (noteEl) {
+      noteEl.textContent = '🔍 向量原圖無限清晰放大 — 可點上方 100% / 140% / 180% 縮放檢視細部標註，按 Esc 或點背景關閉（不會關閉底層視窗）。';
+    }
+    const innerModal = modal.querySelector('.lightbox-modal');
+    if (innerModal) innerModal.scrollTop = 0;
+    modal.classList.remove('hidden');
+  }
+
   function openVisualLightbox(photoKey) {
     const v = SCENARIO_VISUALS[photoKey];
     if (!v || !v.src) return;
     const modal = document.getElementById('visualLightboxModal');
     const imgBox = document.getElementById('lightboxImgBox');
+    const svgBox = document.getElementById('lightboxSvgBox');
+    const svgCanvas = document.getElementById('lightboxSvgCanvas');
+    const zoomBar = document.getElementById('lbSvgZoomBar');
     const title = document.getElementById('lightboxTitle');
     const cap = document.getElementById('lightboxCaption');
     const toggleBtn = document.getElementById('lbMarkToggle');
     const legendEl = document.getElementById('lbMarkLegend');
     if (!modal || !imgBox) return;
+
+    if (svgBox) svgBox.classList.add('hidden');
+    if (svgCanvas) svgCanvas.innerHTML = '';
+    if (zoomBar) zoomBar.classList.add('hidden');
+    imgBox.classList.remove('hidden');
 
     activeLightboxPhotoKey = photoKey;
     activeLightboxPinN = null;
@@ -15288,6 +15896,12 @@ ${renderSourceBlock(q)}
 
   // Delegated click handler for visual zoom, photo/SVG/sim tab switcher & interactive schematic toggles (never flips flashcards!)
   document.addEventListener('click', (e) => {
+    const lbZoomBtn = e.target.closest('[data-lb-svg-zoom]');
+    if (lbZoomBtn) {
+      e.stopPropagation();
+      setLightboxSvgZoom(Number(lbZoomBtn.getAttribute('data-lb-svg-zoom')));
+      return;
+    }
     const lbToggle = e.target.closest('#lbMarkToggle');
     if (lbToggle) {
       e.stopPropagation();
@@ -15435,6 +16049,38 @@ ${renderSourceBlock(q)}
     if (zoomEl) {
       e.stopPropagation();
       openVisualLightbox(zoomEl.getAttribute('data-vis-zoom'));
+      return;
+    }
+    if (!e.target.closest('#visualLightboxModal')) {
+      const svgZoomTarget = e.target.closest('.svg-zoom-btn, .gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .sg-svg-scroll');
+      if (svgZoomTarget && !e.target.closest('button:not(.svg-zoom-btn), a, input, [data-arch-node], [data-open-supply-guide], [data-vis-zoom]')) {
+        const container = svgZoomTarget.classList.contains('svg-zoom-btn')
+          ? (svgZoomTarget.closest('.gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .sg-svg-scroll, .visual-card') || svgZoomTarget.parentElement)
+          : svgZoomTarget;
+        const svgEl = container ? container.querySelector('svg') : null;
+        if (svgEl) {
+          e.stopPropagation();
+          let titleTxt = '';
+          let capTxt = '';
+          const glossM = container.closest('#glossaryModal');
+          const formM = container.closest('#formulaDiagModal');
+          const visCard = container.closest('.visual-card');
+          if (glossM) {
+            const gt = glossM.querySelector('#glossModalTitle');
+            const gz = glossM.querySelector('#glossModalZh');
+            titleTxt = (gt ? gt.textContent.trim() : '') + (gz && gz.textContent.trim() ? ' — ' + gz.textContent.trim() : '');
+          } else if (formM) {
+            const ft = formM.querySelector('#formulaModalTitle');
+            titleTxt = ft ? ft.textContent.replace(/^📐s*/, '').trim() : '';
+          } else if (visCard) {
+            const vt = visCard.querySelector('.visual-card-title');
+            titleTxt = vt ? vt.textContent.trim() : '';
+          }
+          const capEl = container.querySelector('.gloss-svg-cap') || (visCard && visCard.querySelector('.visual-card-foot'));
+          if (capEl) capTxt = capEl.textContent.trim();
+          openSvgLightbox(svgEl, titleTxt, capTxt);
+        }
+      }
     }
   });
 
@@ -15453,9 +16099,9 @@ ${renderSourceBlock(q)}
   const visualLightboxModalEl = document.getElementById('visualLightboxModal');
   if (visualLightboxModalEl) {
     const closeLbBtn = document.getElementById('closeLightboxBtn');
-    if (closeLbBtn) closeLbBtn.addEventListener('click', () => visualLightboxModalEl.classList.add('hidden'));
+    if (closeLbBtn) closeLbBtn.addEventListener('click', closeVisualLightbox);
     visualLightboxModalEl.addEventListener('click', (e) => {
-      if (e.target === visualLightboxModalEl) visualLightboxModalEl.classList.add('hidden');
+      if (e.target === visualLightboxModalEl) closeVisualLightbox();
     });
   }
 
@@ -15711,7 +16357,7 @@ ${renderSourceBlock(q)}
       const entry = typeof resolveInlineSvg === 'function' ? resolveInlineSvg(k) : (GLOSSARY_SVGS[k] || null);
       if (entry && entry.svg) {
         const safeSvg = typeof prefixSvgDefs === 'function' ? prefixSvgDefs(entry.svg, 'fmd_' + idx + '_' + kIdx + '_') : entry.svg;
-        blocks.push('<div class="gloss-svg-wrap" style="margin-top:' + (kIdx > 0 ? '10px' : '0') + ';">' + safeSvg + '<div class="gloss-svg-cap">' + escHtml(entry.cap || '') + '</div></div>');
+        blocks.push('<div class="gloss-svg-wrap" style="margin-top:' + (kIdx > 0 ? '10px' : '0') + ';" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' + safeSvg + '<div class="gloss-svg-cap">' + escHtml(entry.cap || '') + '</div></div>');
       }
     });
     if (item.supplyGuideTab) {
@@ -15757,6 +16403,49 @@ ${renderSourceBlock(q)}
       if (e.target === formulaModalEl) formulaModalEl.classList.add('hidden');
     });
   }
+
+  // ==================== DROP 6 GLOBAL FONT SIZE SCALE (SEPARATE localStorage KEY) ====================
+  const FONT_SCALE_KEY = 'hk_em_quiz_font_scale';
+  const FONT_SCALES = [
+    { key: 'normal', cls: '', icon: 'A', label: '字體：標準' },
+    { key: 'lg', cls: 'font-lg', icon: 'A+', label: '字體：大' },
+    { key: 'xl', cls: 'font-xl', icon: 'A++', label: '字體：特大' }
+  ];
+  let currentFontScaleIdx = 0;
+
+  function applyFontScale(scaleKey, persist) {
+    const foundIdx = FONT_SCALES.findIndex(s => s.key === scaleKey);
+    currentFontScaleIdx = foundIdx >= 0 ? foundIdx : 0;
+    const cfg = FONT_SCALES[currentFontScaleIdx];
+    document.documentElement.classList.remove('font-lg', 'font-xl');
+    if (cfg.cls) document.documentElement.classList.add(cfg.cls);
+    const btn = document.getElementById('fontScaleBtn');
+    const iconEl = document.getElementById('fontScaleIcon');
+    const txtEl = document.getElementById('fontScaleText');
+    if (iconEl) iconEl.textContent = cfg.icon;
+    if (txtEl) txtEl.textContent = cfg.label;
+    if (btn) btn.classList.toggle('is-scaled', cfg.key !== 'normal');
+    if (persist) {
+      try { localStorage.setItem(FONT_SCALE_KEY, cfg.key); } catch (e) {}
+    }
+  }
+
+  (function initFontScale() {
+    let saved = 'normal';
+    try {
+      const raw = localStorage.getItem(FONT_SCALE_KEY);
+      if (raw === 'lg' || raw === 'xl' || raw === 'normal') saved = raw;
+    } catch (e) {}
+    applyFontScale(saved, false);
+    const fsBtn = document.getElementById('fontScaleBtn');
+    if (fsBtn) {
+      fsBtn.addEventListener('click', () => {
+        const next = FONT_SCALES[(currentFontScaleIdx + 1) % FONT_SCALES.length];
+        applyFontScale(next.key, true);
+        if (typeof showToast === 'function') showToast('已切換' + next.label);
+      });
+    }
+  })();
 
 
   // Init (v10.2 Full Auto-Save Resume + Auto Cloud Sync)
