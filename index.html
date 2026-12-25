@@ -4504,7 +4504,63 @@
   /* ===== OFFLINE INTERACTIVE SINGLE-PHASING OVERCURRENT SIMULATOR (.spd-sim) ===== */
 
   /* ===== OFFLINE INTERACTIVE BSGS 7.2.11.10 METERING COMPARTMENT & CT CHAMBER SIM (.bms-sim) ===== */
-/* ===== INTERACTIVE L1-L2 380V MULTIMETER & SQRT(3) PROOF SIM (.v380-sim) ===== */
+/* ===== INTERACTIVE 3-STEP SQRT(3) GEOMETRIC PROOF SIM (.r3p-sim) ===== */
+  .r3p-sim {
+    --r3p-bg: #0b1220;
+    --r3p-card: #111c32;
+    --r3p-screen: #070d18;
+    --r3p-border: #334155;
+    --r3p-fg: #f1f5f9;
+    --r3p-muted: #94a3b8;
+    --r3p-primary: #38bdf8;
+    --r3p-primary-fg: #0b1120;
+    --r3p-ok: #34d399;
+    --r3p-warn: #fbbf24;
+    --r3p-err: #f87171;
+    background: var(--r3p-bg);
+    color: var(--r3p-fg);
+    padding: 10px 12px;
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  [data-theme="light"] .r3p-sim {
+    --r3p-bg: #f8fafc;
+    --r3p-card: #ffffff;
+    --r3p-screen: #f1f5f9;
+    --r3p-border: #cbd5e1;
+    --r3p-fg: #0f172a;
+    --r3p-muted: #475569;
+    --r3p-primary: #0284c7;
+    --r3p-primary-fg: #ffffff;
+    --r3p-ok: #059669;
+    --r3p-warn: #d97706;
+    --r3p-err: #dc2626;
+  }
+  .r3p-tabs {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    padding-bottom: 8px; margin-bottom: 10px;
+    border-bottom: 1px solid rgba(148,163,184,0.2);
+  }
+  .r3p-tab {
+    background: var(--r3p-card); color: var(--r3p-fg);
+    border: 1px solid var(--r3p-border); border-radius: 7px;
+    padding: 5px 9px; font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .r3p-tab:hover { border-color: var(--r3p-primary); }
+  .r3p-tab.active { background: var(--r3p-primary); color: var(--r3p-primary-fg); border-color: var(--r3p-primary); }
+  .r3p-tab.active.r3p-warn { background: var(--r3p-warn); color: var(--r3p-primary-fg); border-color: var(--r3p-warn); }
+  .r3p-tab.active.r3p-ok { background: var(--r3p-ok); color: var(--r3p-primary-fg); border-color: var(--r3p-ok); }
+  .r3p-pane { display: none; width: 100%; overflow-x: auto; }
+  .r3p-pane.active { display: block; }
+  .r3p-pane svg { width: 100%; min-width: 560px; height: auto; display: block; }
+  .r3p-note {
+    margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(148,163,184,0.2);
+    font-size: 0.8rem; line-height: 1.55; color: var(--r3p-fg);
+  }
+  .r3p-note sub { font-size: 0.74em; line-height: 0; vertical-align: sub; }
+
+  /* ===== INTERACTIVE L1-L2 380V MULTIMETER & SQRT(3) PROOF SIM (.v380-sim) ===== */
   .v380-sim {
     --v380-bg: #0b1220;
     --v380-card: #111c32;
@@ -6580,6 +6636,8 @@
     <div id="cheatLnIrSimSlot" style="margin-bottom:14px;"></div>
     <div class="section-title">⚡ 互動原理圖：星三角（Star-Delta）主迴路接線、1/√3 推導與聯鎖短路</div>
     <div id="cheatStarDeltaSimSlot" style="margin-bottom:14px;"></div>
+    <div class="section-title">📐 互動原理圖：√3（1.732）係點嚟？（360°÷3=120° · 劈開變 380V · 功率公式點解唔係 3）</div>
+    <div id="cheatRoot3ProofSlot" style="margin-bottom:14px;"></div>
     <div class="section-title">🔧 實戰故障排查速查 (Troubleshooting Quick Flow)</div>
     <div class="table-wrap">
       <table>
@@ -12398,6 +12456,9 @@ ${(() => {
     const irSimHtml = (id === 'ir' && typeof renderLnIrSimHtml === 'function')
       ? `<div class="visual-card" style="margin-top:8px;"><div class="visual-card-head"><span class="visual-card-title">⚡ 互動原理圖 · Code 21B(5)(e)(iv) 併接 (L+N)→E 並聯測 IR</span></div>${renderLnIrSimHtml()}<div class="visual-card-foot">⚡ 併接 L+N 後，LED Driver 壓差 ΔV = 0 V 免受 500V DC 打壞；L–E 漏電照樣被測出，但純 L–N 故障會被遮蓋（仍須先甩配電箱 SPD）。</div></div>`
       : '';
+    const r3pSimHtml = ((id === 'neutral_earth' || id === 'phase_seq') && typeof renderRoot3ProofSimHtml === 'function')
+      ? `<div class="visual-card" style="margin-top:8px;"><div class="visual-card-head"><span class="visual-card-title">📐 3 步互動推導 · √3 係點嚟？（360°÷3=120° · 劈開變 380V · 功率公式點解係 √3）</span></div>${renderRoot3ProofSimHtml()}<div class="visual-card-foot">${escHtml(getSimFootByKey('root3_proof_sim'))}</div></div>`
+      : '';
     const v380SimHtml = ((id === 'neutral_link' || id === 'floating_neutral') && typeof renderLine380vSimHtml === 'function')
       ? `<div class="visual-card" style="margin-top:8px;"><div class="visual-card-head"><span class="visual-card-title">⚡ 4 分頁互動圖解 · 點解他錶度 L1–L2 係 380 V（非 0 V）＋ 📐 √3 幾何由來</span></div>${renderLine380vSimHtml()}<div class="visual-card-foot">${escHtml(getSimFootByKey('l1l2_380v_sim'))}</div></div>`
       : '';
@@ -12446,9 +12507,9 @@ ${(() => {
     } else if (item.diag && GLOSSARY_SVGS[item.diag]) {
       const d = GLOSSARY_SVGS[item.diag];
       const gmSvg = typeof prefixSvgDefs === 'function' ? prefixSvgDefs(d.svg, 'gm_') : d.svg;
-      svgBox.innerHTML = `<div class="gloss-svg-wrap" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>${gmSvg}<div class="gloss-svg-cap">${d.cap}</div>${sgBtnHtml}</div>${sddDeepHtml}${rfdSimHtml}${spdDeepHtml}${bmsSimHtml}${v380SimHtml}${realPhotosHtml}${extraDiagHtml}${irSimHtml}${sdSimHtml}${fatSimHtml}${trpSimHtml}${icwSimHtml}`;
+      svgBox.innerHTML = `<div class="gloss-svg-wrap" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>${gmSvg}<div class="gloss-svg-cap">${d.cap}</div>${sgBtnHtml}</div>${sddDeepHtml}${rfdSimHtml}${spdDeepHtml}${bmsSimHtml}${v380SimHtml}${r3pSimHtml}${realPhotosHtml}${extraDiagHtml}${irSimHtml}${sdSimHtml}${fatSimHtml}${trpSimHtml}${icwSimHtml}`;
     } else {
-      svgBox.innerHTML = sgBtnHtml + v380SimHtml + realPhotosHtml + extraDiagHtml + irSimHtml + sdSimHtml + fatSimHtml + trpSimHtml + icwSimHtml;
+      svgBox.innerHTML = sgBtnHtml + v380SimHtml + r3pSimHtml + realPhotosHtml + extraDiagHtml + irSimHtml + sdSimHtml + fatSimHtml + trpSimHtml + icwSimHtml;
     }
     renderGlossaryPhotoSlot(id);
     document.getElementById('glossaryModal').classList.remove('hidden');
@@ -16788,6 +16849,144 @@ ${(() => {
     root3: '<strong style="color:var(--v380-warn)">④ √3 嘅真正出世位（120° 幾何一刀劈開！）：</strong>圓周 360° ÷ 3 相 = <strong>120°</strong>；從 120° 頂角垂直落一刀，變出兩個 <strong>30°–60°–90° 直角三角形</strong>！初中 <strong>sin 60° = √3 ÷ 2</strong>，所以半條底邊係 (√3/2)×220V，兩半相加乘 2 約走分母 → 直接得出 <strong>V<sub>L</sub> = √3 × 220V = 380V</strong>（而三相功率 3 × V<sub>ph</sub>I<sub>ph</sub> 轉用外線 V<sub>L</sub> 時，<strong>3 ÷ √3</strong> 亦自動約簡成 <strong>√3</strong>！）。'
   };
 
+
+  const R3P_NOTES = {
+    step1: '<strong style="color:var(--r3p-primary)">① 起源（360° ÷ 3 = 120°）：</strong>三相發電機把 3 組線圈平均放喺一個圓周，所以 L1、L2、L3 相差 <strong>120°</strong>；兩條 220V 邊夾住 120° 形成一個等腰三角形，紅色底邊就係 L1 同 L2 之間嘅線電壓 <strong>V<sub>L</sub></strong>！',
+    step2: '<strong style="color:var(--r3p-warn)">② √3 嘅真正出世位（幾何一刀劈開！）：</strong>從 120° 頂角垂直落一刀，變出兩個 <strong>30°–60°–90° 直角三角形</strong>！初中背過 <strong>sin 60° = √3 ÷ 2</strong>，所以半條底邊係 (√3/2)×220V，兩半加埋乘以 2 就約走個分母 2 → 直接得出 <strong>V<sub>L</sub> = √3 × 220V = 380V</strong>！',
+    step3: '<strong style="color:var(--r3p-ok)">③ 點解三相功率係 √3 唔係 3？</strong>本來 3 組線圈確係 <strong>3 × V<sub>ph</sub> × I<sub>ph</sub> × cosφ</strong>；但當改用現場他錶量度到嘅外線 <strong>V<sub>L</sub>（380V）</strong> 代入（星形 V<sub>ph</sub> = V<sub>L</sub> / √3；或三角 I<sub>ph</sub> = I<sub>L</sub> / √3），<strong>3 ÷ √3</strong> 自動約簡成 <strong>√3</strong>！'
+  };
+
+  function renderRoot3ProofSimHtml() {
+    return '<div class="r3p-sim" data-r3p-sim="root3_proof_sim">' +
+      '<div class="r3p-tabs" role="tablist" aria-label="√3 三步互動幾何推導切換">' +
+        '<button type="button" class="r3p-tab" data-r3p-tab="step1">1. 點解係 120°？（360° ÷ 3）</button>' +
+        '<button type="button" class="r3p-tab r3p-warn active" data-r3p-tab="step2">2. 📐 劈開兩半變出 √3！(220V→380V)</button>' +
+        '<button type="button" class="r3p-tab r3p-ok" data-r3p-tab="step3">3. ⚡ 點解功率公式係 √3 唔係 3？</button>' +
+      '</div>' +
+
+      '<div class="r3p-pane" data-r3p-pane="step1">' +
+        '<svg viewBox="0 0 700 256" role="img" aria-label="Three-phase 120 degree circle spacing">' +
+          '<rect x="6" y="6" width="332" height="244" rx="8" fill="var(--r3p-card)" stroke="var(--r3p-border)" stroke-width="1.5" />' +
+          '<text x="172" y="26" text-anchor="middle" fill="var(--r3p-fg)" font-size="12" font-weight="700">① 一個圓周 360° 平分俾三相 = 每相差 120°</text>' +
+          '<circle cx="172" cy="140" r="82" fill="var(--r3p-screen)" stroke="var(--r3p-border)" stroke-width="1.4" stroke-dasharray="4 3" />' +
+          '<polygon points="172,146 103,106 241,106" fill="var(--r3p-primary)" opacity="0.12" />' +
+          '<line x1="103" y1="106" x2="241" y2="106" stroke="var(--r3p-err)" stroke-width="3.2" stroke-dasharray="6 3" />' +
+          '<text x="172" y="96" text-anchor="middle" fill="var(--r3p-err)" font-size="12" font-weight="800">線電壓 V<tspan dy="3" font-size="8.5">L</tspan><tspan dy="-3"> (L1↔L2) = 幾多？</tspan></text>' +
+          '<line x1="172" y1="146" x2="103" y2="106" stroke="#f59e0b" stroke-width="3.5" />' +
+          '<line x1="172" y1="146" x2="241" y2="106" stroke="#38bdf8" stroke-width="3.5" />' +
+          '<line x1="172" y1="146" x2="172" y2="226" stroke="#94a3b8" stroke-width="2.5" opacity="0.7" />' +
+          '<circle cx="172" cy="146" r="4.5" fill="var(--r3p-fg)" />' +
+          '<circle cx="103" cy="106" r="5" fill="#f59e0b" />' +
+          '<circle cx="241" cy="106" r="5" fill="#38bdf8" />' +
+          '<circle cx="172" cy="226" r="4.5" fill="#94a3b8" />' +
+          '<path d="M 153 135 A 22 22 0 0 1 191 135" fill="none" stroke="var(--r3p-warn)" stroke-width="2" />' +
+          '<text x="172" y="120" text-anchor="middle" fill="var(--r3p-warn)" font-size="11.5" font-weight="800">120°</text>' +
+          '<text x="72" y="108" text-anchor="middle" fill="#f59e0b" font-size="12" font-weight="800">L1</text>' +
+          '<text x="272" y="108" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="800">L2</text>' +
+          '<text x="172" y="243" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-weight="700">L3 (各自 220V)</text>' +
+          '<text x="116" y="142" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700">220V</text>' +
+          '<text x="228" y="142" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">220V</text>' +
+          '<rect x="350" y="6" width="344" height="244" rx="8" fill="var(--r3p-card)" stroke="var(--r3p-primary)" stroke-width="1.5" />' +
+          '<text x="522" y="28" text-anchor="middle" fill="var(--r3p-primary)" font-size="12.5" font-weight="700">點解三相世界周圍都見到 √3？</text>' +
+          '<rect x="364" y="42" width="316" height="60" rx="6" fill="var(--r3p-screen)" stroke="var(--r3p-border)" stroke-width="1.2" />' +
+          '<text x="376" y="62" fill="var(--r3p-warn)" font-size="12" font-weight="700">1. 發電機 3 組線圈平均排開一個圈</text>' +
+          '<text x="376" y="84" fill="var(--r3p-fg)" font-size="12">圓周 360° ÷ 3 相 ＝ 每相固定夾角 120°！</text>' +
+          '<rect x="364" y="112" width="316" height="60" rx="6" fill="var(--r3p-screen)" stroke="var(--r3p-border)" stroke-width="1.2" />' +
+          '<text x="376" y="132" fill="var(--r3p-primary)" font-size="12" font-weight="700">2. 兩條等長 220V 夾住 120° 構成等腰三角形</text>' +
+          '<text x="376" y="154" fill="var(--r3p-fg)" font-size="12">紅色虛線（兩相之間壓差 V<tspan dy="3" font-size="8.5">L</tspan><tspan dy="-3">）就係佢條底邊！</tspan></text>' +
+          '<rect x="364" y="182" width="316" height="56" rx="6" fill="rgba(56,189,248,0.14)" stroke="var(--r3p-primary)" stroke-width="1.4" />' +
+          '<text x="522" y="204" text-anchor="middle" fill="var(--r3p-primary)" font-size="12" font-weight="800">👉 撳上面「分頁 2」一刀劈開個 120° 三角形：</text>' +
+          '<text x="522" y="225" text-anchor="middle" fill="var(--r3p-fg)" font-size="12">用初中 sin 60° = √3 ÷ 2，兩秒計出 √3！</text>' +
+        '</svg>' +
+      '</div>' +
+
+      '<div class="r3p-pane active" data-r3p-pane="step2">' +
+        '<svg viewBox="0 0 700 256" role="img" aria-label="Splitting 120 degree isosceles triangle into two 30-60-90 right triangles to prove sqrt(3)">' +
+          '<rect x="6" y="6" width="374" height="244" rx="8" fill="var(--r3p-card)" stroke="var(--r3p-primary)" stroke-width="1.6" />' +
+          '<text x="193" y="26" text-anchor="middle" fill="var(--r3p-primary)" font-size="12" font-weight="700">② 中間落一刀：120° 劈開成兩個「30°–60°–90°」直角三角形！</text>' +
+          '<polygon points="193,188 48,104 193,104" fill="#f59e0b" opacity="0.13" />' +
+          '<polygon points="193,188 338,104 193,104" fill="#38bdf8" opacity="0.13" />' +
+          '<line x1="48" y1="104" x2="193" y2="104" stroke="var(--r3p-err)" stroke-width="4" />' +
+          '<line x1="193" y1="104" x2="338" y2="104" stroke="var(--r3p-err)" stroke-width="4" />' +
+          '<line x1="193" y1="188" x2="48" y2="104" stroke="#f59e0b" stroke-width="3.5" />' +
+          '<line x1="193" y1="188" x2="338" y2="104" stroke="#38bdf8" stroke-width="3.5" />' +
+          '<line x1="193" y1="188" x2="193" y2="104" stroke="var(--r3p-ok)" stroke-width="2.5" stroke-dasharray="5 3" />' +
+          '<path d="M 193 116 H 205 V 104" fill="none" stroke="var(--r3p-ok)" stroke-width="1.8" />' +
+          '<circle cx="193" cy="188" r="5" fill="var(--r3p-fg)" />' +
+          '<circle cx="48" cy="104" r="5.5" fill="#f59e0b" />' +
+          '<circle cx="338" cy="104" r="5.5" fill="#38bdf8" />' +
+          '<text x="169" y="164" text-anchor="middle" fill="var(--r3p-warn)" font-size="11.5" font-weight="800">60°</text>' +
+          '<text x="217" y="164" text-anchor="middle" fill="var(--r3p-warn)" font-size="11.5" font-weight="800">60°</text>' +
+          '<text x="86" y="118" text-anchor="middle" fill="var(--r3p-muted)" font-size="10.5" font-weight="700">30°</text>' +
+          '<text x="300" y="118" text-anchor="middle" fill="var(--r3p-muted)" font-size="10.5" font-weight="700">30°</text>' +
+          '<text x="193" y="206" text-anchor="middle" fill="var(--r3p-muted)" font-size="11.5" font-weight="700">原頂角 120° → 一刀變 60° + 60°</text>' +
+          '<text x="82" y="176" text-anchor="middle" fill="#f59e0b" font-size="11.5" font-weight="800">斜邊 = V<tspan dy="3" font-size="8.5">ph</tspan><tspan dy="-3"> (220V)</tspan></text>' +
+          '<text x="304" y="176" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="800">斜邊 = V<tspan dy="3" font-size="8.5">ph</tspan><tspan dy="-3"> (220V)</tspan></text>' +
+          '<text x="120" y="92" text-anchor="middle" fill="var(--r3p-err)" font-size="12" font-weight="800">左半 = V<tspan dy="3" font-size="8.5">ph</tspan><tspan dy="-3"> × sin 60°</tspan></text>' +
+          '<text x="266" y="92" text-anchor="middle" fill="var(--r3p-err)" font-size="12" font-weight="800">右半 = V<tspan dy="3" font-size="8.5">ph</tspan><tspan dy="-3"> × sin 60°</tspan></text>' +
+          '<path d="M 48 70 V 62 H 338 V 70" fill="none" stroke="var(--r3p-err)" stroke-width="1.8" />' +
+          '<text x="193" y="55" text-anchor="middle" fill="var(--r3p-err)" font-size="12.5" font-weight="800">整條紅底邊 V<tspan dy="3" font-size="8.5">L</tspan><tspan dy="-3"> = 左半 + 右半 = √3 × V</tspan><tspan dy="3" font-size="8.5">ph</tspan><tspan dy="-3">！</tspan></text>' +
+          '<text x="193" y="236" text-anchor="middle" fill="var(--r3p-ok)" font-size="12" font-weight="700">💡 初中三角學：sin 60° = √3 ÷ 2 ≈ 0.866！</text>' +
+          '<rect x="392" y="6" width="302" height="244" rx="8" fill="var(--r3p-card)" stroke="var(--r3p-warn)" stroke-width="1.6" />' +
+          '<text x="543" y="28" text-anchor="middle" fill="var(--r3p-warn)" font-size="12.5" font-weight="700">3 步秒計出 √3（1.732）！</text>' +
+          '<rect x="404" y="42" width="278" height="52" rx="6" fill="var(--r3p-screen)" stroke="var(--r3p-border)" stroke-width="1.2" />' +
+          '<text x="416" y="62" fill="var(--r3p-primary)" font-size="12" font-weight="700">Step 1 · 先計一半底邊（對邊 = 斜邊 × sin 60°）</text>' +
+          '<text x="543" y="83" text-anchor="middle" fill="var(--r3p-fg)" font-size="12" font-weight="700">半條邊 = 220V × (√3 ÷ 2) ≈ 190.5 V</text>' +
+          '<rect x="404" y="102" width="278" height="62" rx="6" fill="var(--r3p-screen)" stroke="var(--r3p-err)" stroke-width="1.4" />' +
+          '<text x="416" y="122" fill="var(--r3p-err)" font-size="12" font-weight="700">Step 2 · 兩半加埋（乘以 2，個 2 約走咗！）</text>' +
+          '<text x="543" y="149" text-anchor="middle" fill="var(--r3p-err)" font-size="13" font-weight="800">V<tspan dy="3" font-size="8.5">L</tspan><tspan dy="-3"> = 2 × (√3 / 2) × V</tspan><tspan dy="3" font-size="8.5">ph</tspan><tspan dy="-3"> = </tspan><tspan fill="#fbbf24">√3 × V</tspan><tspan dy="3" font-size="8.5" fill="#fbbf24">ph</tspan></text>' +
+          '<rect x="404" y="174" width="278" height="64" rx="6" fill="rgba(52,211,153,0.14)" stroke="var(--r3p-ok)" stroke-width="1.5" />' +
+          '<text x="543" y="196" text-anchor="middle" fill="var(--r3p-ok)" font-size="12" font-weight="800">Step 3 · 代入香港相電壓 220 V：</text>' +
+          '<text x="543" y="222" text-anchor="middle" fill="var(--r3p-fg)" font-size="13" font-weight="800">1.732 × 220 V ≈ 380 V！</text>' +
+        '</svg>' +
+      '</div>' +
+
+      '<div class="r3p-pane" data-r3p-pane="step3">' +
+        '<svg viewBox="0 0 700 256" role="img" aria-label="Why Three-Phase Power Formula Uses sqrt(3) Instead of 3">' +
+          '<rect x="6" y="6" width="688" height="244" rx="8" fill="var(--r3p-card)" stroke="var(--r3p-primary)" stroke-width="1.5" />' +
+          '<text x="350" y="28" text-anchor="middle" fill="var(--r3p-primary)" font-size="12.5" font-weight="800">③ 終極謎團：既然有「3 相」，點解功率公式係 P = √3 · V<tspan dy="3" font-size="8.5">L</tspan><tspan dy="-3"> · I</tspan><tspan dy="3" font-size="8.5">L</tspan><tspan dy="-3"> · cosφ（唔係 3）？</tspan></text>' +
+          '<rect x="20" y="44" width="204" height="142" rx="7" fill="var(--r3p-screen)" stroke="var(--r3p-border)" stroke-width="1.4" />' +
+          '<text x="122" y="66" text-anchor="middle" fill="var(--r3p-fg)" font-size="12" font-weight="700">Step A · 其實原本真係「× 3」！</text>' +
+          '<text x="122" y="92" text-anchor="middle" fill="var(--r3p-muted)" font-size="11.5">3 組線圈功率相加：</text>' +
+          '<text x="122" y="118" text-anchor="middle" fill="var(--r3p-ok)" font-size="12.5" font-weight="800">P = 3 × V<tspan dy="3" font-size="8.5">ph</tspan><tspan dy="-3"> × I</tspan><tspan dy="3" font-size="8.5">ph</tspan><tspan dy="-3"> × cosφ</tspan></text>' +
+          '<text x="122" y="146" text-anchor="middle" fill="var(--r3p-muted)" font-size="11">（但現場他錶度嘅係</text>' +
+          '<text x="122" y="164" text-anchor="middle" fill="var(--r3p-warn)" font-size="11.5" font-weight="700">線電壓 V<tspan dy="3" font-size="8.5">L</tspan><tspan dy="-3"> 同線電流 I</tspan><tspan dy="3" font-size="8.5">L</tspan><tspan dy="-3">！）</tspan></text>' +
+          '<text x="239" y="120" text-anchor="middle" fill="var(--r3p-primary)" font-size="18" font-weight="800">→</text>' +
+          '<rect x="254" y="44" width="212" height="142" rx="7" fill="var(--r3p-screen)" stroke="var(--r3p-warn)" stroke-width="1.5" />' +
+          '<text x="360" y="66" text-anchor="middle" fill="var(--r3p-warn)" font-size="12" font-weight="700">Step B · 轉用外線 V<tspan dy="3" font-size="8.5">L</tspan><tspan dy="-3"> / I</tspan><tspan dy="3" font-size="8.5">L</tspan><tspan dy="-3"> 代入！</tspan></text>' +
+          '<text x="360" y="92" text-anchor="middle" fill="var(--r3p-fg)" font-size="11.5">星形 (Y)：V<tspan dy="3" font-size="8.5">ph</tspan><tspan dy="-3"> = V</tspan><tspan dy="3" font-size="8.5">L</tspan><tspan dy="-3"> ÷ √3</tspan></text>' +
+          '<text x="360" y="116" text-anchor="middle" fill="var(--r3p-warn)" font-size="13" font-weight="800">P = (3 ÷ √3) × V<tspan dy="3" font-size="8.5">L</tspan><tspan dy="-3"> × I</tspan><tspan dy="3" font-size="8.5">L</tspan><tspan dy="-3"> × cosφ</tspan></text>' +
+          '<rect x="270" y="128" width="180" height="46" rx="5" fill="rgba(251,191,36,0.14)" stroke="var(--r3p-warn)" stroke-width="1.2" />' +
+          '<text x="360" y="147" text-anchor="middle" fill="var(--r3p-warn)" font-size="12" font-weight="800">約簡：3 = √3 × √3</text>' +
+          '<text x="360" y="166" text-anchor="middle" fill="var(--r3p-fg)" font-size="12" font-weight="800">所以 3 ÷ √3 ＝ √3 ！</text>' +
+          '<text x="481" y="120" text-anchor="middle" fill="var(--r3p-ok)" font-size="18" font-weight="800">→</text>' +
+          '<rect x="496" y="44" width="184" height="142" rx="7" fill="rgba(52,211,153,0.12)" stroke="var(--r3p-ok)" stroke-width="1.8" />' +
+          '<text x="588" y="66" text-anchor="middle" fill="var(--r3p-ok)" font-size="12" font-weight="800">Step C · 萬用三相公式！</text>' +
+          '<text x="588" y="106" text-anchor="middle" fill="var(--r3p-fg)" font-size="14" font-weight="800">P = <tspan fill="#34d399">√3</tspan> · V<tspan dy="3" font-size="9">L</tspan><tspan dy="-3"> · I</tspan><tspan dy="3" font-size="9">L</tspan><tspan dy="-3"> · cosφ</tspan></text>' +
+          '<text x="588" y="138" text-anchor="middle" fill="var(--r3p-ok)" font-size="11.5" font-weight="700">✅ 星形 (Y) 啱用！</text>' +
+          '<text x="588" y="158" text-anchor="middle" fill="var(--r3p-ok)" font-size="11.5" font-weight="700">✅ 三角 (Δ) 一樣啱用！</text>' +
+          '<text x="588" y="176" text-anchor="middle" fill="var(--r3p-muted)" font-size="10.5">(Δ 係 I<tspan dy="2.5" font-size="7.5">ph</tspan><tspan dy="-2.5"> = I</tspan><tspan dy="2.5" font-size="7.5">L</tspan><tspan dy="-2.5"> ÷ √3，一樣得 3÷√3)</tspan></text>' +
+          '<rect x="20" y="198" width="660" height="40" rx="6" fill="rgba(56,189,248,0.14)" stroke="var(--r3p-primary)" stroke-width="1.4" />' +
+          '<text x="350" y="222" text-anchor="middle" fill="var(--r3p-fg)" font-size="12" font-weight="700">🎯 一句記死：圓周分 3 份 = 120° → 劈開兩個 60° 直角三角形變出 <tspan fill="#fbbf24" font-weight="800">√3</tspan> → 3 ÷ √3 最後依然係 <tspan fill="#34d399" font-weight="800">√3</tspan>！</text>' +
+        '</svg>' +
+      '</div>' +
+
+      '<div class="r3p-note" data-r3p-note>' + R3P_NOTES.step2 + '</div>' +
+    '</div>';
+  }
+
+  function updateRoot3ProofSim(simRoot, step) {
+    if (!simRoot || !R3P_NOTES[step]) return;
+    simRoot.querySelectorAll('[data-r3p-tab]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-r3p-tab') === step);
+    });
+    simRoot.querySelectorAll('[data-r3p-pane]').forEach(function (p) {
+      p.classList.toggle('active', p.getAttribute('data-r3p-pane') === step);
+    });
+    var noteEl = simRoot.querySelector('[data-r3p-note]');
+    if (noteEl) noteEl.innerHTML = R3P_NOTES[step];
+  }
+
   function renderLine380vSimHtml() {
     return '<div class="v380-sim" data-v380-sim="l1l2_380v_sim">' +
       '<div class="v380-tabs" role="tablist" aria-label="L1-L2 380V 他錶實測與 √3 幾何由來切換">' +
@@ -18148,6 +18347,7 @@ ${(() => {
     if (simKey === 'single_phasing_deep_sim') return renderSinglePhasingDeepSimHtml();
     if (simKey === 'bsgs_meter_sim') return renderBsgsMeterSimHtml();
     if (simKey === 'l1l2_380v_sim') return renderLine380vSimHtml();
+    if (simKey === 'root3_proof_sim') return renderRoot3ProofSimHtml();
     if (simKey === 'ln_to_e') return renderLnIrSimHtml();
     return '';
   }
@@ -18161,6 +18361,9 @@ ${(() => {
     }
     if (simKey === 'single_phasing_deep_sim') {
       return '⚡ 切換 5 個分頁：對比 3Φ vs 1Φ 功率相除推導出 √3 = 1.73×（27.8A → 48.1A）、負序煞車 100Hz 嗡鳴與 Δ 單組線圈獨食 2/3 燒毀陷阱。';
+    }
+    if (simKey === 'root3_proof_sim') {
+      return '📐 點擊 3 步互動推導：① 圓周 360° ÷ 3 = 120° → ② 一刀劈成兩個 30°–60°–90° 直角三角形得出 VL = √3 × 220V = 380V → ③ 功率公式 3 ÷ √3 約簡成 √3！';
     }
     if (simKey === 'ring_final_sim') {
       return '⚡ 切換 4 個分頁：先釐清上下兩路並行雙向送電（每段線內含 L 去＋N 回），再對照非熔斷分支「單條三選一 vs 全環總數上限」、熔斷分支 ≤13A FCU 守門員與 A1/A2/A3 接線分別。';
@@ -18212,7 +18415,7 @@ ${(() => {
     const svgEntry = map.svg ? resolveInlineSvg(map.svg) : null;
     const svgRaw = svgEntry ? (typeof svgEntry === 'string' ? svgEntry : (svgEntry.svg || '')) : '';
     const svgMarkup = svgRaw ? prefixSvgDefs(svgRaw, svgPfx) : '';
-    const simKey = (map.sim === 'ln_to_e' || map.sim === 'star_delta' || map.sim === 'busbar_insp' || map.sim === 'single_phase' || map.sim === 'icw_ipk' || map.sim === 'gs_fat' || map.sim === 'triplen_sim' || map.sim === 'bess_sim' || map.sim === 'mccb_mount_sim' || map.sim === 'genset_anatomy_sim' || map.sim === 'sprinkler_pump_sim' || map.sim === 'sor_sc36_sim' || map.sim === 'sor_takedown_sim' || map.sim === 'stardelta_deep_sim' || map.sim === 'ring_final_sim' || map.sim === 'single_phasing_deep_sim' || map.sim === 'bsgs_meter_sim' || map.sim === 'l1l2_380v_sim') ? map.sim : null;
+    const simKey = (map.sim === 'ln_to_e' || map.sim === 'star_delta' || map.sim === 'busbar_insp' || map.sim === 'single_phase' || map.sim === 'icw_ipk' || map.sim === 'gs_fat' || map.sim === 'triplen_sim' || map.sim === 'bess_sim' || map.sim === 'mccb_mount_sim' || map.sim === 'genset_anatomy_sim' || map.sim === 'sprinkler_pump_sim' || map.sim === 'sor_sc36_sim' || map.sim === 'sor_takedown_sim' || map.sim === 'stardelta_deep_sim' || map.sim === 'ring_final_sim' || map.sim === 'single_phasing_deep_sim' || map.sim === 'bsgs_meter_sim' || map.sim === 'l1l2_380v_sim' || map.sim === 'root3_proof_sim') ? map.sim : null;
     const svg2Entry = map.svg2 ? resolveInlineSvg(map.svg2) : null;
     const svg2Raw = svg2Entry ? (typeof svg2Entry === 'string' ? svg2Entry : (svg2Entry.svg || '')) : '';
     const svg2Markup = svg2Raw ? prefixSvgDefs(svg2Raw, svgPfx + '2_') : '';
@@ -18641,6 +18844,13 @@ ${(() => {
       e.stopPropagation();
       return;
     }
+    const r3pTab = e.target.closest('[data-r3p-tab]');
+    if (r3pTab) {
+      e.stopPropagation();
+      const simRoot = r3pTab.closest('[data-r3p-sim="root3_proof_sim"]');
+      if (simRoot) updateRoot3ProofSim(simRoot, r3pTab.getAttribute('data-r3p-tab'));
+      return;
+    }
     const v380Tab = e.target.closest('[data-v380-tab]');
     if (v380Tab) {
       e.stopPropagation();
@@ -18941,6 +19151,18 @@ ${(() => {
       '</div>';
   }
 
+  const cheatRoot3ProofSlotEl = document.getElementById('cheatRoot3ProofSlot');
+  if (cheatRoot3ProofSlotEl) {
+    cheatRoot3ProofSlotEl.innerHTML =
+      '<div class="visual-card" style="margin-top:0;">' +
+        '<div class="visual-card-head">' +
+          '<span class="visual-card-title">📐 3 步互動幾何推導 · √3（1.732）係點嚟？（360°÷3=120° · 一刀劈開變 380V · 功率公式點解係 √3）</span>' +
+        '</div>' +
+        renderRoot3ProofSimHtml() +
+        '<div class="visual-card-foot">' + escHtml(getSimFootByKey('root3_proof_sim')) + '</div>' +
+      '</div>';
+  }
+
 
   // ==================== v10.5 INTERACTIVE HK SUPPLY GUIDE ====================
   const sgWidgetEl = document.getElementById('hkSupplyGuideWidget');
@@ -19172,6 +19394,9 @@ ${(() => {
         blocks.push('<div class="gloss-svg-wrap" style="margin-top:' + (kIdx > 0 ? '10px' : '0') + ';" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' + safeSvg + '<div class="gloss-svg-cap">' + escHtml(entry.cap || '') + '</div></div>');
       }
     });
+    if (Array.isArray(item.keys) && item.keys.includes('math_3ph_power') && typeof renderRoot3ProofSimHtml === 'function') {
+      blocks.push('<div class="visual-card" style="margin-top:10px;"><div class="visual-card-head"><span class="visual-card-title">📐 3 步互動推導 · √3 係點嚟？（120° 劈開兩半 → 220V 變 380V → 3 ÷ √3 = √3）</span></div>' + renderRoot3ProofSimHtml() + '<div class="visual-card-foot">' + escHtml(getSimFootByKey('root3_proof_sim')) + '</div></div>');
+    }
     if (item.supplyGuideTab) {
       blocks.push('<div class="gloss-guide-btn-wrap"><button type="button" class="gloss-guide-btn" data-formula-open-supply="' + escHtml(item.supplyGuideTab) + '">⚡ 開啟互動圖解：變壓器 · 星形接地 (Uo=220V) · 供電架構</button></div>');
     }
