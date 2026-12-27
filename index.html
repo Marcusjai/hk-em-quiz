@@ -16952,7 +16952,7 @@ ${(() => {
     sld_bad: '<strong style="color:var(--apd-err)">❌ 故障電流＋計數一圖看清：</strong>VSD 倒灌 <strong>10 A (250Hz)</strong> ＋ Floor DB 倒灌 <strong>15 A (150Hz)</strong> 到達 MSB；遇裸電容切組掃頻撞中諧振（<strong>分母 +2 − 2 ≈ 0 → Z<sub>p</sub> 暴升 10 Ω → 母線壓 100 V</strong>），激出 <strong>50 A（5 倍）環流</strong>喺火牛⇄電容之間狂撞即燒 <strong>HRC Fuse</strong>！',
     freq: '<strong style="color:var(--apd-primary)">② 點解係 12.5%（1/8）？</strong>諧振頻率公式係 <strong>f<sub>LC</sub> = 50 ÷ √p</strong>！想要安全壓低至 3 次諧波（<strong>150 Hz</strong>）之下（例如 <strong>141 Hz</strong>），倒推 <strong>p = (50 ÷ 141.4)² = 1/8 = 12.5%</strong>！高於 f<sub>LC</sub> 嘅頻率支路呈<strong>感性</strong>（感性 ∥ 感性火牛永不諧振）；反之用 7%（189 Hz）時，150 Hz 仲喺 189 Hz 以下呈<strong>容性</strong>，就會同火牛並聯諧振放大 3 次諧波！',
     phase180: '<strong style="color:var(--apd-err)">③ 睇住紅線（V<sub>C</sub>）同藍線（V<sub>L</sub>）：</strong>兩者共用同一條串聯電流 <strong>I</strong>（黃虛線），但電感永遠超前 <strong>+90°</strong>、電容永遠滯後 <strong>−90°</strong> → 所以任何一毫秒都似<strong>一枝 180° 相反嘅硬棍</strong>！拖動上方時間滑桿，睇住電容衝上正峰 <strong>+614 V</strong> 時，電抗正好跌落相反負區 <strong>−77 V</strong> 抵消一截，淨低先等於市電 <strong>+537 V</strong>（RMS 380 V）！',
-    vboost: '<strong style="color:var(--apd-warn)">④ 點解串電抗反而推高電容電壓？</strong>因電感 (+90°) 同電容 (−90°) 電壓<strong>180° 完全反相</strong>，總電源 380V 係兩者「相減」（<strong>380 = V<sub>C</sub> − V<sub>L</sub></strong>），電抗倒扣愈多（12.5%），電容就被迫頂得愈高（<strong>434.3 − 54.3 = 380V</strong>）→ 遠超 380V 電容 1.1 倍極限（418V），按 BSGS p. 661 必須改用 <strong>440V 乾式 MPP 自癒電容</strong>！',
+    vboost: '<strong style="color:var(--apd-warn)">④ 點解條式係減數，電容電壓反而更高？</strong>因為鎖死喺 380V 嘅係<strong>減完嘅市電總壓</strong>（V<sub>C</sub> − V<sub>L</sub> = 380V），把 −V<sub>L</sub> 移去右邊即變<strong>加數：V<sub>C</sub> = 380 + V<sub>L</sub> = 380 + 54.3 = 434.3 V</strong>（即 380 ÷ 0.875）！從<strong>真實物理</strong>睇：串入 +1.25Ω 電抗反而將 50Hz 總阻抗由 10Ω 縮細至 <strong>8.75Ω</strong>，令電流由 38A 升到 <strong>43.43A</strong> → 乘返 10Ω 電容實測就係 <strong>434.3 V</strong>（加 +6% 市電達 460.3 V ≤ 484 V），故 BSGS p. 661 強制用 <strong>440V 乾式 MPP</strong>！',
     hw: '<strong style="color:var(--apd-ok)">⑤ 110% 連續耐流＋乾式 MPP 自癒：</strong>因香港市電可浮動 +6%、電容出廠實測容量常偏高 +5–10% 及殘餘諧波疊加，電抗器必須能<strong>連續頂住 110% 基波電流</strong>防飽和過熱；乾式 MPP 薄膜遇微小擊穿會微弧汽化隔離缺陷（<strong>自癒</strong>），徹底杜絕油浸式電容漏油起火風險！'
   };
 
@@ -17219,50 +17219,54 @@ ${(() => {
 
       '<div class="apd-pane" data-apd-pane="vboost">' +
         '<div class="apd-svg-wrap">' +
-          '<svg viewBox="0 0 700 258" role="img" aria-label="Opposing Phase Voltage Vectors Pushing Capacitor Voltage Higher than 380V Supply">' +
-            '<rect x="6" y="6" width="356" height="246" rx="8" fill="var(--apd-card)" stroke="var(--apd-primary)" stroke-width="1.5" />' +
-            '<text x="184" y="25" text-anchor="middle" fill="var(--apd-primary)" font-size="12" font-weight="800">點解串隻電抗器反而令電容電壓「高過 380V」？</text>' +
-            '<rect x="20" y="34" width="328" height="44" rx="6" fill="var(--apd-screen)" stroke="var(--apd-border)" stroke-width="1.2" />' +
-            '<text x="34" y="60" fill="var(--apd-warn)" font-size="11.5" font-weight="800">380V 總電源</text>' +
-            '<line x1="106" y1="56" x2="128" y2="56" stroke="var(--apd-fg)" stroke-width="2" />' +
-            '<path d="M 128 56 Q 134 42 140 56 Q 146 42 152 56 Q 158 42 164 56" fill="none" stroke="#38bdf8" stroke-width="2.6" />' +
-            '<text x="146" y="72" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">電抗 L (p·V<tspan dy="2" font-size="7.5">C</tspan><tspan dy="-2">)</tspan></text>' +
-            '<line x1="164" y1="56" x2="210" y2="56" stroke="var(--apd-fg)" stroke-width="2" />' +
-            '<line x1="210" y1="45" x2="210" y2="67" stroke="var(--apd-err)" stroke-width="3" />' +
-            '<line x1="218" y1="45" x2="218" y2="67" stroke="var(--apd-err)" stroke-width="3" />' +
-            '<text x="214" y="75" text-anchor="middle" fill="var(--apd-err)" font-size="10.5" font-weight="800">電容 C (V<tspan dy="2" font-size="7.5">C</tspan><tspan dy="-2">)</tspan></text>' +
-            '<line x1="218" y1="56" x2="254" y2="56" stroke="var(--apd-fg)" stroke-width="2" />' +
-            '<text x="298" y="60" text-anchor="middle" fill="var(--apd-muted)" font-size="11" font-weight="700">串聯同電流 I</text>' +
+          '<svg viewBox="0 0 700 294" role="img" aria-label="Why Series Detuned Reactor Boosts Capacitor Voltage via Vc = 380 + Vl and Ohms Law Impedance Reduction">' +
+            '<rect x="6" y="6" width="356" height="282" rx="8" fill="var(--apd-card)" stroke="var(--apd-primary)" stroke-width="1.5" />' +
+            '<text x="184" y="25" text-anchor="middle" fill="var(--apd-primary)" font-size="11.5" font-weight="800">點解條式係減數，電容電壓反而高過 380V？</text>' +
+            '<rect x="18" y="34" width="332" height="44" rx="6" fill="var(--apd-screen)" stroke="var(--apd-border)" stroke-width="1.2" />' +
+            '<text x="29" y="59" fill="var(--apd-warn)" font-size="11" font-weight="800">380V 鎖死</text>' +
+            '<line x1="92" y1="55" x2="112" y2="55" stroke="var(--apd-fg)" stroke-width="2" />' +
+            '<path d="M 112 55 Q 118 41 124 55 Q 130 41 136 55 Q 142 41 148 55" fill="none" stroke="#38bdf8" stroke-width="2.6" />' +
+            '<text x="130" y="72" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="700">L (+1.25Ω)</text>' +
+            '<line x1="148" y1="55" x2="192" y2="55" stroke="var(--apd-fg)" stroke-width="2" />' +
+            '<line x1="192" y1="44" x2="192" y2="66" stroke="var(--apd-err)" stroke-width="3" />' +
+            '<line x1="200" y1="44" x2="200" y2="66" stroke="var(--apd-err)" stroke-width="3" />' +
+            '<text x="196" y="74" text-anchor="middle" fill="var(--apd-err)" font-size="9.5" font-weight="800">C (−10Ω)</text>' +
+            '<line x1="200" y1="55" x2="232" y2="55" stroke="var(--apd-fg)" stroke-width="2" />' +
+            '<text x="291" y="52" text-anchor="middle" fill="var(--apd-ok)" font-size="10" font-weight="800">總阻縮至 8.75 Ω</text>' +
+            '<text x="291" y="67" text-anchor="middle" fill="var(--apd-warn)" font-size="10" font-weight="800">電流升至 43.43 A</text>' +
 
-            '<rect x="20" y="86" width="328" height="106" rx="6" fill="var(--apd-screen)" stroke="var(--apd-warn)" stroke-width="1.3" />' +
-            '<text x="184" y="103" text-anchor="middle" fill="var(--apd-warn)" font-size="11" font-weight="800">L 電壓 (+90°) vs C 電壓 (−90°) → 180° 完全反相！</text>' +
-            '<line x1="36" y1="126" x2="314" y2="126" stroke="var(--apd-err)" stroke-width="4.5" stroke-linecap="round" />' +
-            '<polygon points="314,120 326,126 314,132" fill="var(--apd-err)" />' +
-            '<text x="175" y="120" text-anchor="middle" fill="var(--apd-err)" font-size="11.5" font-weight="800">電容電壓 V<tspan dy="2.5" font-size="8">C</tspan><tspan dy="-2.5"> = +434.3 V  (向右推) →</tspan></text>' +
-            '<line x1="322" y1="149" x2="268" y2="149" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" />' +
-            '<polygon points="268,143 256,149 268,155" fill="#38bdf8" />' +
-            '<text x="142" y="153" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="800">← 電抗反相倒扣 V<tspan dy="2.5" font-size="8">L</tspan><tspan dy="-2.5"> = −54.3 V</tspan></text>' +
-            '<line x1="36" y1="173" x2="256" y2="173" stroke="var(--apd-ok)" stroke-width="4" stroke-linecap="round" />' +
-            '<text x="146" y="187" text-anchor="middle" fill="var(--apd-ok)" font-size="11.5" font-weight="800">淨總壓 V<tspan dy="2.5" font-size="8">sys</tspan><tspan dy="-2.5"> = 434.3 − 54.3 = 380.0 V！</tspan></text>' +
+            '<rect x="18" y="85" width="332" height="101" rx="6" fill="var(--apd-screen)" stroke="var(--apd-warn)" stroke-width="1.3" />' +
+            '<text x="184" y="102" text-anchor="middle" fill="var(--apd-warn)" font-size="10.5" font-weight="800">① 移項即明：V<tspan dy="2" font-size="7.5">C</tspan><tspan dy="-2"> − V</tspan><tspan dy="2" font-size="7.5">L</tspan><tspan dy="-2"> = 380V (鎖死) ⇒ V</tspan><tspan dy="2" font-size="7.5">C</tspan><tspan dy="-2"> = 380 + V</tspan><tspan dy="2" font-size="7.5">L</tspan><tspan dy="-2">！</tspan></text>' +
+            '<line x1="32" y1="124" x2="314" y2="124" stroke="var(--apd-err)" stroke-width="4.2" stroke-linecap="round" />' +
+            '<polygon points="314,118 326,124 314,130" fill="var(--apd-err)" />' +
+            '<text x="174" y="118" text-anchor="middle" fill="var(--apd-err)" font-size="11" font-weight="800">電容電壓 V<tspan dy="2" font-size="7.5">C</tspan><tspan dy="-2"> = 380 + 54.3 = +434.3 V →</tspan></text>' +
+            '<line x1="322" y1="144" x2="268" y2="144" stroke="#38bdf8" stroke-width="3.8" stroke-linecap="round" />' +
+            '<polygon points="268,138 256,144 268,150" fill="#38bdf8" />' +
+            '<text x="142" y="148" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="800">← 電抗反相倒扣 V<tspan dy="2" font-size="7.5">L</tspan><tspan dy="-2"> = −54.3 V</tspan></text>' +
+            '<line x1="32" y1="163" x2="256" y2="163" stroke="var(--apd-ok)" stroke-width="3.8" stroke-linecap="round" />' +
+            '<text x="184" y="179" text-anchor="middle" fill="var(--apd-ok)" font-size="10.2" font-weight="800">減完剩返市電總壓 V<tspan dy="2" font-size="7">sys</tspan><tspan dy="-2"> = 380.0 V (似扣稅實收 $380)</tspan></text>' +
 
-            '<rect x="20" y="200" width="328" height="42" rx="6" fill="rgba(56,189,248,0.14)" stroke="var(--apd-primary)" stroke-width="1.4" />' +
-            '<text x="184" y="218" text-anchor="middle" fill="var(--apd-fg)" font-size="11.5" font-weight="800">V<tspan dy="2.5" font-size="8">sys</tspan><tspan dy="-2.5"> = V</tspan><tspan dy="2.5" font-size="8">C</tspan><tspan dy="-2.5"> − p·V</tspan><tspan dy="2.5" font-size="8">C</tspan><tspan dy="-2.5"> = V</tspan><tspan dy="2.5" font-size="8">C</tspan><tspan dy="-2.5">(1 − p)</tspan></text>' +
-            '<text x="184" y="236" text-anchor="middle" fill="var(--apd-warn)" font-size="12" font-weight="800">⇒  V<tspan dy="2.5" font-size="8">C</tspan><tspan dy="-2.5"> = V</tspan><tspan dy="2.5" font-size="8">sys</tspan><tspan dy="-2.5"> ÷ (1 − p)！（分母細過 1 → 必定升壓！）</tspan></text>' +
+            '<rect x="18" y="193" width="332" height="87" rx="6" fill="rgba(56,189,248,0.12)" stroke="var(--apd-primary)" stroke-width="1.4" />' +
+            '<text x="184" y="210" text-anchor="middle" fill="var(--apd-primary)" font-size="10.8" font-weight="800">② 真實物理（歐姆定律 I = V ÷ X，設 X<tspan dy="2" font-size="7.5">C</tspan><tspan dy="-2"> = 10Ω）：</tspan></text>' +
+            '<text x="28" y="227" fill="var(--apd-fg)" font-size="10" font-weight="700">• 冇電抗：Z = 10Ω → I = 380÷10 = 38.0 A → V<tspan dy="2" font-size="7">C</tspan><tspan dy="-2"> = 380V</tspan></text>' +
+            '<text x="28" y="244" fill="var(--apd-fg)" font-size="10" font-weight="700">• 串 12.5% (+1.25Ω)：總阻反縮 10−1.25 = <tspan fill="#34d399" font-weight="800">8.75 Ω</tspan>!</text>' +
+            '<text x="28" y="261" fill="var(--apd-warn)" font-size="10.2" font-weight="800">• 電流扯大 380÷8.75 = 43.43 A ⇒ V<tspan dy="2" font-size="7">C</tspan><tspan dy="-2"> = 43.43×10 = 434.3V!</tspan></text>' +
+            '<text x="184" y="275" text-anchor="middle" fill="var(--apd-muted)" font-size="9.2" font-weight="700">⇒ 公式 V<tspan dy="2" font-size="7">C</tspan><tspan dy="-2"> = V</tspan><tspan dy="2" font-size="7">sys</tspan><tspan dy="-2"> ÷ (1 − p)：分母 0.875 就係縮細咗嘅阻抗比例！</tspan></text>' +
 
-            '<rect x="372" y="6" width="322" height="246" rx="8" fill="var(--apd-card)" stroke="var(--apd-warn)" stroke-width="1.6" />' +
-            '<text x="533" y="25" text-anchor="middle" fill="var(--apd-warn)" font-size="12" font-weight="800">380V 電容極限 (418V) vs 440V 乾式 MPP</text>' +
-            '<rect x="384" y="36" width="298" height="62" rx="6" fill="var(--apd-screen)" stroke="var(--apd-warn)" stroke-width="1.4" />' +
-            '<text x="396" y="54" fill="var(--apd-warn)" font-size="11.5" font-weight="800">① p = 7%：V<tspan dy="2" font-size="8">C</tspan><tspan dy="-2"> = 380 ÷ 0.93 = 408.6 V</tspan></text>' +
-            '<text x="396" y="73" fill="var(--apd-fg)" font-size="11">已貼近 380V 電容 1.1× 上限（418 V）！</text>' +
-            '<text x="396" y="90" fill="var(--apd-err)" font-size="11" font-weight="700">若市電波動 +6% (402.8V) → 433.1 V 即超壓！</text>' +
-            '<rect x="384" y="106" width="298" height="62" rx="6" fill="rgba(248,113,113,0.12)" stroke="var(--apd-err)" stroke-width="1.6" />' +
-            '<text x="396" y="124" fill="var(--apd-err)" font-size="11.5" font-weight="800">② p = 12.5%：V<tspan dy="2" font-size="8">C</tspan><tspan dy="-2"> = 380 ÷ 0.875 = 434.3 V！</tspan></text>' +
-            '<text x="396" y="143" fill="var(--apd-fg)" font-size="11">就算正常 380V 都已遠超 418 V 極限！</text>' +
-            '<text x="396" y="160" fill="var(--apd-err)" font-size="11" font-weight="700">普通 380V 額定電容必擊穿爆罐 💥</text>' +
-            '<rect x="384" y="176" width="298" height="66" rx="6" fill="rgba(52,211,153,0.14)" stroke="var(--apd-ok)" stroke-width="1.6" />' +
-            '<text x="533" y="196" text-anchor="middle" fill="var(--apd-ok)" font-size="12" font-weight="800">✅ BSGS Sec 7.2.5.22.2(a) (p. 661) 強制解</text>' +
-            '<text x="533" y="216" text-anchor="middle" fill="var(--apd-fg)" font-size="11.2" font-weight="800">440V 乾式 MPP（1.1× 上限 484 V！）</text>' +
-            '<text x="533" y="234" text-anchor="middle" fill="var(--apd-ok)" font-size="10.8" font-weight="700">正常 434.3≤440V · 加 +6% → 460.3≤484V ✓</text>' +
+            '<rect x="372" y="6" width="322" height="282" rx="8" fill="var(--apd-card)" stroke="var(--apd-warn)" stroke-width="1.6" />' +
+            '<text x="533" y="26" text-anchor="middle" fill="var(--apd-warn)" font-size="12" font-weight="800">380V 電容極限 (418V) vs 440V 乾式 MPP</text>' +
+            '<rect x="384" y="38" width="298" height="72" rx="6" fill="var(--apd-screen)" stroke="var(--apd-warn)" stroke-width="1.4" />' +
+            '<text x="396" y="58" fill="var(--apd-warn)" font-size="11.5" font-weight="800">① p = 7%：V<tspan dy="2" font-size="8">C</tspan><tspan dy="-2"> = 380 ÷ 0.93 = 408.6 V</tspan></text>' +
+            '<text x="396" y="78" fill="var(--apd-fg)" font-size="11">已貼近 380V 電容 1.1× 上限（418 V）！</text>' +
+            '<text x="396" y="98" fill="var(--apd-err)" font-size="11" font-weight="700">若市電波動 +6% (402.8V) → 433.1 V 即超壓！</text>' +
+            '<rect x="384" y="118" width="298" height="72" rx="6" fill="rgba(248,113,113,0.12)" stroke="var(--apd-err)" stroke-width="1.6" />' +
+            '<text x="396" y="138" fill="var(--apd-err)" font-size="11.5" font-weight="800">② p = 12.5%：V<tspan dy="2" font-size="8">C</tspan><tspan dy="-2"> = 380 ÷ 0.875 = 434.3 V！</tspan></text>' +
+            '<text x="396" y="158" fill="var(--apd-fg)" font-size="11">就算正常 380V 都已遠超 418 V 極限！</text>' +
+            '<text x="396" y="178" fill="var(--apd-err)" font-size="11" font-weight="700">普通 380V 額定電容必擊穿爆罐 💥</text>' +
+            '<rect x="384" y="198" width="298" height="80" rx="6" fill="rgba(52,211,153,0.14)" stroke="var(--apd-ok)" stroke-width="1.6" />' +
+            '<text x="533" y="220" text-anchor="middle" fill="var(--apd-ok)" font-size="12" font-weight="800">✅ BSGS Sec 7.2.5.22.2(a) (p. 661) 強制解</text>' +
+            '<text x="533" y="242" text-anchor="middle" fill="var(--apd-fg)" font-size="11.2" font-weight="800">440V 乾式 MPP（1.1× 上限 484 V！）</text>' +
+            '<text x="533" y="263" text-anchor="middle" fill="var(--apd-ok)" font-size="10.8" font-weight="700">正常 434.3≤440V · 加 +6% → 460.3≤484V ✓</text>' +
           '</svg>' +
         '</div>' +
       '</div>' +
