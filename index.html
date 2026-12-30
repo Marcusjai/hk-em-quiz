@@ -831,7 +831,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     z-index: 60;
     animation: fadeIn 0.15s ease;
   }
@@ -842,6 +845,11 @@
     padding: 20px;
     width: 100%;
     max-width: 380px;
+    max-height: 86vh;
+    max-height: calc(100dvh - 28px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     box-shadow: var(--shadow);
   }
   .modal h3 { margin: 0 0 8px; font-size: 17px; font-weight: 800; }
@@ -1971,6 +1979,21 @@
   }
   .sync-modal {
     max-width: 520px;
+    padding: 0 18px 20px;
+    max-height: 86vh;
+    max-height: calc(100dvh - 28px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .sync-modal > .gloss-modal-head {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--card);
+    padding: 16px 0 10px;
+    margin: 0 0 12px;
+    border-bottom: 1px solid var(--border);
   }
   .sync-status-card {
     background: var(--bg-elevated);
