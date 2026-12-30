@@ -2,7 +2,7 @@
 <html lang="zh-Hant" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>HK E&amp;M 條例刷題王 v10 — EMSD CoP / FSD CoP / BSGS 2022 / SOR</title>
 <meta name="description" content="香港機電工程條例刷題與現場實拍圖解離線 PWA（EMSD CoP 2025 / FSD CoP 2022 / ArchSD BSGS 2022 / SOR 2026）">
 <link rel="manifest" href="./manifest.json">
@@ -2330,6 +2330,15 @@
     --bess-canvas: #0b1220; --bess-card: #111c32; --bess-screen: #070d18; --bess-border: #334155; --bess-fg: #f1f5f9; --bess-muted: #94a3b8; --bess-primary: #38bdf8; --bess-warn: #fbbf24; --bess-err: #fb7185; --bess-ok: #34d399;
     --spr-canvas: #0b1220; --spr-card: #111c32; --spr-screen: #070d18; --spr-border: #334155; --spr-fg: #f1f5f9; --spr-muted: #94a3b8; --spr-primary: #38bdf8; --spr-primary-fg: #0b1120; --spr-warn: #fbbf24; --spr-err: #fb7185; --spr-ok: #34d399;
     --sor-canvas: #0b1220; --sor-card: #111c32; --sor-screen: #070d18; --sor-border: #334155; --sor-fg: #f1f5f9; --sor-muted: #94a3b8; --sor-primary: #38bdf8; --sor-primary-fg: #0b1120; --sor-warn: #fbbf24; --sor-err: #fb7185; --sor-ok: #34d399;
+    --fvp-bg: #0b1220; --fvp-card: #111c32; --fvp-screen: #070d18; --fvp-border: #334155; --fvp-fg: #f1f5f9; --fvp-muted: #94a3b8; --fvp-primary: #38bdf8; --fvp-primary-fg: #0b1120; --fvp-warn: #fbbf24; --fvp-err: #f87171; --fvp-ok: #34d399;
+    --mzc-bg: #0b1220; --mzc-card: #111c32; --mzc-screen: #070d18; --mzc-border: #334155; --mzc-fg: #f1f5f9; --mzc-muted: #94a3b8; --mzc-primary: #38bdf8; --mzc-primary-fg: #0b1120; --mzc-warn: #fbbf24; --mzc-err: #f87171; --mzc-ok: #34d399;
+    --apd-bg: #0b1220; --apd-card: #111c32; --apd-screen: #070d18; --apd-border: #334155; --apd-fg: #f1f5f9; --apd-muted: #94a3b8; --apd-primary: #38bdf8; --apd-primary-fg: #0b1120; --apd-warn: #fbbf24; --apd-err: #f87171; --apd-ok: #34d399;
+    --r3p-bg: #0b1220; --r3p-card: #111c32; --r3p-screen: #070d18; --r3p-border: #334155; --r3p-fg: #f1f5f9; --r3p-muted: #94a3b8; --r3p-primary: #38bdf8; --r3p-primary-fg: #0b1120; --r3p-warn: #fbbf24; --r3p-err: #f87171; --r3p-ok: #34d399;
+    --v380-bg: #0b1220; --v380-card: #111c32; --v380-screen: #070d18; --v380-border: #334155; --v380-fg: #f1f5f9; --v380-muted: #94a3b8; --v380-primary: #38bdf8; --v380-primary-fg: #0b1120; --v380-warn: #fbbf24; --v380-err: #f87171; --v380-ok: #34d399;
+    --bms-bg: #0b1220; --bms-card: #111c32; --bms-screen: #070d18; --bms-border: #334155; --bms-fg: #f1f5f9; --bms-muted: #94a3b8; --bms-primary: #38bdf8; --bms-primary-fg: #0b1120; --bms-warn: #fbbf24; --bms-err: #f87171; --bms-ok: #34d399;
+    --spd-bg: #0b1220; --spd-card: #111c32; --spd-screen: #070d18; --spd-border: #334155; --spd-fg: #f1f5f9; --spd-muted: #94a3b8; --spd-primary: #38bdf8; --spd-primary-fg: #0b1120; --spd-warn: #fbbf24; --spd-err: #f87171; --spd-ok: #34d399;
+    --rfd-bg: #0b1220; --rfd-card: #111c32; --rfd-screen: #070d18; --rfd-border: #334155; --rfd-fg: #f1f5f9; --rfd-muted: #94a3b8; --rfd-primary: #38bdf8; --rfd-primary-fg: #0b1120; --rfd-warn: #fbbf24; --rfd-err: #f87171; --rfd-ok: #34d399;
+    --sdd-bg: #0b1220; --sdd-card: #111c32; --sdd-screen: #070d18; --sdd-border: #334155; --sdd-fg: #f1f5f9; --sdd-muted: #94a3b8; --sdd-primary: #38bdf8; --sdd-primary-fg: #0b1120; --sdd-warn: #fbbf24; --sdd-err: #f87171; --sdd-ok: #34d399;
     background: #020617;
     border-radius: 10px;
     border: 1px solid var(--border);
@@ -2399,7 +2408,16 @@
   .icw-svg-wrap,
   .trp-svg-wrap,
   .bess-svg-wrap,
-  .spr-svg-wrap {
+  .spr-svg-wrap,
+  .fvp-svg-wrap,
+  .mzc-svg-wrap,
+  .apd-svg-wrap,
+  .r3p-pane,
+  .v380-svg-wrap,
+  .bms-svg-wrap,
+  .spd-svg-wrap,
+  .rfd-svg-wrap,
+  .sdd-svg-wrap {
     cursor: zoom-in;
   }
   .gloss-svg-wrap:hover,
@@ -7402,6 +7420,7 @@
           <button type="button" class="lb-zoom-btn active" data-lb-svg-zoom="100">100%</button>
           <button type="button" class="lb-zoom-btn" data-lb-svg-zoom="140">140%</button>
           <button type="button" class="lb-zoom-btn" data-lb-svg-zoom="180">180%</button>
+          <button type="button" class="lb-zoom-btn" data-lb-svg-zoom="240">240%</button>
         </div>
         <button type="button" class="lb-mark-toggle hidden" id="lbMarkToggle" aria-pressed="true" title="顯示或隱藏相片零件標示">🏷️ 零件標示：開</button>
         <button type="button" class="gloss-close-btn" id="closeLightboxBtn" aria-label="關閉放大圖片">×</button>
@@ -13206,7 +13225,8 @@ ${(() => {
         '<button type="button" class="mzc-tab is-err active" data-mzc-tab="dist">2. 💥 SCR／UPS 凹口 → 多重過零點（假超速！）</button>' +
         '<button type="button" class="mzc-tab is-pri" data-mzc-tab="mpu">3. 🛡️ BSGS 正解：飛輪齒圈 MPU</button>' +
       '</div>' +
-      '<div class="mzc-svg-wrap">' +
+      '<div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' +
+      '<div class="mzc-svg-wrap" title="點擊全螢幕放大向量圖解">' +
         '<svg viewBox="0 0 720 278" role="img" aria-label="Multiple zero-crossings caused by SCR and UPS harmonics on an emergency diesel generator versus flywheel Magnetic Pickup Unit speed sensing">' +
           '<defs><marker id="' + mGrn + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" /></marker></defs>' +
           '<rect x="4" y="4" width="712" height="270" rx="8" fill="var(--mzc-card)" stroke="var(--mzc-border)" stroke-width="1.3" />' +
@@ -13373,7 +13393,8 @@ ${(() => {
         '<button type="button" class="fvp-tab is-err active" data-fvp-tab="fire">2. 🔥 5/F 火警：增壓啟動＋忽略 VAC 停機（關鍵衝突！）</button>' +
         '<button type="button" class="fvp-tab is-pri" data-fvp-tab="rules">3. 📋 三大條文規格速記（FSD CoP 2022）</button>' +
       '</div>' +
-      '<div class="fvp-svg-wrap">' +
+      '<div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' +
+      '<div class="fvp-svg-wrap" title="點擊全螢幕放大向量圖解">' +
         '<svg viewBox="0 0 720 318" role="img" aria-label="Hong Kong building section showing FSD CoP 2022 staircase pressurization, dual-purpose central exhaust ignoring VAC shutdown, selective motorized fire and smoke dampers, and minor MV exemption">' +
           '<defs>' +
             '<marker id="' + mBlu + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--fvp-primary)" /></marker>' +
@@ -13625,6 +13646,7 @@ ${(() => {
         '<button type="button" class="apd-tab apd-warn" data-apd-tab="vboost">5. ⚡ 反相升壓 Vc = V/(1−p)</button>' +
         '<button type="button" class="apd-tab apd-ok" data-apd-tab="hw">6. 🛡️ 110% 耐流 ＋ 440V 乾式 MPP</button>' +
       '</div>' +
+      '<div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' +
 
       '<div class="apd-pane active" data-apd-pane="sld">' +
         '<div class="apd-sld-ctrl">' +
@@ -14327,6 +14349,7 @@ ${(() => {
         '<button type="button" class="r3p-tab r3p-warn active" data-r3p-tab="step2">2. 📐 劈開兩半變出 √3！(220V→380V)</button>' +
         '<button type="button" class="r3p-tab r3p-ok" data-r3p-tab="step3">3. ⚡ 點解功率公式係 √3 唔係 3？</button>' +
       '</div>' +
+      '<div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' +
 
       '<div class="r3p-pane" data-r3p-pane="step1">' +
         '<svg viewBox="0 0 700 256" role="img" aria-label="Three-phase 120 degree circle spacing">' +
@@ -14459,6 +14482,7 @@ ${(() => {
         '<button type="button" class="v380-tab v380-ok" data-v380-tab="l1l1">3. 紅筆 L1 · 黑筆 L1（同相）→ 0 V</button>' +
         '<button type="button" class="v380-tab v380-warn" data-v380-tab="root3">4. 📐 √3 係點嚟？（120° 劈開兩半）</button>' +
       '</div>' +
+      '<div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' +
 
       '<div class="v380-svg-wrap" data-v380-pane="meter">' +
         '<svg viewBox="0 0 700 256" role="img" aria-label="Multimeter Line-to-Line 380V vs 220V vs 0V 120-Degree Phase Shift Explanation">' +
@@ -14649,6 +14673,7 @@ ${(() => {
         '<button type="button" class="bms-tab bms-warn" data-bms-tab="utility">3. ⚡ 電力公司現場負責</button>' +
         '<button type="button" class="bms-tab bms-err" data-bms-tab="traps">4. ❌ 廠圖 3 大考場陷阱</button>' +
       '</div>' +
+      '<div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' +
 
       '<div class="bms-svg-wrap" data-bms-view="board">' +
         '<svg viewBox="0 0 700 264" role="img" aria-label="BSGS 2022 Sec 7.2.11.10 LVSB Supply Company Metering Compartment and CT Chamber Cutaway">' +
@@ -14781,6 +14806,7 @@ ${(() => {
         '<button type="button" class="spd-tab spd-danger" data-spd-tab="delta">4. 🔥 原因③：Δ 單組線圈食 2/3 燒毀</button>' +
         '<button type="button" class="spd-tab spd-warn" data-spd-tab="math">5. 🧮 推導：點解必升 √3 (1.73×)？</button>' +
       '</div>' +
+      '<div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' +
 
       '<div class="spd-pane" data-spd-pane="normal">' +
         '<div class="spd-svg-wrap">' +
@@ -15006,6 +15032,7 @@ ${(() => {
         '<button type="button" class="rfd-tab" data-rfd-tab="fused">3. 熔斷分支：為何不限數量？</button>' +
         '<button type="button" class="rfd-tab" data-rfd-tab="radials">4. A1 環形 vs A2/A3 放射</button>' +
       '</div>' +
+      '<div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' +
 
       '<div class="rfd-pane active" data-rfd-pane="ring">' +
         '<div class="rfd-svg-wrap">' +
@@ -15193,6 +15220,7 @@ ${(() => {
         '<button type="button" class="sdd-tab sdd-danger" data-sdd-tab="short">4. 💥 同時吸合炸機</button>' +
         '<button type="button" class="sdd-tab sdd-danger" data-sdd-tab="burn">5. 🔥 錯用 220V Δ 燒毀</button>' +
       '</div>' +
+      '<div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' +
 
       '<div class="sdd-pane active" data-sdd-pane="km">' +
         '<div class="sdd-km-grid">' +
@@ -16120,7 +16148,7 @@ ${(() => {
     const canvas = document.getElementById('lightboxSvgCanvas');
     const box = document.getElementById('lightboxSvgBox');
     const zoomBar = document.getElementById('lbSvgZoomBar');
-    const safePct = (pct === 140 || pct === 180) ? pct : 100;
+    const safePct = (pct === 140 || pct === 180 || pct === 240) ? pct : 100;
     if (canvas) {
       canvas.style.width = safePct === 100 ? '' : (safePct + '%');
     }
@@ -16176,7 +16204,7 @@ ${(() => {
     const rawHtml = clone.outerHTML;
     const safeSvgHtml = prefixAllSvgIds(rawHtml, 'lbz' + (++lbSvgCloneUid) + '_');
     svgCanvas.innerHTML = safeSvgHtml;
-    setLightboxSvgZoom(100);
+    setLightboxSvgZoom(window.innerWidth <= 640 ? 180 : 100);
 
     const cleanTitle = (titleText && String(titleText).trim())
       ? String(titleText).trim()
@@ -16184,7 +16212,7 @@ ${(() => {
     if (title) title.textContent = '📐 向量圖解放大 · ' + cleanTitle;
     if (cap) cap.textContent = captionText ? String(captionText).trim() : '';
     if (noteEl) {
-      noteEl.textContent = '🔍 向量原圖無限清晰放大 — 可點上方 100% / 140% / 180% 縮放檢視細部標註，按 Esc 或點背景關閉（不會關閉底層視窗）。';
+      noteEl.textContent = '🔍 向量原圖無限清晰放大 — 可點上方 100% / 140% / 180% / 240% 縮放並左右上下拖動細睇，按 Esc 或點背景關閉（不會關閉底層視窗）。';
     }
     const innerModal = modal.querySelector('.lightbox-modal');
     if (innerModal) innerModal.scrollTop = 0;
@@ -16596,12 +16624,16 @@ ${(() => {
       return;
     }
     if (!e.target.closest('#visualLightboxModal')) {
-      const svgZoomTarget = e.target.closest('.svg-zoom-btn, .gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sor-svg-wrap, .sg-svg-scroll');
-      if (svgZoomTarget && !e.target.closest('button:not(.svg-zoom-btn), a, input, [data-arch-node], [data-spr-leak-pin], [data-sc36-pin], [data-sc27-pin], [data-open-supply-guide], [data-vis-zoom]')) {
+      const svgZoomTarget = e.target.closest('.svg-zoom-btn, .gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sor-svg-wrap, .sg-svg-scroll, .fvp-svg-wrap, .mzc-svg-wrap, .apd-svg-wrap, .r3p-pane, .v380-svg-wrap, .bms-svg-wrap, .spd-svg-wrap, .rfd-svg-wrap, .sdd-svg-wrap');
+      if (svgZoomTarget && !e.target.closest('button:not(.svg-zoom-btn), a, input, [data-arch-node], [data-spr-leak-pin], [data-sc36-pin], [data-sc27-pin], [data-apd-wf-s], [data-open-supply-guide], [data-vis-zoom]')) {
         const container = svgZoomTarget.classList.contains('svg-zoom-btn')
-          ? (svgZoomTarget.closest('.gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sor-svg-wrap, .sg-svg-scroll, .visual-card') || svgZoomTarget.parentElement)
+          ? (svgZoomTarget.closest('.gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sor-svg-wrap, .sg-svg-scroll, .fvp-sim, .mzc-sim, .apd-sim, .r3p-sim, .v380-sim, .bms-sim, .spd-sim, .rfd-sim, .sdd-sim, .visual-card') || svgZoomTarget.parentElement)
           : svgZoomTarget;
-        const svgEl = container ? container.querySelector('svg') : null;
+        const allSvgs = container ? Array.from(container.querySelectorAll('svg')) : [];
+        const svgEl = allSvgs.find(s => {
+          const r = s.getBoundingClientRect();
+          return r.width > 0 && r.height > 0;
+        }) || allSvgs[0] || null;
         if (svgEl) {
           e.stopPropagation();
           let titleTxt = '';
@@ -16620,7 +16652,10 @@ ${(() => {
             const vt = visCard.querySelector('.visual-card-title');
             titleTxt = vt ? vt.textContent.trim() : '';
           }
-          const capEl = container.querySelector('.gloss-svg-cap') || (visCard && visCard.querySelector('.visual-card-foot'));
+          const simScope = container.closest('.fvp-sim, .mzc-sim, .apd-sim, .r3p-sim, .v380-sim, .bms-sim, .spd-sim, .rfd-sim, .sdd-sim') || container;
+          const capEl = simScope.querySelector('.fvp-note, .mzc-note, .apd-note, .r3p-note, .v380-note, .bms-note, .spd-note, .rfd-note, .sdd-note')
+            || container.querySelector('.gloss-svg-cap')
+            || (visCard && visCard.querySelector('.visual-card-foot'));
           if (capEl) capTxt = capEl.textContent.trim();
           openSvgLightbox(svgEl, titleTxt, capTxt);
         }
