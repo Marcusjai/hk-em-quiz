@@ -2339,6 +2339,7 @@
     --spd-bg: #0b1220; --spd-card: #111c32; --spd-screen: #070d18; --spd-border: #334155; --spd-fg: #f1f5f9; --spd-muted: #94a3b8; --spd-primary: #38bdf8; --spd-primary-fg: #0b1120; --spd-warn: #fbbf24; --spd-err: #f87171; --spd-ok: #34d399;
     --rfd-bg: #0b1220; --rfd-card: #111c32; --rfd-screen: #070d18; --rfd-border: #334155; --rfd-fg: #f1f5f9; --rfd-muted: #94a3b8; --rfd-primary: #38bdf8; --rfd-primary-fg: #0b1120; --rfd-warn: #fbbf24; --rfd-err: #f87171; --rfd-ok: #34d399;
     --sdd-bg: #0b1220; --sdd-card: #111c32; --sdd-screen: #070d18; --sdd-border: #334155; --sdd-fg: #f1f5f9; --sdd-muted: #94a3b8; --sdd-primary: #38bdf8; --sdd-primary-fg: #0b1120; --sdd-warn: #fbbf24; --sdd-err: #f87171; --sdd-ok: #34d399;
+    --sps-bg: #0b1220; --sps-card: #111c32; --sps-screen: #070d18; --sps-border: #334155; --sps-fg: #f1f5f9; --sps-muted: #94a3b8; --sps-primary: #38bdf8; --sps-primary-fg: #0b1120; --sps-warn: #fbbf24; --sps-err: #f87171; --sps-ok: #34d399;
     background: #020617;
     border-radius: 10px;
     border: 1px solid var(--border);
@@ -2417,7 +2418,8 @@
   .bms-svg-wrap,
   .spd-svg-wrap,
   .rfd-svg-wrap,
-  .sdd-svg-wrap {
+  .sdd-svg-wrap,
+  .sps-svg-wrap {
     cursor: zoom-in;
   }
   .gloss-svg-wrap:hover,
@@ -4775,6 +4777,63 @@
   .fvp-note {
     margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(148,163,184,0.2);
     font-size: 0.8rem; line-height: 1.55; color: var(--fvp-fg);
+  }
+  /* ===== INTERACTIVE 4-MODE STAIRCASE PRESSURIZATION BASICS SIM (.sps-sim) ===== */
+  .sps-sim {
+    --sps-bg: #0b1220;
+    --sps-card: #111c32;
+    --sps-screen: #070d18;
+    --sps-border: #334155;
+    --sps-fg: #f1f5f9;
+    --sps-muted: #94a3b8;
+    --sps-primary: #38bdf8;
+    --sps-primary-fg: #0b1120;
+    --sps-ok: #34d399;
+    --sps-warn: #fbbf24;
+    --sps-err: #f87171;
+    background: var(--sps-bg);
+    color: var(--sps-fg);
+    padding: 10px 12px;
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  [data-theme="light"] .sps-sim {
+    --sps-bg: #f8fafc;
+    --sps-card: #ffffff;
+    --sps-screen: #f1f5f9;
+    --sps-border: #cbd5e1;
+    --sps-fg: #0f172a;
+    --sps-muted: #475569;
+    --sps-primary: #0284c7;
+    --sps-primary-fg: #ffffff;
+    --sps-ok: #059669;
+    --sps-warn: #d97706;
+    --sps-err: #dc2626;
+  }
+  .sps-tabs {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    padding-bottom: 8px; margin-bottom: 8px;
+    border-bottom: 1px solid rgba(148,163,184,0.2);
+  }
+  .sps-tab {
+    background: var(--sps-card); color: var(--sps-fg);
+    border: 1px solid var(--sps-border); border-radius: 7px;
+    padding: 5px 9px; font-size: 0.77rem; font-weight: 700;
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .sps-tab:hover { border-color: var(--sps-primary); }
+  .sps-tab.active.is-ok { background: var(--sps-ok); color: var(--sps-primary-fg); border-color: var(--sps-ok); }
+  .sps-tab.active.is-err { background: var(--sps-err); color: var(--sps-primary-fg); border-color: var(--sps-err); }
+  .sps-tab.active.is-pri { background: var(--sps-primary); color: var(--sps-primary-fg); border-color: var(--sps-primary); }
+  .sps-svg-wrap { width: 100%; overflow-x: auto; }
+  .sps-svg-wrap svg { width: 100%; min-width: 580px; height: auto; display: block; }
+  @keyframes spsFlowAnim { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+  .sps-air { stroke-dasharray: 7 5; animation: spsFlowAnim 0.7s linear infinite; }
+  .sps-air-fast { stroke-dasharray: 8 4; animation: spsFlowAnim 0.45s linear infinite; }
+  .sps-smoke { stroke-dasharray: 6 6; animation: spsFlowAnim 0.9s linear infinite; }
+  .sps-note {
+    margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(148,163,184,0.2);
+    font-size: 0.8rem; line-height: 1.55; color: var(--sps-fg);
   }
   .apd-note sub { font-size: 0.74em; line-height: 0; vertical-align: sub; }
 
@@ -8757,6 +8816,9 @@ ${(() => {
     const fvpSimHtml = ((id === 'vac_override_interlock' || id === 'fire_smoke_damper' || id === 'staircase_press') && typeof renderFsdVacSimHtml === 'function')
       ? `<div class="visual-card" style="margin-top:8px;"><div class="visual-card-head"><span class="visual-card-title">🔥 3 模式互動大廈剖面 · FSD CoP 2022 VAC 停機 vs 樓梯增壓機械洩壓衝突、MFSD 選擇性開關與 1,000 L/s 豁免</span></div>${renderFsdVacSimHtml()}<div class="visual-card-foot">${escHtml(getSimFootByKey('fsd_vac_sim'))}</div></div>`
       : '';
+    const spsSimHtml = ((id === 'staircase_press' || id === 'vac_override_interlock') && typeof renderSpsBasicsSimHtml === 'function')
+      ? `<div class="visual-card" style="margin-top:8px;"><div class="visual-card-head"><span class="visual-card-title">🌬️ 4 模式零基礎圖解 · 正壓鮮風 (+50 Pa) · 過壓頂死門 (>100 N) · 密封憋壓倒煙 · 安全區推→火層抽/洩壓</span></div>${renderSpsBasicsSimHtml()}<div class="visual-card-foot">${escHtml(getSimFootByKey('sps_basics_sim'))}</div></div>`
+      : '';
     const apdSimHtml = ((id === 'detuned' || id === 'apfc') && typeof renderApfcDetunedSimHtml === 'function')
       ? `<div class="visual-card" style="margin-top:8px;"><div class="visual-card-head"><span class="visual-card-title">🎛️ 6 分頁深度圖解 · APFC 全棟 SLD・12.5% 5 步運作流程・141Hz 頻譜・180° 波形鐘・Vc 434.3V & 乾式 MPP</span></div>${renderApfcDetunedSimHtml()}<div class="visual-card-foot">${escHtml(getSimFootByKey('apfc_detuned_sim'))}</div></div>`
       : '';
@@ -8811,9 +8873,9 @@ ${(() => {
     } else if (item.diag && GLOSSARY_SVGS[item.diag]) {
       const d = GLOSSARY_SVGS[item.diag];
       const gmSvg = typeof prefixSvgDefs === 'function' ? prefixSvgDefs(d.svg, 'gm_') : d.svg;
-      svgBox.innerHTML = `<div class="gloss-svg-wrap" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>${gmSvg}<div class="gloss-svg-cap">${d.cap}</div>${sgBtnHtml}</div>${sddDeepHtml}${rfdSimHtml}${spdDeepHtml}${bmsSimHtml}${v380SimHtml}${r3pSimHtml}${mzcSimHtml}${fvpSimHtml}${apdSimHtml}${realPhotosHtml}${extraDiagHtml}${irSimHtml}${sdSimHtml}${fatSimHtml}${trpSimHtml}${icwSimHtml}`;
+      svgBox.innerHTML = `<div class="gloss-svg-wrap" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>${gmSvg}<div class="gloss-svg-cap">${d.cap}</div>${sgBtnHtml}</div>${sddDeepHtml}${rfdSimHtml}${spdDeepHtml}${bmsSimHtml}${v380SimHtml}${r3pSimHtml}${mzcSimHtml}${spsSimHtml}${fvpSimHtml}${apdSimHtml}${realPhotosHtml}${extraDiagHtml}${irSimHtml}${sdSimHtml}${fatSimHtml}${trpSimHtml}${icwSimHtml}`;
     } else {
-      svgBox.innerHTML = sgBtnHtml + v380SimHtml + r3pSimHtml + mzcSimHtml + fvpSimHtml + apdSimHtml + realPhotosHtml + extraDiagHtml + irSimHtml + sdSimHtml + fatSimHtml + trpSimHtml + icwSimHtml;
+      svgBox.innerHTML = sgBtnHtml + v380SimHtml + r3pSimHtml + mzcSimHtml + spsSimHtml + fvpSimHtml + apdSimHtml + realPhotosHtml + extraDiagHtml + irSimHtml + sdSimHtml + fatSimHtml + trpSimHtml + icwSimHtml;
     }
     renderGlossaryPhotoSlot(id);
     document.getElementById('glossaryModal').classList.remove('hidden');
@@ -13495,7 +13557,7 @@ ${(() => {
             '<text x="71" y="232" text-anchor="middle" fill="var(--fvp-primary)" font-size="9" font-weight="800">開門走火時</text>' +
             '<text x="71" y="246" text-anchor="middle" fill="var(--fvp-muted)" font-size="8.5">鮮風衝出 5/F</text>' +
             '<text x="71" y="260" text-anchor="middle" fill="var(--fvp-warn)" font-size="8.6" font-weight="700">必須靠右邊洩壓</text>' +
-            '<text x="71" y="274" text-anchor="middle" fill="var(--fvp-muted)" font-size="8.3">否則樓層憋壓頂門！</text>' +
+            '<text x="71" y="274" text-anchor="middle" fill="var(--fvp-muted)" font-size="8.3">否則憋壓失風速倒煙!</text>' +
 
             '<rect x="144" y="70" width="248" height="68" rx="5" fill="var(--fvp-screen)" stroke="var(--fvp-border)" stroke-width="1.3" />' +
             '<text x="155" y="88" fill="var(--fvp-fg)" font-size="10" font-weight="800">6/F 非火警隔間（安全區）</text>' +
@@ -13618,6 +13680,186 @@ ${(() => {
     });
     var noteEl = simRoot.querySelector('[data-fvp-note]');
     if (noteEl) noteEl.innerHTML = FVP_NOTES[mode];
+  }
+
+  const SPS_NOTES = {
+    closed_ok: '<strong style="color:var(--sps-ok)">① 關門 +50 Pa 擋煙：</strong>增壓風機從戶外乾淨位置抽入<strong>鮮風</strong>谷入<strong>走火樓梯井內部</strong>，令樓梯氣壓比火警樓層高 <strong>+50 Pa（正壓）</strong>。空氣由高壓滲出門縫阻隔濃煙，同時樓梯 <strong>PRD 洩壓閥</strong>穩鎖 50 Pa，門把推門力約 <strong>85 N ≤ 100 N</strong>（輕鬆推得開）。',
+    closed_over: '<strong style="color:var(--sps-err)">② 樓梯過壓 120 Pa 頂死防煙門：</strong>走火門係「向樓梯內推」；若樓梯井無裝或卡死 <strong>PRD 洩壓閥</strong>，樓梯氣壓飆升就會向門背狂頂（120 Pa × 1.8 m² 門板 → 門把推力爆上 <strong>148 N &gt; 100 N</strong>），逃生者會被困火場推唔開門！',
+    open_blocked: '<strong style="color:var(--sps-err)">③ 開門無樓層洩壓（密封膠樽效應）：</strong>密封玻璃幕牆商廈如果排風機被 VAC 錯誤關停，新鮮空氣吹入 5/F 無出路，5/F 就會憋壓升至 +48 Pa（壓差 ΔP ≈ 0）→ 門口風速跌穿 0.75 m/s → <strong>高溫濃煙即由門頂倒灌入樓梯</strong>！',
+    open_relief: '<strong style="color:var(--sps-primary)">④ 開門有洩壓（安全區推 → 火層抽/洩壓）：</strong>左右建築擺位可以對調，但<strong>氣流方向鐵律絕不可反</strong>——永遠係<strong>安全潔淨區（走火樓梯）正壓「推」出 ≥0.75 m/s 鮮風</strong>，再由<strong>危險起火層「抽走／洩壓」排出戶外</strong>；若反過來喺樓梯「抽」風，會將濃煙直接抽入走火梯致命！'
+  };
+
+  function renderSpsBasicsSimHtml() {
+    var uid = (window.__spsUid = (window.__spsUid || 0) + 1);
+    var mBlu = 'spsBlu_' + uid, mRed = 'spsRed_' + uid, mAmb = 'spsAmb_' + uid, mGrn = 'spsGrn_' + uid;
+    return '<div class="sps-sim" data-sps-sim="sps_basics_sim">' +
+      '<div class="sps-tabs" role="tablist" aria-label="樓梯增壓物理 4 模式切換">' +
+        '<button type="button" class="sps-tab is-ok active" data-sps-tab="closed_ok">1. ✅ 關門 +50 Pa 擋煙</button>' +
+        '<button type="button" class="sps-tab is-err" data-sps-tab="closed_over">2. ❌ 樓梯過壓 120 Pa 頂門</button>' +
+        '<button type="button" class="sps-tab is-err" data-sps-tab="open_blocked">3. ❌ 開門無洩壓：憋壓倒灌</button>' +
+        '<button type="button" class="sps-tab is-pri" data-sps-tab="open_relief">4. ✅ 開門有洩壓：安全區推→火層抽</button>' +
+      '</div>' +
+      '<div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' +
+      '<div class="sps-svg-wrap" title="點擊全螢幕放大向量圖解">' +
+        '<svg viewBox="0 0 720 306" role="img" aria-label="Staircase pressurization physics: positive-pressure fresh air, door opening force limit 100N, sealed floor back-pressure, and clean-to-fire cross-flow air release">' +
+          '<defs>' +
+            '<marker id="' + mBlu + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--sps-primary)" /></marker>' +
+            '<marker id="' + mRed + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--sps-err)" /></marker>' +
+            '<marker id="' + mAmb + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--sps-warn)" /></marker>' +
+            '<marker id="' + mGrn + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--sps-ok)" /></marker>' +
+          '</defs>' +
+          '<rect x="4" y="4" width="712" height="298" rx="8" fill="var(--sps-card)" stroke="var(--sps-border)" stroke-width="1.3" />' +
+
+          '<g data-sps-pane="closed_ok">' +
+            '<rect x="18" y="16" width="122" height="44" rx="6" fill="var(--sps-ok)" fill-opacity="0.14" stroke="var(--sps-ok)" stroke-width="1.5" />' +
+            '<text x="79" y="34" text-anchor="middle" fill="var(--sps-ok)" font-size="12" font-weight="800">🌿 戶外乾淨鮮風</text>' +
+            '<text x="79" y="51" text-anchor="middle" fill="var(--sps-muted)" font-size="12">遠離排煙口抽入</text>' +
+            '<path d="M 140 38 L 166 38" fill="none" stroke="var(--sps-primary)" stroke-width="3" class="sps-air" marker-end="url(#' + mBlu + ')" />' +
+            '<rect x="170" y="16" width="144" height="44" rx="6" fill="var(--sps-primary)" fill-opacity="0.16" stroke="var(--sps-primary)" stroke-width="1.7" />' +
+            '<text x="242" y="34" text-anchor="middle" fill="var(--sps-primary)" font-size="12.5" font-weight="800">🌀 樓梯增壓風機</text>' +
+            '<text x="242" y="51" text-anchor="middle" fill="var(--sps-fg)" font-size="12" font-weight="700">吹鮮風入樓梯井</text>' +
+            '<rect x="330" y="16" width="166" height="44" rx="6" fill="var(--sps-screen)" stroke="var(--sps-ok)" stroke-width="1.5" />' +
+            '<text x="413" y="34" text-anchor="middle" fill="var(--sps-ok)" font-size="12" font-weight="800">🎛️ 樓梯洩壓閥 PRD</text>' +
+            '<text x="413" y="51" text-anchor="middle" fill="var(--sps-fg)" font-size="12">放走多餘風→穩鎖 50Pa</text>' +
+            '<path d="M 294 68 L 352 68 L 352 60" fill="none" stroke="var(--sps-ok)" stroke-width="2" stroke-dasharray="4 3" />' +
+            '<rect x="36" y="74" width="262" height="214" rx="6" fill="var(--sps-primary)" fill-opacity="0.11" stroke="var(--sps-primary)" stroke-width="2" />' +
+            '<text x="167" y="96" text-anchor="middle" fill="var(--sps-primary)" font-size="13.5" font-weight="800">走火樓梯井內部（清潔區）</text>' +
+            '<rect x="64" y="106" width="206" height="32" rx="6" fill="var(--sps-screen)" stroke="var(--sps-primary)" stroke-width="1.5" />' +
+            '<text x="167" y="127" text-anchor="middle" fill="var(--sps-primary)" font-size="13.5" font-weight="900">氣壓 = +50 Pa（正壓）</text>' +
+            '<line x1="242" y1="60" x2="242" y2="74" stroke="var(--sps-primary)" stroke-width="3.5" />' +
+            '<path d="M 167 142 L 167 182 L 290 182" fill="none" stroke="var(--sps-primary)" stroke-width="3" class="sps-air" marker-end="url(#' + mBlu + ')" />' +
+            '<path d="M 304 166 L 348 166" fill="none" stroke="var(--sps-primary)" stroke-width="2.2" class="sps-air" marker-end="url(#' + mBlu + ')" />' +
+            '<path d="M 304 202 L 348 202" fill="none" stroke="var(--sps-primary)" stroke-width="2.2" class="sps-air" marker-end="url(#' + mBlu + ')" />' +
+            '<text x="167" y="226" text-anchor="middle" fill="var(--sps-fg)" font-size="12" font-weight="700">風由高壓(+50)流向低壓(0)</text>' +
+            '<text x="167" y="246" text-anchor="middle" fill="var(--sps-ok)" font-size="12" font-weight="800">鮮風由門縫向外滲 → 擋死濃煙!</text>' +
+            '<text x="167" y="272" text-anchor="middle" fill="var(--sps-muted)" font-size="12">氣壓微升 0.05%，呼吸完全舒適</text>' +
+            '<rect x="295" y="144" width="10" height="84" rx="2" fill="var(--sps-warn)" stroke="var(--sps-screen)" stroke-width="1.2" />' +
+            '<rect x="306" y="74" width="392" height="214" rx="6" fill="var(--sps-err)" fill-opacity="0.10" stroke="var(--sps-err)" stroke-width="1.8" />' +
+            '<text x="502" y="96" text-anchor="middle" fill="var(--sps-err)" font-size="13.5" font-weight="800">🔥 5/F 火警辦公層（常壓 = 0 Pa）</text>' +
+            '<rect x="358" y="112" width="150" height="46" rx="6" fill="var(--sps-err)" fill-opacity="0.16" stroke="var(--sps-err)" stroke-width="1.4" stroke-dasharray="4 3" />' +
+            '<text x="433" y="132" text-anchor="middle" fill="var(--sps-err)" font-size="12" font-weight="800">☁️ 濃煙被門縫鮮風</text>' +
+            '<text x="433" y="150" text-anchor="middle" fill="var(--sps-err)" font-size="12" font-weight="800">推返出樓層入唔到!</text>' +
+            '<path d="M 392 186 L 316 186" fill="none" stroke="var(--sps-ok)" stroke-width="3" marker-end="url(#' + mGrn + ')" />' +
+            '<text x="400" y="182" fill="var(--sps-ok)" font-size="12.5" font-weight="800">逃生者向左推門入樓梯</text>' +
+            '<text x="400" y="200" fill="var(--sps-fg)" font-size="12">向樓梯內開（順逃生方向）</text>' +
+            '<rect x="330" y="218" width="348" height="58" rx="6" fill="var(--sps-screen)" stroke="var(--sps-ok)" stroke-width="1.5" />' +
+            '<text x="504" y="239" text-anchor="middle" fill="var(--sps-ok)" font-size="12.5" font-weight="800">✅ 推門力 = 閉門器 40N + 風壓 45N = 85 N</text>' +
+            '<text x="504" y="261" text-anchor="middle" fill="var(--sps-fg)" font-size="12">低於 FSD 上限 100 N（≈10 kg 力）→ 輕鬆推得開！</text>' +
+            '<rect x="264" y="121" width="72" height="20" rx="4" fill="var(--sps-card)" stroke="var(--sps-warn)" stroke-width="1.2" />' +
+            '<text x="300" y="135" text-anchor="middle" fill="var(--sps-warn)" font-size="12" font-weight="800">防煙門(關)</text>' +
+          '</g>' +
+
+          '<g data-sps-pane="closed_over" style="display:none">' +
+            '<rect x="24" y="16" width="274" height="44" rx="6" fill="var(--sps-err)" fill-opacity="0.16" stroke="var(--sps-err)" stroke-width="1.8" />' +
+            '<text x="161" y="34" text-anchor="middle" fill="var(--sps-err)" font-size="12.5" font-weight="800">🌀 增壓風機狂谷風（無洩壓失控！）</text>' +
+            '<text x="161" y="51" text-anchor="middle" fill="var(--sps-warn)" font-size="12" font-weight="700">樓梯 PRD 洩壓閥卡死 / 無裝</text>' +
+            '<rect x="320" y="16" width="376" height="44" rx="6" fill="var(--sps-screen)" stroke="var(--sps-err)" stroke-width="1.5" />' +
+            '<text x="508" y="34" text-anchor="middle" fill="var(--sps-err)" font-size="12.5" font-weight="800">⚠️ 呢種先係真正「過壓頂死防煙門」！</text>' +
+            '<text x="508" y="51" text-anchor="middle" fill="var(--sps-fg)" font-size="12">壓力高過 ~60–75 Pa → 推門力即爆 100 N 紅線！</text>' +
+            '<rect x="36" y="74" width="262" height="214" rx="6" fill="var(--sps-err)" fill-opacity="0.16" stroke="var(--sps-err)" stroke-width="2.2" />' +
+            '<text x="167" y="96" text-anchor="middle" fill="var(--sps-err)" font-size="13.5" font-weight="800">走火樓梯井（嚴重超壓！）</text>' +
+            '<rect x="54" y="106" width="226" height="34" rx="6" fill="var(--sps-screen)" stroke="var(--sps-err)" stroke-width="1.8" />' +
+            '<text x="167" y="128" text-anchor="middle" fill="var(--sps-err)" font-size="14" font-weight="900">氣壓飆升 = +120 Pa !</text>' +
+            '<path d="M 88 164 L 284 164" fill="none" stroke="var(--sps-err)" stroke-width="4" class="sps-air-fast" marker-end="url(#' + mRed + ')" />' +
+            '<path d="M 88 190 L 284 190" fill="none" stroke="var(--sps-err)" stroke-width="4" class="sps-air-fast" marker-end="url(#' + mRed + ')" />' +
+            '<path d="M 88 216 L 284 216" fill="none" stroke="var(--sps-err)" stroke-width="4" class="sps-air-fast" marker-end="url(#' + mRed + ')" />' +
+            '<text x="167" y="248" text-anchor="middle" fill="var(--sps-warn)" font-size="12.5" font-weight="800">高壓空氣向右死頂門板 →</text>' +
+            '<text x="167" y="270" text-anchor="middle" fill="var(--sps-fg)" font-size="12">門板 1.8m² × 120Pa = 216 N 總力!</text>' +
+            '<rect x="294" y="144" width="12" height="86" rx="2" fill="var(--sps-err)" stroke="var(--sps-warn)" stroke-width="1.6" />' +
+            '<rect x="308" y="74" width="390" height="214" rx="6" fill="var(--sps-screen)" stroke="var(--sps-border)" stroke-width="1.6" />' +
+            '<text x="503" y="96" text-anchor="middle" fill="var(--sps-fg)" font-size="13.5" font-weight="800">🔥 5/F 逃生者被困火場推唔開門！</text>' +
+            '<path d="M 412 188 L 322 188" fill="none" stroke="var(--sps-warn)" stroke-width="3.2" marker-end="url(#' + mAmb + ')" />' +
+            '<text x="422" y="176" fill="var(--sps-err)" font-size="13" font-weight="900">❌ 推門力 = 148 N (&gt;100 N)!</text>' +
+            '<text x="422" y="198" fill="var(--sps-fg)" font-size="12">40N (閉門器) + 108N (門把風壓)</text>' +
+            '<text x="422" y="218" fill="var(--sps-muted)" font-size="12">≈ 單手硬推 15 kg 啞鈴，長者細路必困!</text>' +
+            '<rect x="328" y="232" width="350" height="46" rx="6" fill="var(--sps-ok)" fill-opacity="0.12" stroke="var(--sps-ok)" stroke-width="1.3" />' +
+            '<text x="503" y="252" text-anchor="middle" fill="var(--sps-ok)" font-size="12" font-weight="800">💡 解法：樓梯井必須裝 PRD 壓差洩壓閥 / VSD 變頻</text>' +
+            '<text x="503" y="270" text-anchor="middle" fill="var(--sps-fg)" font-size="12">超壓自動放風回戶外，確保推門力永遠 ≤ 100 N！</text>' +
+            '<rect x="270" y="121" width="60" height="20" rx="4" fill="var(--sps-card)" stroke="var(--sps-err)" stroke-width="1.2" />' +
+            '<text x="300" y="135" text-anchor="middle" fill="var(--sps-err)" font-size="12" font-weight="900">頂死 ✕</text>' +
+          '</g>' +
+
+          '<g data-sps-pane="open_blocked" style="display:none">' +
+            '<rect x="18" y="16" width="210" height="44" rx="6" fill="var(--sps-primary)" fill-opacity="0.14" stroke="var(--sps-primary)" stroke-width="1.5" />' +
+            '<text x="123" y="34" text-anchor="middle" fill="var(--sps-primary)" font-size="12.5" font-weight="800">🌀 樓梯增壓風機 ON</text>' +
+            '<text x="123" y="51" text-anchor="middle" fill="var(--sps-fg)" font-size="12">想吹 ≥0.75 m/s 出門擋煙</text>' +
+            '<rect x="466" y="16" width="234" height="44" rx="6" fill="var(--sps-err)" fill-opacity="0.18" stroke="var(--sps-err)" stroke-width="1.8" />' +
+            '<text x="583" y="34" text-anchor="middle" fill="var(--sps-err)" font-size="12.5" font-weight="800">🛑 右邊排風機被 VAC 關停!</text>' +
+            '<text x="583" y="51" text-anchor="middle" fill="var(--sps-warn)" font-size="12" font-weight="700">密封玻璃幕牆 → 全層無出風口!</text>' +
+            '<rect x="18" y="74" width="208" height="214" rx="6" fill="var(--sps-primary)" fill-opacity="0.10" stroke="var(--sps-primary)" stroke-width="1.8" />' +
+            '<text x="122" y="96" text-anchor="middle" fill="var(--sps-primary)" font-size="13" font-weight="800">走火樓梯 (+50 Pa)</text>' +
+            '<line x1="226" y1="150" x2="178" y2="178" stroke="var(--sps-warn)" stroke-width="6" stroke-linecap="round" />' +
+            '<text x="124" y="182" text-anchor="middle" fill="var(--sps-warn)" font-size="12" font-weight="800">門已推開</text>' +
+            '<path d="M 358 134 L 246 134 Q 214 134 190 144 L 100 144" fill="none" stroke="var(--sps-err)" stroke-width="3.5" class="sps-smoke" marker-end="url(#' + mRed + ')" />' +
+            '<text x="122" y="124" text-anchor="middle" fill="var(--sps-err)" font-size="12.5" font-weight="900">💀 熱濃煙倒灌入樓梯!</text>' +
+            '<text x="122" y="226" text-anchor="middle" fill="var(--sps-err)" font-size="12.5" font-weight="800">門口風速跌至 0.1 m/s</text>' +
+            '<text x="122" y="246" text-anchor="middle" fill="var(--sps-muted)" font-size="12">遠低過 0.75 m/s 擋煙線</text>' +
+            '<text x="122" y="268" text-anchor="middle" fill="var(--sps-warn)" font-size="12" font-weight="700">走火通道失守！</text>' +
+            '<rect x="228" y="74" width="390" height="214" rx="6" fill="var(--sps-err)" fill-opacity="0.12" stroke="var(--sps-err)" stroke-width="2" />' +
+            '<line x1="228" y1="126" x2="228" y2="210" stroke="var(--sps-card)" stroke-width="5" />' +
+            '<text x="422" y="96" text-anchor="middle" fill="var(--sps-err)" font-size="13.5" font-weight="800">🔥 5/F 密封火警層（似吹入密閉膠樽！）</text>' +
+            '<rect x="262" y="152" width="322" height="54" rx="6" fill="var(--sps-screen)" stroke="var(--sps-warn)" stroke-width="1.6" />' +
+            '<text x="423" y="174" text-anchor="middle" fill="var(--sps-warn)" font-size="13" font-weight="900">5/F 憋壓升至 +48 Pa（≈ 樓梯 50 Pa）</text>' +
+            '<text x="423" y="196" text-anchor="middle" fill="var(--sps-fg)" font-size="12">壓差 ΔP = 50 − 48 = 2 Pa → 鮮風根本吹唔入嚟！</text>' +
+            '<text x="423" y="236" text-anchor="middle" fill="var(--sps-fg)" font-size="12.5" font-weight="700">💡 物理比喻：對住個密封膠樽吹氣，</text>' +
+            '<text x="423" y="256" text-anchor="middle" fill="var(--sps-err)" font-size="12.5" font-weight="800">樽底無窿出氣，你幾用力都吹唔郁空氣！</text>' +
+            '<text x="423" y="276" text-anchor="middle" fill="var(--sps-muted)" font-size="12">同時高溫濃煙向上浮，即刻由門頂倒捲入樓梯</text>' +
+            '<rect x="622" y="74" width="80" height="214" rx="5" fill="var(--sps-err)" fill-opacity="0.20" stroke="var(--sps-err)" stroke-width="2" />' +
+            '<text x="662" y="168" text-anchor="middle" fill="var(--sps-err)" font-size="13" font-weight="900">封死 ✕</text>' +
+            '<text x="662" y="190" text-anchor="middle" fill="var(--sps-fg)" font-size="12">無洩壓</text>' +
+            '<text x="662" y="210" text-anchor="middle" fill="var(--sps-fg)" font-size="12">無出路</text>' +
+          '</g>' +
+
+          '<g data-sps-pane="open_relief" style="display:none">' +
+            '<rect x="18" y="16" width="214" height="44" rx="6" fill="var(--sps-primary)" fill-opacity="0.16" stroke="var(--sps-primary)" stroke-width="1.8" />' +
+            '<text x="125" y="34" text-anchor="middle" fill="var(--sps-primary)" font-size="12.5" font-weight="800">🌀 安全區(樓梯)永遠「推」</text>' +
+            '<text x="125" y="51" text-anchor="middle" fill="var(--sps-fg)" font-size="12" font-weight="700">正壓送鮮風 (+50 Pa ↓)</text>' +
+            '<rect x="444" y="16" width="258" height="44" rx="6" fill="var(--sps-ok)" fill-opacity="0.16" stroke="var(--sps-ok)" stroke-width="1.8" />' +
+            '<text x="573" y="34" text-anchor="middle" fill="var(--sps-ok)" font-size="12.5" font-weight="800">💨 火警層永遠「抽／洩壓」!</text>' +
+            '<text x="573" y="51" text-anchor="middle" fill="var(--sps-warn)" font-size="12" font-weight="700">App 6 d.11 忽略 VAC 排出戶外 ↑</text>' +
+            '<rect x="18" y="74" width="196" height="214" rx="6" fill="var(--sps-primary)" fill-opacity="0.11" stroke="var(--sps-primary)" stroke-width="1.8" />' +
+            '<text x="116" y="96" text-anchor="middle" fill="var(--sps-primary)" font-size="13" font-weight="800">走火樓梯 (+50 Pa)</text>' +
+            '<line x1="116" y1="60" x2="116" y2="74" stroke="var(--sps-primary)" stroke-width="3.5" />' +
+            '<line x1="214" y1="184" x2="168" y2="206" stroke="var(--sps-warn)" stroke-width="6" stroke-linecap="round" />' +
+            '<text x="116" y="206" text-anchor="middle" fill="var(--sps-warn)" font-size="12" font-weight="800">門已推開</text>' +
+            '<text x="112" y="238" text-anchor="middle" fill="var(--sps-ok)" font-size="12.5" font-weight="800">✅ 全程潔淨無煙</text>' +
+            '<text x="112" y="260" text-anchor="middle" fill="var(--sps-fg)" font-size="12">絕不可喺樓梯抽風!</text>' +
+            '<rect x="216" y="74" width="378" height="214" rx="6" fill="var(--sps-screen)" stroke="var(--sps-ok)" stroke-width="1.8" />' +
+            '<line x1="216" y1="126" x2="216" y2="206" stroke="var(--sps-card)" stroke-width="5" />' +
+            '<text x="405" y="96" text-anchor="middle" fill="var(--sps-ok)" font-size="13.5" font-weight="800">✅ 5/F 保持 ~0 Pa（潔淨區推 → 火場抽！）</text>' +
+            '<path d="M 116 106 L 116 164 L 318 164" fill="none" stroke="var(--sps-primary)" stroke-width="4" class="sps-air-fast" marker-end="url(#' + mBlu + ')" />' +
+            '<path d="M 326 164 L 650 164 L 650 63" fill="none" stroke="var(--sps-warn)" stroke-width="4" class="sps-air-fast" marker-end="url(#' + mAmb + ')" />' +
+            '<rect x="234" y="114" width="174" height="34" rx="5" fill="var(--sps-primary)" fill-opacity="0.16" stroke="var(--sps-primary)" stroke-width="1.4" />' +
+            '<text x="321" y="136" text-anchor="middle" fill="var(--sps-primary)" font-size="12.5" font-weight="900">門口風速 ≥ 0.75 m/s →</text>' +
+            '<rect x="420" y="114" width="162" height="34" rx="5" fill="var(--sps-warn)" fill-opacity="0.16" stroke="var(--sps-warn)" stroke-width="1.4" />' +
+            '<text x="501" y="136" text-anchor="middle" fill="var(--sps-warn)" font-size="12" font-weight="800">連煙帶風抽走排出 →</text>' +
+            '<rect x="234" y="206" width="344" height="68" rx="6" fill="var(--sps-ok)" fill-opacity="0.10" stroke="var(--sps-ok)" stroke-width="1.4" />' +
+            '<text x="406" y="227" text-anchor="middle" fill="var(--sps-ok)" font-size="12.5" font-weight="800">🧭 方向鐵律：左右位置可對調，但推抽不可反！</text>' +
+            '<text x="406" y="247" text-anchor="middle" fill="var(--sps-fg)" font-size="12">潔淨樓梯永遠「正壓推」(+50Pa) → 火層永遠「抽/洩壓」</text>' +
+            '<text x="406" y="265" text-anchor="middle" fill="var(--sps-err)" font-size="12" font-weight="700">若倒轉喺樓梯抽風 → 變巨型抽油煙機抽死人！</text>' +
+            '<rect x="612" y="74" width="88" height="214" rx="5" fill="var(--sps-warn)" fill-opacity="0.10" stroke="var(--sps-warn)" stroke-width="1.8" />' +
+            '<rect x="590" y="150" width="24" height="28" rx="3" fill="var(--sps-ok)" fill-opacity="0.24" stroke="var(--sps-ok)" stroke-width="1.8" />' +
+            '<line x1="594" y1="164" x2="610" y2="164" stroke="var(--sps-ok)" stroke-width="4" />' +
+            '<text x="656" y="236" text-anchor="middle" fill="var(--sps-ok)" font-size="12" font-weight="800">5/F MFSD</text>' +
+            '<text x="656" y="254" text-anchor="middle" fill="var(--sps-ok)" font-size="12" font-weight="800">開啟 ✓</text>' +
+            '<text x="656" y="274" text-anchor="middle" fill="var(--sps-muted)" font-size="12">(他層關)</text>' +
+          '</g>' +
+        '</svg>' +
+      '</div>' +
+      '<div class="sps-note" data-sps-note>' + SPS_NOTES.closed_ok + '</div>' +
+    '</div>';
+  }
+
+  function updateSpsBasicsSim(simRoot, st) {
+    if (!simRoot || !SPS_NOTES[st]) return;
+    simRoot.querySelectorAll('[data-sps-tab]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-sps-tab') === st);
+    });
+    simRoot.querySelectorAll('[data-sps-pane]').forEach(function (p) {
+      p.style.display = p.getAttribute('data-sps-pane') === st ? '' : 'none';
+    });
+    var noteEl = simRoot.querySelector('[data-sps-note]');
+    if (noteEl) noteEl.innerHTML = SPS_NOTES[st];
   }
 
   const APD_NOTES = {
@@ -15843,6 +16085,7 @@ ${(() => {
     if (simKey === 'apfc_detuned_sim') return renderApfcDetunedSimHtml();
     if (simKey === 'mzc_mpu_sim') return renderMzcMpuSimHtml();
     if (simKey === 'fsd_vac_sim') return renderFsdVacSimHtml();
+    if (simKey === 'sps_basics_sim') return renderSpsBasicsSimHtml();
     if (simKey === 'ln_to_e') return renderLnIrSimHtml();
     return '';
   }
@@ -15865,6 +16108,9 @@ ${(() => {
     }
     if (simKey === 'fsd_vac_sim') {
       return '🔥 切換 3 個模式：對照平時通風 vs 5/F 火警衝突（樓梯增壓啟動時中央排風兼洩壓須忽略 VAC 及手動凌駕停機、開火警層 MFSD 並關他層、無花灑耐 600°C/2h），並一覽 FSD CoP 2022 三大條文規格！';
+    }
+    if (simKey === 'sps_basics_sim') {
+      return '🌬️ 切換 4 個物理模式：一眼搞懂正壓鮮風 (+50 Pa)、樓梯過壓 120 Pa 頂死門 (>100 N)、密封玻璃幕牆無洩壓點樣憋壓倒煙，以及點解永遠係「安全區推 → 火警層抽／洩壓」（絕不可倒轉喺樓梯抽風）！';
     }
     if (simKey === 'apfc_detuned_sim') {
       return '🎛️ 切換 6 個分頁：先睇全棟香港標準單線圖 SLD（動態電流流向＋分流計數）與 12.5% 電抗 5 步運作流程，再逐層拆解 7% vs 12.5% 頻區、180° 反相波形鐘、Vc = 434.3V 歐姆定律實算及 BSGS 440V 乾式 MPP＋110% 耐流防線。';
@@ -15919,11 +16165,13 @@ ${(() => {
     const svgEntry = map.svg ? resolveInlineSvg(map.svg) : null;
     const svgRaw = svgEntry ? (typeof svgEntry === 'string' ? svgEntry : (svgEntry.svg || '')) : '';
     const svgMarkup = svgRaw ? prefixSvgDefs(svgRaw, svgPfx) : '';
-    const simKey = (map.sim === 'ln_to_e' || map.sim === 'star_delta' || map.sim === 'busbar_insp' || map.sim === 'single_phase' || map.sim === 'icw_ipk' || map.sim === 'gs_fat' || map.sim === 'triplen_sim' || map.sim === 'bess_sim' || map.sim === 'mccb_mount_sim' || map.sim === 'genset_anatomy_sim' || map.sim === 'sprinkler_pump_sim' || map.sim === 'sor_sc36_sim' || map.sim === 'sor_takedown_sim' || map.sim === 'stardelta_deep_sim' || map.sim === 'ring_final_sim' || map.sim === 'single_phasing_deep_sim' || map.sim === 'bsgs_meter_sim' || map.sim === 'l1l2_380v_sim' || map.sim === 'root3_proof_sim' || map.sim === 'apfc_detuned_sim' || map.sim === 'mzc_mpu_sim' || map.sim === 'fsd_vac_sim') ? map.sim : null;
+    const VALID_SIMS = new Set(['ln_to_e','star_delta','busbar_insp','single_phase','icw_ipk','gs_fat','triplen_sim','bess_sim','mccb_mount_sim','genset_anatomy_sim','sprinkler_pump_sim','sor_sc36_sim','sor_takedown_sim','stardelta_deep_sim','ring_final_sim','single_phasing_deep_sim','bsgs_meter_sim','l1l2_380v_sim','root3_proof_sim','apfc_detuned_sim','mzc_mpu_sim','fsd_vac_sim','sps_basics_sim']);
+    const simKey = VALID_SIMS.has(map.sim) ? map.sim : null;
+    const sim2Key = VALID_SIMS.has(map.sim2) ? map.sim2 : null;
     const svg2Entry = map.svg2 ? resolveInlineSvg(map.svg2) : null;
     const svg2Raw = svg2Entry ? (typeof svg2Entry === 'string' ? svg2Entry : (svg2Entry.svg || '')) : '';
     const svg2Markup = svg2Raw ? prefixSvgDefs(svg2Raw, svgPfx + '2_') : '';
-    if (!photoKey && !svgMarkup && !simKey && !svg2Markup) return '';
+    if (!photoKey && !svgMarkup && !simKey && !sim2Key && !svg2Markup) return '';
 
     const photoObj = photoKey ? SCENARIO_VISUALS[photoKey] : null;
     const cardId = (isCard ? 'fcVis_' : 'qVis_') + (photoKey || map.svg || map.sim || map.svg2);
@@ -15955,24 +16203,28 @@ ${(() => {
                             ? 'ArchSD SOR SC27.11 & SC27.12(c) 拆舊 6 大涵蓋範圍與重複申索審單對照'
                             : 'Code 21B(5)(e)(iv) 併接 (L+N)→E 並聯測 IR')))))))))));
     const simTitle = (simKey === 'gs_fat' ? '📋 官方核對清單 · ' : '⚡ 互動原理圖 · ') + (map.simLabel || defaultSimLabel);
+    const sim2Title = '🌬️ 互動原理圖 · ' + (map.sim2Label || '進階物理互動圖解');
     const svgTitle = '📐 線路／結構原理圖 · ' + (map.svgLabel || map.svg2Label || '工程原理圖');
     const photoTitle = photoObj ? ((photoObj.isRealPhoto ? '📷 真實實拍 · ' : '📷 現場實景示意圖 · ') + photoObj.title) : '';
 
     const panes = [];
     if (simKey && map.simFirst) {
       panes.push({ key: 'sim', tabLabel: map.simTabLabel || '⚡ 互動原理圖', title: simTitle });
+      if (sim2Key) panes.push({ key: 'sim2', tabLabel: map.sim2TabLabel || '🌬️ 基礎物理', title: sim2Title });
       if (svgMarkup) panes.push({ key: 'svg', tabLabel: map.svgTabLabel || '📐 原理圖', title: svgTitle });
       if (photoObj) panes.push({ key: 'photo', tabLabel: '📷 實景圖', title: photoTitle });
       if (svg2Markup) panes.push({ key: 'svg2', tabLabel: map.svg2TabLabel || '🔁 原理圖 2', title: '🔁 線路／結構原理圖 · ' + (map.svg2Label || '原理圖 2') });
     } else if (map.svgFirst && svgMarkup) {
       panes.push({ key: 'svg', tabLabel: map.svgTabLabel || '📐 原理圖', title: svgTitle });
       if (simKey) panes.push({ key: 'sim', tabLabel: map.simTabLabel || '⚡ 互動原理圖', title: simTitle });
+      if (sim2Key) panes.push({ key: 'sim2', tabLabel: map.sim2TabLabel || '🌬️ 基礎物理', title: sim2Title });
       if (photoObj) panes.push({ key: 'photo', tabLabel: '📷 實景圖', title: photoTitle });
       if (svg2Markup) panes.push({ key: 'svg2', tabLabel: map.svg2TabLabel || '🔁 原理圖 2', title: '🔁 線路／結構原理圖 · ' + (map.svg2Label || '原理圖 2') });
     } else {
       if (photoObj) panes.push({ key: 'photo', tabLabel: '📷 實景圖', title: photoTitle });
       if (svgMarkup) panes.push({ key: 'svg', tabLabel: map.svgTabLabel || '📐 原理圖', title: svgTitle });
       if (simKey) panes.push({ key: 'sim', tabLabel: map.simTabLabel || '⚡ 互動原理圖', title: simTitle });
+      if (sim2Key) panes.push({ key: 'sim2', tabLabel: map.sim2TabLabel || '🌬️ 基礎物理', title: sim2Title });
       if (svg2Markup) panes.push({ key: 'svg2', tabLabel: map.svg2TabLabel || '🔁 原理圖 2', title: '🔁 線路／結構原理圖 · ' + (map.svg2Label || '原理圖 2') });
     }
 
@@ -16017,6 +16269,13 @@ ${(() => {
       </div>
     ` : '';
 
+    const sim2PaneHtml = sim2Key ? `
+      <div class="visual-pane-sim2${activePane.key !== 'sim2' ? ' hidden' : ''}" data-vis-pane="sim2">
+        ${renderSimByKey(sim2Key)}
+        <div class="visual-card-foot">${escHtml(getSimFootByKey(sim2Key))}</div>
+      </div>
+    ` : '';
+
     const svg2PaneHtml = svg2Markup ? `
       <div class="visual-pane-svg2${activePane.key !== 'svg2' ? ' hidden' : ''}" data-vis-pane="svg2">
         <div class="visual-svg-wrap" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>${svg2Markup}</div>
@@ -16037,6 +16296,7 @@ ${(() => {
         ${photoPaneHtml}
         ${svgPaneHtml}
         ${simPaneHtml}
+        ${sim2PaneHtml}
         ${svg2PaneHtml}
       </div>
     `;
@@ -16362,6 +16622,13 @@ ${(() => {
       if (simRoot) updateFsdVacSim(simRoot, fvpTab.getAttribute('data-fvp-tab'));
       return;
     }
+    const spsTab = e.target.closest('[data-sps-tab]');
+    if (spsTab) {
+      e.stopPropagation();
+      const simRoot = spsTab.closest('[data-sps-sim="sps_basics_sim"]');
+      if (simRoot) updateSpsBasicsSim(simRoot, spsTab.getAttribute('data-sps-tab'));
+      return;
+    }
     const apdTab = e.target.closest('[data-apd-tab]');
     if (apdTab) {
       e.stopPropagation();
@@ -16624,10 +16891,10 @@ ${(() => {
       return;
     }
     if (!e.target.closest('#visualLightboxModal')) {
-      const svgZoomTarget = e.target.closest('.svg-zoom-btn, .gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sor-svg-wrap, .sg-svg-scroll, .fvp-svg-wrap, .mzc-svg-wrap, .apd-svg-wrap, .r3p-pane, .v380-svg-wrap, .bms-svg-wrap, .spd-svg-wrap, .rfd-svg-wrap, .sdd-svg-wrap');
+      const svgZoomTarget = e.target.closest('.svg-zoom-btn, .gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sor-svg-wrap, .sg-svg-scroll, .fvp-svg-wrap, .sps-svg-wrap, .mzc-svg-wrap, .apd-svg-wrap, .r3p-pane, .v380-svg-wrap, .bms-svg-wrap, .spd-svg-wrap, .rfd-svg-wrap, .sdd-svg-wrap');
       if (svgZoomTarget && !e.target.closest('button:not(.svg-zoom-btn), a, input, [data-arch-node], [data-spr-leak-pin], [data-sc36-pin], [data-sc27-pin], [data-apd-wf-s], [data-open-supply-guide], [data-vis-zoom]')) {
         const container = svgZoomTarget.classList.contains('svg-zoom-btn')
-          ? (svgZoomTarget.closest('.gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sor-svg-wrap, .sg-svg-scroll, .fvp-sim, .mzc-sim, .apd-sim, .r3p-sim, .v380-sim, .bms-sim, .spd-sim, .rfd-sim, .sdd-sim, .visual-card') || svgZoomTarget.parentElement)
+          ? (svgZoomTarget.closest('.gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sor-svg-wrap, .sg-svg-scroll, .fvp-sim, .sps-sim, .mzc-sim, .apd-sim, .r3p-sim, .v380-sim, .bms-sim, .spd-sim, .rfd-sim, .sdd-sim, .visual-card') || svgZoomTarget.parentElement)
           : svgZoomTarget;
         const allSvgs = container ? Array.from(container.querySelectorAll('svg')) : [];
         const svgEl = allSvgs.find(s => {
@@ -16652,8 +16919,8 @@ ${(() => {
             const vt = visCard.querySelector('.visual-card-title');
             titleTxt = vt ? vt.textContent.trim() : '';
           }
-          const simScope = container.closest('.fvp-sim, .mzc-sim, .apd-sim, .r3p-sim, .v380-sim, .bms-sim, .spd-sim, .rfd-sim, .sdd-sim') || container;
-          const capEl = simScope.querySelector('.fvp-note, .mzc-note, .apd-note, .r3p-note, .v380-note, .bms-note, .spd-note, .rfd-note, .sdd-note')
+          const simScope = container.closest('.fvp-sim, .sps-sim, .mzc-sim, .apd-sim, .r3p-sim, .v380-sim, .bms-sim, .spd-sim, .rfd-sim, .sdd-sim') || container;
+          const capEl = simScope.querySelector('.fvp-note, .sps-note, .mzc-note, .apd-note, .r3p-note, .v380-note, .bms-note, .spd-note, .rfd-note, .sdd-note')
             || container.querySelector('.gloss-svg-cap')
             || (visCard && visCard.querySelector('.visual-card-foot'));
           if (capEl) capTxt = capEl.textContent.trim();

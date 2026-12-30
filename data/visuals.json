@@ -3304,9 +3304,21 @@
       "simFirst": true,
       "simTabLabel": "🔥 VAC 停機 vs 增壓洩壓 3 模式",
       "simLabel": "FSD CoP 2022 Sec 5.27(c)、App 6 d.11 & Sec 5.23(i) B.15：增壓啟動忽略 VAC 停機、火警層開閘／他層關閘及 1,000 L/s 小型通風豁免",
+      "sim2": "sps_basics_sim",
+      "sim2TabLabel": "🌬️ 增壓基礎 4 模式 (+50Pa/頂門/洩壓)",
+      "sim2Label": "零基礎 4 模式拆解：+50 Pa 正壓鮮風擋煙 · 120 Pa 過壓頂門 (>100 N) · 密封憋壓倒煙 · 安全區推→火層抽/洩壓",
       "svg": "fsd_interlock_vac",
       "svgTabLabel": "📐 VAC 聯動原理圖",
       "svgLabel": "FSD CoP 2022 VAC 消防停機聯動與手動凌駕開關架構"
+    },
+    "f35": {
+      "sim": "sps_basics_sim",
+      "simFirst": true,
+      "simTabLabel": "🌬️ 增壓基礎 4 模式 (+50Pa/頂門/洩壓)",
+      "simLabel": "FSD CoP 2022 Appendix 6 樓梯增壓物理 4 模式：+50 Pa 正壓鮮風 · 120 Pa 過壓頂門 (>100 N) · 密封憋壓倒煙 · 安全區推→火層抽/洩壓",
+      "svg": "fsd_staircase_press",
+      "svgTabLabel": "📐 樓梯增壓系統圖",
+      "svgLabel": "FSD CoP 2022 樓梯增壓系統（SPS）多點送風與 50 Pa / 100 N / 0.75 m/s 規格圖"
     }
   },
   "FC_VISUAL_MAP": {
