@@ -3319,6 +3319,15 @@
       "svg": "fsd_staircase_press",
       "svgTabLabel": "📐 樓梯增壓系統圖",
       "svgLabel": "FSD CoP 2022 樓梯增壓系統（SPS）多點送風與 50 Pa / 100 N / 0.75 m/s 規格圖"
+    },
+    "e27": {
+      "sim": "e11_earthing_sim",
+      "simFirst": true,
+      "simTabLabel": "🏗️ 地底接地剖面 3 模式",
+      "simLabel": "EMSD CoP 2025 Code 11H & 12C：埋地銅線 (2.5/16/25 mm²)、混凝土檢驗井、工具測試端子、接地棒直徑與 ≥600mm PVC 互連",
+      "svg": "earthing_sys",
+      "svgTabLabel": "📐 接地系統總覽",
+      "svgLabel": "香港 TN-S / TT 接地系統與總接地端子 MET 架構總覽"
     }
   },
   "FC_VISUAL_MAP": {

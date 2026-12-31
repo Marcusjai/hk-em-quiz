@@ -1,7 +1,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'hk-em-quiz-';
-const CACHE_NAME = 'hk-em-quiz-v5';
+const CACHE_NAME = 'hk-em-quiz-v6';
 
 // Relative paths so everything works identically at root (/) and GitHub Pages subpath (/hk-em-quiz/)
 const PRECACHE_URLS = [

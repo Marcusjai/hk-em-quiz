@@ -2340,6 +2340,7 @@
     --rfd-bg: #0b1220; --rfd-card: #111c32; --rfd-screen: #070d18; --rfd-border: #334155; --rfd-fg: #f1f5f9; --rfd-muted: #94a3b8; --rfd-primary: #38bdf8; --rfd-primary-fg: #0b1120; --rfd-warn: #fbbf24; --rfd-err: #f87171; --rfd-ok: #34d399;
     --sdd-bg: #0b1220; --sdd-card: #111c32; --sdd-screen: #070d18; --sdd-border: #334155; --sdd-fg: #f1f5f9; --sdd-muted: #94a3b8; --sdd-primary: #38bdf8; --sdd-primary-fg: #0b1120; --sdd-warn: #fbbf24; --sdd-err: #f87171; --sdd-ok: #34d399;
     --sps-bg: #0b1220; --sps-card: #111c32; --sps-screen: #070d18; --sps-border: #334155; --sps-fg: #f1f5f9; --sps-muted: #94a3b8; --sps-primary: #38bdf8; --sps-primary-fg: #0b1120; --sps-warn: #fbbf24; --sps-err: #f87171; --sps-ok: #34d399;
+    --e11-bg: #0b1220; --e11-card: #111c32; --e11-screen: #070d18; --e11-border: #334155; --e11-fg: #f1f5f9; --e11-muted: #94a3b8; --e11-primary: #38bdf8; --e11-primary-fg: #0b1120; --e11-warn: #fbbf24; --e11-err: #f87171; --e11-ok: #34d399;
     background: #020617;
     border-radius: 10px;
     border: 1px solid var(--border);
@@ -2419,7 +2420,8 @@
   .spd-svg-wrap,
   .rfd-svg-wrap,
   .sdd-svg-wrap,
-  .sps-svg-wrap {
+  .sps-svg-wrap,
+  .e11-svg-wrap {
     cursor: zoom-in;
   }
   .gloss-svg-wrap:hover,
@@ -4834,6 +4836,61 @@
   .sps-note {
     margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(148,163,184,0.2);
     font-size: 0.8rem; line-height: 1.55; color: var(--sps-fg);
+  }
+  /* ===== INTERACTIVE 3-MODE EMSD CODE 11H & 12C UNDERGROUND EARTHING SIM (.e11-sim) ===== */
+  .e11-sim {
+    --e11-bg: #0b1220;
+    --e11-card: #111c32;
+    --e11-screen: #070d18;
+    --e11-border: #334155;
+    --e11-fg: #f1f5f9;
+    --e11-muted: #94a3b8;
+    --e11-primary: #38bdf8;
+    --e11-primary-fg: #0b1120;
+    --e11-ok: #34d399;
+    --e11-warn: #fbbf24;
+    --e11-err: #f87171;
+    background: var(--e11-bg);
+    color: var(--e11-fg);
+    padding: 10px 12px;
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  [data-theme="light"] .e11-sim {
+    --e11-bg: #f8fafc;
+    --e11-card: #ffffff;
+    --e11-screen: #f1f5f9;
+    --e11-border: #cbd5e1;
+    --e11-fg: #0f172a;
+    --e11-muted: #475569;
+    --e11-primary: #0284c7;
+    --e11-primary-fg: #ffffff;
+    --e11-ok: #059669;
+    --e11-warn: #d97706;
+    --e11-err: #dc2626;
+  }
+  .e11-tabs {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    padding-bottom: 8px; margin-bottom: 8px;
+    border-bottom: 1px solid rgba(148,163,184,0.2);
+  }
+  .e11-tab {
+    background: var(--e11-card); color: var(--e11-fg);
+    border: 1px solid var(--e11-border); border-radius: 7px;
+    padding: 5px 9px; font-size: 0.77rem; font-weight: 700;
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .e11-tab:hover { border-color: var(--e11-primary); }
+  .e11-tab.active.is-ok { background: var(--e11-ok); color: var(--e11-primary-fg); border-color: var(--e11-ok); }
+  .e11-tab.active.is-pri { background: var(--e11-primary); color: var(--e11-primary-fg); border-color: var(--e11-primary); }
+  .e11-tab.active.is-warn { background: var(--e11-warn); color: var(--e11-primary-fg); border-color: var(--e11-warn); }
+  .e11-svg-wrap { width: 100%; overflow-x: auto; }
+  .e11-svg-wrap svg { width: 100%; min-width: 580px; height: auto; display: block; }
+  @keyframes e11FlowAnim { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
+  .e11-flow { stroke-dasharray: 6 4; animation: e11FlowAnim 1s linear infinite; }
+  .e11-note {
+    margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(148,163,184,0.2);
+    font-size: 0.8rem; line-height: 1.55; color: var(--e11-fg);
   }
   .apd-note sub { font-size: 0.74em; line-height: 0; vertical-align: sub; }
 
@@ -8819,6 +8876,9 @@ ${(() => {
     const spsSimHtml = ((id === 'staircase_press' || id === 'vac_override_interlock') && typeof renderSpsBasicsSimHtml === 'function')
       ? `<div class="visual-card" style="margin-top:8px;"><div class="visual-card-head"><span class="visual-card-title">🌬️ 4 模式零基礎圖解 · 正壓鮮風 (+50 Pa) · 過壓頂死門 (>100 N) · 密封憋壓倒煙 · 安全區推→火層抽/洩壓</span></div>${renderSpsBasicsSimHtml()}<div class="visual-card-foot">${escHtml(getSimFootByKey('sps_basics_sim'))}</div></div>`
       : '';
+    const e11SimHtml = ((id === 'met_earth_bar' || id === 'fall_of_potential') && typeof renderE11EarthingSimHtml === 'function')
+      ? `<div class="visual-card" style="margin-top:8px;"><div class="visual-card-head"><span class="visual-card-title">🏗️ 3 模式互動地底剖面 · EMSD CoP 2025 Code 11H &amp; 12C 埋地銅線 (2.5/16/25 mm²)、混凝土檢驗井、工具測試端子與接地棒</span></div>${renderE11EarthingSimHtml()}<div class="visual-card-foot">${escHtml(getSimFootByKey('e11_earthing_sim'))}</div></div>`
+      : '';
     const apdSimHtml = ((id === 'detuned' || id === 'apfc') && typeof renderApfcDetunedSimHtml === 'function')
       ? `<div class="visual-card" style="margin-top:8px;"><div class="visual-card-head"><span class="visual-card-title">🎛️ 6 分頁深度圖解 · APFC 全棟 SLD・12.5% 5 步運作流程・141Hz 頻譜・180° 波形鐘・Vc 434.3V & 乾式 MPP</span></div>${renderApfcDetunedSimHtml()}<div class="visual-card-foot">${escHtml(getSimFootByKey('apfc_detuned_sim'))}</div></div>`
       : '';
@@ -8873,9 +8933,9 @@ ${(() => {
     } else if (item.diag && GLOSSARY_SVGS[item.diag]) {
       const d = GLOSSARY_SVGS[item.diag];
       const gmSvg = typeof prefixSvgDefs === 'function' ? prefixSvgDefs(d.svg, 'gm_') : d.svg;
-      svgBox.innerHTML = `<div class="gloss-svg-wrap" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>${gmSvg}<div class="gloss-svg-cap">${d.cap}</div>${sgBtnHtml}</div>${sddDeepHtml}${rfdSimHtml}${spdDeepHtml}${bmsSimHtml}${v380SimHtml}${r3pSimHtml}${mzcSimHtml}${spsSimHtml}${fvpSimHtml}${apdSimHtml}${realPhotosHtml}${extraDiagHtml}${irSimHtml}${sdSimHtml}${fatSimHtml}${trpSimHtml}${icwSimHtml}`;
+      svgBox.innerHTML = `<div class="gloss-svg-wrap" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>${gmSvg}<div class="gloss-svg-cap">${d.cap}</div>${sgBtnHtml}</div>${sddDeepHtml}${rfdSimHtml}${spdDeepHtml}${bmsSimHtml}${v380SimHtml}${r3pSimHtml}${mzcSimHtml}${spsSimHtml}${fvpSimHtml}${e11SimHtml}${apdSimHtml}${realPhotosHtml}${extraDiagHtml}${irSimHtml}${sdSimHtml}${fatSimHtml}${trpSimHtml}${icwSimHtml}`;
     } else {
-      svgBox.innerHTML = sgBtnHtml + v380SimHtml + r3pSimHtml + mzcSimHtml + spsSimHtml + fvpSimHtml + apdSimHtml + realPhotosHtml + extraDiagHtml + irSimHtml + sdSimHtml + fatSimHtml + trpSimHtml + icwSimHtml;
+      svgBox.innerHTML = sgBtnHtml + v380SimHtml + r3pSimHtml + mzcSimHtml + spsSimHtml + fvpSimHtml + e11SimHtml + apdSimHtml + realPhotosHtml + extraDiagHtml + irSimHtml + sdSimHtml + fatSimHtml + trpSimHtml + icwSimHtml;
     }
     renderGlossaryPhotoSlot(id);
     document.getElementById('glossaryModal').classList.remove('hidden');
@@ -13862,6 +13922,204 @@ ${(() => {
     if (noteEl) noteEl.innerHTML = SPS_NOTES[st];
   }
 
+  const E11_NOTES = {
+    overview: '<strong style="color:var(--e11-ok)">① 地底全貌（Code 11H &amp; 12C）：</strong>大廈 <strong>MET</strong> 引出埋地銅線（無防蝕 <strong>≥25 mm²</strong>）入地下<strong>混凝土檢驗井</strong>（配堅固可揭蓋板）→ 經<strong>只可用工具拆開之測試端子</strong>駁落垂直<strong>接地棒</strong>（銅 ≥12.5mm／鋼 ≥16mm）；多支棒相距 <strong>≥3.5 m 或 &gt;2×打入深度</strong>，並經埋深 <strong>≥600 mm PVC 導管</strong>互連。',
+    sizing: '<strong style="color:var(--e11-primary)">② 線徑與棒徑點解分三級？</strong>埋地銅線跳由 <strong>2.5 → 16 → 25 mm²</strong> 主要唔係為過更大電流，而係為頂住<strong>機械挖損（16 mm²）</strong>同數十年<strong>泥土腐蝕（裸銅 25 mm²）</strong>；鋁／包銅鋁（CCA）遇潮濕泥土極速電化學腐蝕爛粉，故 Code 11H(b) 嚴禁使用！',
+    why: '<strong style="color:var(--e11-warn)">③ 頭號考場陷阱：</strong>金屬水管／煤氣管<strong>嚴禁充當「接地極」（Code 12C(1)(b)）</strong>（煤氣火花會爆炸、水管換膠喉即斷地），但依然<strong>必須接駁「主等電位接駁 Bonding」（Code 11E）</strong>令水管同電器外殼同電位防觸電！'
+  };
+
+  function renderE11EarthingSimHtml() {
+    var uid = (window.__e11Uid = (window.__e11Uid || 0) + 1);
+    var mGrn = 'e11Grn_' + uid, mAmb = 'e11Amb_' + uid;
+    return '<div class="e11-sim" data-e11-sim="e11_earthing_sim">' +
+      '<div class="e11-tabs" role="tablist" aria-label="EMSD Code 11H 與 12C 地下接地系統 3 模式切換">' +
+        '<button type="button" class="e11-tab is-ok active" data-e11-tab="overview">1. 🏗️ 地底接地全剖面 (11H &amp; 12C)</button>' +
+        '<button type="button" class="e11-tab is-pri" data-e11-tab="sizing">2. 📏 線徑 2.5/16/25 mm² &amp; 棒徑</button>' +
+        '<button type="button" class="e11-tab is-warn" data-e11-tab="why">3. 🧠 點解咁規定？（散流／工具／禁水管）</button>' +
+      '</div>' +
+      '<div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' +
+      '<div class="e11-svg-wrap" title="點擊全螢幕放大向量圖解">' +
+        '<svg viewBox="0 0 720 310" role="img" aria-label="EMSD CoP 2025 Code 11H and Code 12C underground earthing system cross-section with concrete earth pits, tool-only test terminal, 600mm deep PVC conduit, rod spacing, conductor sizing and prohibited pipes">' +
+          '<defs>' +
+            '<marker id="' + mGrn + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--e11-ok)" /></marker>' +
+            '<marker id="' + mAmb + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--e11-warn)" /></marker>' +
+          '</defs>' +
+          '<rect x="4" y="4" width="712" height="302" rx="8" fill="var(--e11-card)" stroke="var(--e11-border)" stroke-width="1.3" />' +
+
+          '<g data-e11-pane="overview">' +
+            '<rect x="14" y="14" width="144" height="78" rx="6" fill="var(--e11-screen)" stroke="var(--e11-primary)" stroke-width="1.6" />' +
+            '<text x="86" y="34" text-anchor="middle" fill="var(--e11-primary)" font-size="12.5" font-weight="800">🏢 大廈電掣房</text>' +
+            '<rect x="26" y="44" width="120" height="36" rx="5" fill="var(--e11-ok)" fill-opacity="0.16" stroke="var(--e11-ok)" stroke-width="1.4" />' +
+            '<text x="86" y="60" text-anchor="middle" fill="var(--e11-ok)" font-size="12" font-weight="800">MET 總接地端子</text>' +
+            '<text x="86" y="75" text-anchor="middle" fill="var(--e11-muted)" font-size="12">引出埋地銅線</text>' +
+            '<rect x="172" y="14" width="356" height="60" rx="6" fill="var(--e11-screen)" stroke="var(--e11-ok)" stroke-width="1.4" />' +
+            '<text x="350" y="34" text-anchor="middle" fill="var(--e11-ok)" font-size="12.5" font-weight="800">✅ 混凝土檢驗井 (Earth Pit) ＋ 堅固可揭蓋板</text>' +
+            '<text x="350" y="53" text-anchor="middle" fill="var(--e11-warn)" font-size="12" font-weight="800">🔧 測試端子僅可用工具拆開（禁徒手擰開 · 11H(c)）</text>' +
+            '<text x="350" y="69" text-anchor="middle" fill="var(--e11-muted)" font-size="12">方便定期測試接地電阻時斷開樓宇並聯路徑</text>' +
+            '<rect x="542" y="14" width="164" height="60" rx="6" fill="var(--e11-err)" fill-opacity="0.14" stroke="var(--e11-err)" stroke-width="1.6" />' +
+            '<text x="624" y="35" text-anchor="middle" fill="var(--e11-err)" font-size="12.5" font-weight="900">🚫 Code 12C(1)(b)</text>' +
+            '<text x="624" y="52" text-anchor="middle" fill="var(--e11-fg)" font-size="12" font-weight="800">嚴禁用水管／煤氣管</text>' +
+            '<text x="624" y="68" text-anchor="middle" fill="var(--e11-err)" font-size="12" font-weight="700">充當接地極！</text>' +
+            '<rect x="14" y="94" width="692" height="202" rx="4" fill="var(--e11-screen)" fill-opacity="0.65" />' +
+            '<line x1="14" y1="94" x2="706" y2="94" stroke="var(--e11-warn)" stroke-width="2.4" />' +
+            '<text x="22" y="110" fill="var(--e11-warn)" font-size="12" font-weight="800">地面 0 mm</text>' +
+            '<rect x="176" y="94" width="92" height="66" rx="3" fill="var(--e11-card)" stroke="var(--e11-muted)" stroke-width="2.4" />' +
+            '<rect x="170" y="88" width="104" height="10" rx="2" fill="var(--e11-muted)" />' +
+            '<text x="222" y="113" text-anchor="middle" fill="var(--e11-fg)" font-size="12" font-weight="800">檢驗井 #1</text>' +
+            '<rect x="426" y="94" width="92" height="66" rx="3" fill="var(--e11-card)" stroke="var(--e11-muted)" stroke-width="2.4" />' +
+            '<rect x="420" y="88" width="104" height="10" rx="2" fill="var(--e11-muted)" />' +
+            '<text x="472" y="113" text-anchor="middle" fill="var(--e11-fg)" font-size="12" font-weight="800">檢驗井 #2</text>' +
+            '<path d="M 86 80 L 86 138 L 214 138" fill="none" stroke="var(--e11-ok)" stroke-width="3.5" class="e11-flow" />' +
+            '<text x="128" y="156" text-anchor="middle" fill="var(--e11-ok)" font-size="12" font-weight="800">埋地銅線</text>' +
+            '<text x="128" y="172" text-anchor="middle" fill="var(--e11-warn)" font-size="12" font-weight="800">無防蝕 ≥25mm²</text>' +
+            '<ellipse cx="222" cy="236" rx="68" ry="52" fill="var(--e11-primary)" fill-opacity="0.08" stroke="var(--e11-primary)" stroke-width="1.2" stroke-dasharray="4 4" />' +
+            '<ellipse cx="472" cy="236" rx="68" ry="52" fill="var(--e11-primary)" fill-opacity="0.08" stroke="var(--e11-primary)" stroke-width="1.2" stroke-dasharray="4 4" />' +
+            '<rect x="218" y="134" width="8" height="152" rx="2" fill="var(--e11-warn)" />' +
+            '<rect x="208" y="128" width="28" height="16" rx="3" fill="var(--e11-ok)" stroke="var(--e11-screen)" stroke-width="1.4" />' +
+            '<circle cx="216" cy="136" r="2.5" fill="var(--e11-screen)" />' +
+            '<circle cx="228" cy="136" r="2.5" fill="var(--e11-screen)" />' +
+            '<rect x="174" y="201" width="96" height="58" rx="5" fill="var(--e11-card)" stroke="var(--e11-warn)" stroke-width="1.1" />' +
+            '<text x="222" y="218" text-anchor="middle" fill="var(--e11-warn)" font-size="12" font-weight="800">接地棒 #1</text>' +
+            '<text x="222" y="236" text-anchor="middle" fill="var(--e11-fg)" font-size="12">銅 ≥12.5mm</text>' +
+            '<text x="222" y="253" text-anchor="middle" fill="var(--e11-muted)" font-size="12">鋼 ≥16mm</text>' +
+            '<rect x="468" y="134" width="8" height="152" rx="2" fill="var(--e11-warn)" />' +
+            '<rect x="458" y="128" width="28" height="16" rx="3" fill="var(--e11-ok)" stroke="var(--e11-screen)" stroke-width="1.4" />' +
+            '<circle cx="466" cy="136" r="2.5" fill="var(--e11-screen)" />' +
+            '<circle cx="478" cy="136" r="2.5" fill="var(--e11-screen)" />' +
+            '<rect x="424" y="201" width="96" height="58" rx="5" fill="var(--e11-card)" stroke="var(--e11-warn)" stroke-width="1.1" />' +
+            '<text x="472" y="218" text-anchor="middle" fill="var(--e11-warn)" font-size="12" font-weight="800">接地棒 #2</text>' +
+            '<text x="472" y="236" text-anchor="middle" fill="var(--e11-fg)" font-size="12">銅 ≥12.5mm</text>' +
+            '<text x="472" y="253" text-anchor="middle" fill="var(--e11-muted)" font-size="12">鋼 ≥16mm</text>' +
+            '<path d="M 234 140 L 254 140 L 254 178 L 440 178 L 440 140 L 458 140" fill="none" stroke="var(--e11-primary)" stroke-width="10" stroke-linejoin="round" opacity="0.32" />' +
+            '<path d="M 234 140 L 254 140 L 254 178 L 440 178 L 440 140 L 458 140" fill="none" stroke="var(--e11-ok)" stroke-width="3" stroke-linejoin="round" class="e11-flow" />' +
+            '<line x1="347" y1="98" x2="347" y2="173" stroke="var(--e11-primary)" stroke-width="1.6" stroke-dasharray="3 2" />' +
+            '<rect x="278" y="132" width="138" height="36" rx="5" fill="var(--e11-card)" stroke="var(--e11-primary)" stroke-width="1.2" />' +
+            '<text x="347" y="148" text-anchor="middle" fill="var(--e11-primary)" font-size="12" font-weight="800">PVC 導管互連</text>' +
+            '<text x="347" y="164" text-anchor="middle" fill="var(--e11-fg)" font-size="12" font-weight="700">埋深 ≥ 600 mm</text>' +
+            '<line x1="234" y1="274" x2="460" y2="274" stroke="var(--e11-warn)" stroke-width="2" marker-start="url(#' + mAmb + ')" marker-end="url(#' + mAmb + ')" />' +
+            '<rect x="274" y="256" width="146" height="34" rx="5" fill="var(--e11-card)" stroke="var(--e11-warn)" stroke-width="1.3" />' +
+            '<text x="347" y="272" text-anchor="middle" fill="var(--e11-warn)" font-size="12" font-weight="800">間距 ≥ 3.5 m</text>' +
+            '<text x="347" y="287" text-anchor="middle" fill="var(--e11-fg)" font-size="12">或 &gt; 2×打入深度</text>' +
+            '<rect x="556" y="114" width="138" height="168" rx="6" fill="var(--e11-err)" fill-opacity="0.10" stroke="var(--e11-err)" stroke-width="1.5" stroke-dasharray="5 3" />' +
+            '<rect x="572" y="134" width="106" height="16" rx="8" fill="var(--e11-warn)" fill-opacity="0.35" stroke="var(--e11-warn)" stroke-width="1.4" />' +
+            '<text x="625" y="146" text-anchor="middle" fill="var(--e11-warn)" font-size="12" font-weight="800">🔥 煤氣管</text>' +
+            '<rect x="572" y="168" width="106" height="16" rx="8" fill="var(--e11-primary)" fill-opacity="0.35" stroke="var(--e11-primary)" stroke-width="1.4" />' +
+            '<text x="625" y="180" text-anchor="middle" fill="var(--e11-primary)" font-size="12" font-weight="800">💧 供水管</text>' +
+            '<line x1="576" y1="126" x2="674" y2="194" stroke="var(--e11-err)" stroke-width="3.2" />' +
+            '<line x1="674" y1="126" x2="576" y2="194" stroke="var(--e11-err)" stroke-width="3.2" />' +
+            '<text x="625" y="218" text-anchor="middle" fill="var(--e11-err)" font-size="12.5" font-weight="900">✕ 禁作接地極</text>' +
+            '<text x="625" y="238" text-anchor="middle" fill="var(--e11-fg)" font-size="12">煤氣火花會爆炸</text>' +
+            '<text x="625" y="256" text-anchor="middle" fill="var(--e11-fg)" font-size="12">水管換膠喉斷地</text>' +
+            '<text x="625" y="274" text-anchor="middle" fill="var(--e11-ok)" font-size="12" font-weight="700">(但須接等電位!)</text>' +
+          '</g>' +
+
+          '<g data-e11-pane="sizing" style="display:none">' +
+            '<rect x="16" y="16" width="388" height="278" rx="7" fill="var(--e11-screen)" stroke="var(--e11-primary)" stroke-width="1.6" />' +
+            '<rect x="16" y="16" width="388" height="34" rx="7" fill="var(--e11-primary)" fill-opacity="0.16" />' +
+            '<text x="210" y="38" text-anchor="middle" fill="var(--e11-primary)" font-size="13" font-weight="800">① 埋地接地導體最低銅等效截面積 (Code 11H)</text>' +
+            '<rect x="28" y="60" width="364" height="52" rx="6" fill="var(--e11-card)" stroke="var(--e11-ok)" stroke-width="1.4" />' +
+            '<circle cx="58" cy="86" r="14" fill="var(--e11-primary)" fill-opacity="0.22" stroke="var(--e11-primary)" stroke-width="2" />' +
+            '<circle cx="58" cy="86" r="9" fill="var(--e11-ok)" fill-opacity="0.25" stroke="var(--e11-ok)" stroke-width="1.6" />' +
+            '<circle cx="58" cy="86" r="4" fill="var(--e11-warn)" />' +
+            '<text x="84" y="80" fill="var(--e11-ok)" font-size="12.5" font-weight="800">(i) 具機械保護 ＋ 具防蝕保護</text>' +
+            '<text x="84" y="100" fill="var(--e11-muted)" font-size="12">例：穿保護喉管＋外皮，無懼鏟泥同腐蝕</text>' +
+            '<text x="380" y="92" text-anchor="end" fill="var(--e11-ok)" font-size="14" font-weight="900">≥ 2.5 mm²</text>' +
+            '<rect x="28" y="120" width="364" height="52" rx="6" fill="var(--e11-card)" stroke="var(--e11-primary)" stroke-width="1.4" />' +
+            '<circle cx="58" cy="146" r="13" fill="var(--e11-ok)" fill-opacity="0.22" stroke="var(--e11-ok)" stroke-width="2" />' +
+            '<circle cx="58" cy="146" r="8" fill="var(--e11-warn)" />' +
+            '<text x="84" y="140" fill="var(--e11-primary)" font-size="12.5" font-weight="800">(ii) 僅具防蝕保護（無機械保護）</text>' +
+            '<text x="84" y="160" fill="var(--e11-muted)" font-size="12">例：有膠皮但直埋泥土，要夠粗防挖斷</text>' +
+            '<text x="380" y="152" text-anchor="end" fill="var(--e11-primary)" font-size="14" font-weight="900">≥ 16 mm²</text>' +
+            '<rect x="28" y="180" width="364" height="52" rx="6" fill="var(--e11-card)" stroke="var(--e11-warn)" stroke-width="1.6" />' +
+            '<circle cx="58" cy="206" r="12" fill="var(--e11-warn)" stroke="var(--e11-err)" stroke-width="1.5" stroke-dasharray="3 2" />' +
+            '<text x="84" y="200" fill="var(--e11-warn)" font-size="12.5" font-weight="800">(iii) 無防蝕保護（裸銅直埋泥土！）</text>' +
+            '<text x="84" y="220" fill="var(--e11-muted)" font-size="12">預留額外銅厚，防數十年泥土酸鹼蝕穿</text>' +
+            '<text x="380" y="212" text-anchor="end" fill="var(--e11-warn)" font-size="14" font-weight="900">≥ 25 mm²</text>' +
+            '<rect x="28" y="240" width="364" height="44" rx="6" fill="var(--e11-err)" fill-opacity="0.14" stroke="var(--e11-err)" stroke-width="1.4" />' +
+            '<text x="210" y="259" text-anchor="middle" fill="var(--e11-err)" font-size="12.5" font-weight="900">🚫 Code 11H(b)：嚴禁用「鋁」或「包銅鋁」駁接地極！</text>' +
+            '<text x="210" y="277" text-anchor="middle" fill="var(--e11-fg)" font-size="12">鋁遇潮濕泥土極速電化學腐蝕，變白粉斷路</text>' +
+            '<rect x="418" y="16" width="286" height="278" rx="7" fill="var(--e11-screen)" stroke="var(--e11-warn)" stroke-width="1.6" />' +
+            '<rect x="418" y="16" width="286" height="34" rx="7" fill="var(--e11-warn)" fill-opacity="0.16" />' +
+            '<text x="561" y="38" text-anchor="middle" fill="var(--e11-warn)" font-size="13" font-weight="800">② 接地棒直徑硬規 (Code 12C(2))</text>' +
+            '<rect x="432" y="64" width="258" height="76" rx="6" fill="var(--e11-card)" stroke="var(--e11-warn)" stroke-width="1.4" />' +
+            '<circle cx="464" cy="102" r="14" fill="var(--e11-warn)" fill-opacity="0.3" stroke="var(--e11-warn)" stroke-width="2.4" />' +
+            '<text x="488" y="88" fill="var(--e11-warn)" font-size="13" font-weight="900">銅棒 Copper Rod</text>' +
+            '<text x="488" y="109" fill="var(--e11-ok)" font-size="14" font-weight="900">直徑 Ø ≥ 12.5 mm</text>' +
+            '<text x="488" y="129" fill="var(--e11-muted)" font-size="12">防蝕強、導電佳（常用 5/8&quot;）</text>' +
+            '<rect x="432" y="152" width="258" height="76" rx="6" fill="var(--e11-card)" stroke="var(--e11-primary)" stroke-width="1.4" />' +
+            '<circle cx="464" cy="190" r="18" fill="var(--e11-muted)" fill-opacity="0.28" stroke="var(--e11-fg)" stroke-width="2.4" />' +
+            '<text x="490" y="176" fill="var(--e11-fg)" font-size="12.5" font-weight="900">不鏽鋼 / 鍍鋅鋼棒</text>' +
+            '<text x="490" y="197" fill="var(--e11-primary)" font-size="14" font-weight="900">直徑 Ø ≥ 16 mm</text>' +
+            '<text x="490" y="217" fill="var(--e11-muted)" font-size="12">須更粗以保打樁強度及耐蝕餘量</text>' +
+            '<rect x="432" y="240" width="258" height="44" rx="6" fill="var(--e11-ok)" fill-opacity="0.12" stroke="var(--e11-ok)" stroke-width="1.3" />' +
+            '<text x="561" y="259" text-anchor="middle" fill="var(--e11-ok)" font-size="12.5" font-weight="800">💡 考場秒記口訣：</text>' +
+            '<text x="561" y="277" text-anchor="middle" fill="var(--e11-fg)" font-size="12">線 2.5 / 16 / 25 · 棒 銅12.5 / 鋼16</text>' +
+          '</g>' +
+
+          '<g data-e11-pane="why" style="display:none">' +
+            '<rect x="16" y="16" width="220" height="278" rx="7" fill="var(--e11-screen)" stroke="var(--e11-primary)" stroke-width="1.6" />' +
+            '<rect x="16" y="16" width="220" height="34" rx="7" fill="var(--e11-primary)" fill-opacity="0.16" />' +
+            '<text x="126" y="38" text-anchor="middle" fill="var(--e11-primary)" font-size="12.5" font-weight="800">① 點解間距 &gt; 2×深度？</text>' +
+            '<rect x="28" y="60" width="196" height="84" rx="5" fill="var(--e11-err)" fill-opacity="0.10" stroke="var(--e11-err)" stroke-width="1.3" />' +
+            '<text x="126" y="78" text-anchor="middle" fill="var(--e11-err)" font-size="12" font-weight="800">❌ 太近：散流區重疊！</text>' +
+            '<ellipse cx="106" cy="112" rx="34" ry="22" fill="var(--e11-err)" fill-opacity="0.18" stroke="var(--e11-err)" stroke-width="1.2" stroke-dasharray="3 2" />' +
+            '<ellipse cx="146" cy="112" rx="34" ry="22" fill="var(--e11-err)" fill-opacity="0.18" stroke="var(--e11-err)" stroke-width="1.2" stroke-dasharray="3 2" />' +
+            '<line x1="106" y1="88" x2="106" y2="128" stroke="var(--e11-warn)" stroke-width="4" />' +
+            '<line x1="146" y1="88" x2="146" y2="128" stroke="var(--e11-warn)" stroke-width="4" />' +
+            '<rect x="28" y="152" width="196" height="84" rx="5" fill="var(--e11-ok)" fill-opacity="0.10" stroke="var(--e11-ok)" stroke-width="1.3" />' +
+            '<text x="126" y="170" text-anchor="middle" fill="var(--e11-ok)" font-size="12" font-weight="800">✅ ≥3.5m 或 &gt;2×L：獨立並聯</text>' +
+            '<ellipse cx="76" cy="204" rx="32" ry="22" fill="var(--e11-ok)" fill-opacity="0.18" stroke="var(--e11-ok)" stroke-width="1.2" stroke-dasharray="3 2" />' +
+            '<ellipse cx="176" cy="204" rx="32" ry="22" fill="var(--e11-ok)" fill-opacity="0.18" stroke="var(--e11-ok)" stroke-width="1.2" stroke-dasharray="3 2" />' +
+            '<line x1="76" y1="180" x2="76" y2="220" stroke="var(--e11-warn)" stroke-width="4" />' +
+            '<line x1="176" y1="180" x2="176" y2="220" stroke="var(--e11-warn)" stroke-width="4" />' +
+            '<text x="126" y="258" text-anchor="middle" fill="var(--e11-fg)" font-size="12" font-weight="700">唔重疊先可以真正</text>' +
+            '<text x="126" y="276" text-anchor="middle" fill="var(--e11-ok)" font-size="12" font-weight="800">並聯拉低總接地電阻！</text>' +
+            '<rect x="250" y="16" width="220" height="278" rx="7" fill="var(--e11-screen)" stroke="var(--e11-warn)" stroke-width="1.6" />' +
+            '<rect x="250" y="16" width="220" height="34" rx="7" fill="var(--e11-warn)" fill-opacity="0.16" />' +
+            '<text x="360" y="38" text-anchor="middle" fill="var(--e11-warn)" font-size="12.5" font-weight="800">② 點解測試位必用工具拆？</text>' +
+            '<rect x="262" y="60" width="196" height="96" rx="5" fill="var(--e11-card)" stroke="var(--e11-ok)" stroke-width="1.3" />' +
+            '<text x="360" y="80" text-anchor="middle" fill="var(--e11-ok)" font-size="12.5" font-weight="800">🔧 防誤鬆 / 防破壞</text>' +
+            '<text x="360" y="102" text-anchor="middle" fill="var(--e11-fg)" font-size="12">如果可用手擰開（翼形螺絲）</text>' +
+            '<text x="360" y="122" text-anchor="middle" fill="var(--e11-err)" font-size="12" font-weight="700">一旦被人擰甩 → 全廈失地！</text>' +
+            '<text x="360" y="142" text-anchor="middle" fill="var(--e11-muted)" font-size="12">必須六角螺栓＋扳手先拆到</text>' +
+            '<rect x="262" y="166" width="196" height="116" rx="5" fill="var(--e11-card)" stroke="var(--e11-primary)" stroke-width="1.3" />' +
+            '<text x="360" y="186" text-anchor="middle" fill="var(--e11-primary)" font-size="12.5" font-weight="800">📋 WR1 / WR2 獨立測阻</text>' +
+            '<text x="360" y="208" text-anchor="middle" fill="var(--e11-fg)" font-size="12">檢驗井設堅固可揭蓋板，</text>' +
+            '<text x="360" y="228" text-anchor="middle" fill="var(--e11-fg)" font-size="12">電工拆開測試端子先測到</text>' +
+            '<text x="360" y="248" text-anchor="middle" fill="var(--e11-warn)" font-size="12" font-weight="800">「純接地棒」真實電阻 RA</text>' +
+            '<text x="360" y="268" text-anchor="middle" fill="var(--e11-muted)" font-size="12">唔受大廈結構鐵並聯干擾</text>' +
+            '<rect x="484" y="16" width="220" height="278" rx="7" fill="var(--e11-screen)" stroke="var(--e11-err)" stroke-width="1.6" />' +
+            '<rect x="484" y="16" width="220" height="34" rx="7" fill="var(--e11-err)" fill-opacity="0.16" />' +
+            '<text x="594" y="38" text-anchor="middle" fill="var(--e11-err)" font-size="12.5" font-weight="800">③ 頭號陷阱：水煤氣管！</text>' +
+            '<rect x="496" y="60" width="196" height="106" rx="5" fill="var(--e11-err)" fill-opacity="0.10" stroke="var(--e11-err)" stroke-width="1.3" />' +
+            '<text x="594" y="80" text-anchor="middle" fill="var(--e11-err)" font-size="12.5" font-weight="900">❌ 禁當「接地極」12C</text>' +
+            '<text x="594" y="102" text-anchor="middle" fill="var(--e11-fg)" font-size="12">• 煤氣管走故障電流→爆炸！</text>' +
+            '<text x="594" y="122" text-anchor="middle" fill="var(--e11-fg)" font-size="12">• 水管換 PVC/PE 膠喉→斷地！</text>' +
+            '<text x="594" y="142" text-anchor="middle" fill="var(--e11-fg)" font-size="12">• 漏電令水龍頭／花灑帶電！</text>' +
+            '<rect x="496" y="176" width="196" height="106" rx="5" fill="var(--e11-ok)" fill-opacity="0.12" stroke="var(--e11-ok)" stroke-width="1.4" />' +
+            '<text x="594" y="196" text-anchor="middle" fill="var(--e11-ok)" font-size="12.5" font-weight="900">✅ 但必做「等電位」11E</text>' +
+            '<text x="594" y="218" text-anchor="middle" fill="var(--e11-fg)" font-size="12">仍要由 MET 拉黃綠線駁去</text>' +
+            '<text x="594" y="238" text-anchor="middle" fill="var(--e11-fg)" font-size="12">金屬水／煤氣入屋管，令佢</text>' +
+            '<text x="594" y="258" text-anchor="middle" fill="var(--e11-ok)" font-size="12" font-weight="800">同電器殼同電位防觸電！</text>' +
+          '</g>' +
+        '</svg>' +
+      '</div>' +
+      '<div class="e11-note" data-e11-note>' + E11_NOTES.overview + '</div>' +
+    '</div>';
+  }
+
+  function updateE11EarthingSim(simRoot, mode) {
+    if (!simRoot || !E11_NOTES[mode]) return;
+    simRoot.querySelectorAll('[data-e11-tab]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-e11-tab') === mode);
+    });
+    simRoot.querySelectorAll('[data-e11-pane]').forEach(function (p) {
+      p.style.display = p.getAttribute('data-e11-pane') === mode ? '' : 'none';
+    });
+    var noteEl = simRoot.querySelector('[data-e11-note]');
+    if (noteEl) noteEl.innerHTML = E11_NOTES[mode];
+  }
+
   const APD_NOTES = {
     sld_good: '<strong style="color:var(--apd-ok)">✅ BSGS 滿分電流＋計數（10A / 15A 為示範例，不同頻率分開計唔直接相加）：</strong><strong>① 12.5% 電抗</strong>把諧振點鎖死喺 <strong>141 Hz (&lt;150Hz)</strong>；<strong>②</strong> 以 VSD <strong>10 A (250Hz)</strong> 為例，APFC 呈感性 <strong>+4.25 Ω</strong>（<strong>Z<sub>p</sub> = 1.36 Ω → 13.6 V</strong>），溫和分成 <strong>6.8 A 回火牛 ＋ 3.2 A 入 APFC</strong>（減 15 倍保 Fuse），而右方 <strong>15 A (150Hz)</strong> 3 次諧波亦高於 141Hz 同樣呈感性受保護；<strong>③</strong> <strong>V<sub>C</sub> = 434.3 V ≤ 440V</strong>（+6% → <strong>460.3 V ≤ 484 V</strong>）由 <strong>440V 乾式 MPP</strong> 頂住！',
     sld_bad: '<strong style="color:var(--apd-err)">❌ 故障電流＋計數（圖中 10A / 15A 為示範例，不同頻率須分開計）：</strong>中間 VSD 倒灌 <strong>10 A (250Hz，5次)</strong> 到達 MSB，遇裸電容撞中諧振（<strong>分母 +2 − 2 ≈ 0 → Z<sub>p</sub> 暴升 10 Ω → 母線壓 100 V</strong>），激出 <strong>50 A（5 倍）環流</strong>喺火牛⇄電容狂撞即燒 <strong>HRC Fuse</strong>；若錯用 7%（189Hz），右方 <strong>15 A (150Hz，3次)</strong> 仍處容性區一樣放大過流！',
@@ -16086,6 +16344,7 @@ ${(() => {
     if (simKey === 'mzc_mpu_sim') return renderMzcMpuSimHtml();
     if (simKey === 'fsd_vac_sim') return renderFsdVacSimHtml();
     if (simKey === 'sps_basics_sim') return renderSpsBasicsSimHtml();
+    if (simKey === 'e11_earthing_sim') return renderE11EarthingSimHtml();
     if (simKey === 'ln_to_e') return renderLnIrSimHtml();
     return '';
   }
@@ -16111,6 +16370,9 @@ ${(() => {
     }
     if (simKey === 'sps_basics_sim') {
       return '🌬️ 切換 4 個物理模式：一眼搞懂正壓鮮風 (+50 Pa)、樓梯過壓 120 Pa 頂死門 (>100 N)、密封玻璃幕牆無洩壓點樣憋壓倒煙，以及點解永遠係「安全區推 → 火警層抽／洩壓」（絕不可倒轉喺樓梯抽風）！';
+    }
+    if (simKey === 'e11_earthing_sim') {
+      return '🏗️ 切換 3 個分頁：先睇地底 MET → 混凝土檢驗井 → 工具測試端子 → 接地棒與 ≥600mm PVC 互連剖面，再秒背 2.5/16/25 mm² 線徑、12.5/16 mm 棒徑及禁水煤氣管陷阱！';
     }
     if (simKey === 'apfc_detuned_sim') {
       return '🎛️ 切換 6 個分頁：先睇全棟香港標準單線圖 SLD（動態電流流向＋分流計數）與 12.5% 電抗 5 步運作流程，再逐層拆解 7% vs 12.5% 頻區、180° 反相波形鐘、Vc = 434.3V 歐姆定律實算及 BSGS 440V 乾式 MPP＋110% 耐流防線。';
@@ -16165,7 +16427,7 @@ ${(() => {
     const svgEntry = map.svg ? resolveInlineSvg(map.svg) : null;
     const svgRaw = svgEntry ? (typeof svgEntry === 'string' ? svgEntry : (svgEntry.svg || '')) : '';
     const svgMarkup = svgRaw ? prefixSvgDefs(svgRaw, svgPfx) : '';
-    const VALID_SIMS = new Set(['ln_to_e','star_delta','busbar_insp','single_phase','icw_ipk','gs_fat','triplen_sim','bess_sim','mccb_mount_sim','genset_anatomy_sim','sprinkler_pump_sim','sor_sc36_sim','sor_takedown_sim','stardelta_deep_sim','ring_final_sim','single_phasing_deep_sim','bsgs_meter_sim','l1l2_380v_sim','root3_proof_sim','apfc_detuned_sim','mzc_mpu_sim','fsd_vac_sim','sps_basics_sim']);
+    const VALID_SIMS = new Set(['ln_to_e','star_delta','busbar_insp','single_phase','icw_ipk','gs_fat','triplen_sim','bess_sim','mccb_mount_sim','genset_anatomy_sim','sprinkler_pump_sim','sor_sc36_sim','sor_takedown_sim','stardelta_deep_sim','ring_final_sim','single_phasing_deep_sim','bsgs_meter_sim','l1l2_380v_sim','root3_proof_sim','apfc_detuned_sim','mzc_mpu_sim','fsd_vac_sim','sps_basics_sim','e11_earthing_sim']);
     const simKey = VALID_SIMS.has(map.sim) ? map.sim : null;
     const sim2Key = VALID_SIMS.has(map.sim2) ? map.sim2 : null;
     const svg2Entry = map.svg2 ? resolveInlineSvg(map.svg2) : null;
@@ -16629,6 +16891,13 @@ ${(() => {
       if (simRoot) updateSpsBasicsSim(simRoot, spsTab.getAttribute('data-sps-tab'));
       return;
     }
+    const e11Tab = e.target.closest('[data-e11-tab]');
+    if (e11Tab) {
+      e.stopPropagation();
+      const simRoot = e11Tab.closest('[data-e11-sim="e11_earthing_sim"]');
+      if (simRoot) updateE11EarthingSim(simRoot, e11Tab.getAttribute('data-e11-tab'));
+      return;
+    }
     const apdTab = e.target.closest('[data-apd-tab]');
     if (apdTab) {
       e.stopPropagation();
@@ -16891,10 +17160,10 @@ ${(() => {
       return;
     }
     if (!e.target.closest('#visualLightboxModal')) {
-      const svgZoomTarget = e.target.closest('.svg-zoom-btn, .gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sor-svg-wrap, .sg-svg-scroll, .fvp-svg-wrap, .sps-svg-wrap, .mzc-svg-wrap, .apd-svg-wrap, .r3p-pane, .v380-svg-wrap, .bms-svg-wrap, .spd-svg-wrap, .rfd-svg-wrap, .sdd-svg-wrap');
+      const svgZoomTarget = e.target.closest('.svg-zoom-btn, .gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sor-svg-wrap, .sg-svg-scroll, .fvp-svg-wrap, .sps-svg-wrap, .e11-svg-wrap, .mzc-svg-wrap, .apd-svg-wrap, .r3p-pane, .v380-svg-wrap, .bms-svg-wrap, .spd-svg-wrap, .rfd-svg-wrap, .sdd-svg-wrap');
       if (svgZoomTarget && !e.target.closest('button:not(.svg-zoom-btn), a, input, [data-arch-node], [data-spr-leak-pin], [data-sc36-pin], [data-sc27-pin], [data-apd-wf-s], [data-open-supply-guide], [data-vis-zoom]')) {
         const container = svgZoomTarget.classList.contains('svg-zoom-btn')
-          ? (svgZoomTarget.closest('.gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sor-svg-wrap, .sg-svg-scroll, .fvp-sim, .sps-sim, .mzc-sim, .apd-sim, .r3p-sim, .v380-sim, .bms-sim, .spd-sim, .rfd-sim, .sdd-sim, .visual-card') || svgZoomTarget.parentElement)
+          ? (svgZoomTarget.closest('.gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sor-svg-wrap, .sg-svg-scroll, .fvp-sim, .sps-sim, .e11-sim, .mzc-sim, .apd-sim, .r3p-sim, .v380-sim, .bms-sim, .spd-sim, .rfd-sim, .sdd-sim, .visual-card') || svgZoomTarget.parentElement)
           : svgZoomTarget;
         const allSvgs = container ? Array.from(container.querySelectorAll('svg')) : [];
         const svgEl = allSvgs.find(s => {
@@ -16919,8 +17188,8 @@ ${(() => {
             const vt = visCard.querySelector('.visual-card-title');
             titleTxt = vt ? vt.textContent.trim() : '';
           }
-          const simScope = container.closest('.fvp-sim, .sps-sim, .mzc-sim, .apd-sim, .r3p-sim, .v380-sim, .bms-sim, .spd-sim, .rfd-sim, .sdd-sim') || container;
-          const capEl = simScope.querySelector('.fvp-note, .sps-note, .mzc-note, .apd-note, .r3p-note, .v380-note, .bms-note, .spd-note, .rfd-note, .sdd-note')
+          const simScope = container.closest('.fvp-sim, .sps-sim, .e11-sim, .mzc-sim, .apd-sim, .r3p-sim, .v380-sim, .bms-sim, .spd-sim, .rfd-sim, .sdd-sim') || container;
+          const capEl = simScope.querySelector('.fvp-note, .sps-note, .e11-note, .mzc-note, .apd-note, .r3p-note, .v380-note, .bms-note, .spd-note, .rfd-note, .sdd-note')
             || container.querySelector('.gloss-svg-cap')
             || (visCard && visCard.querySelector('.visual-card-foot'));
           if (capEl) capTxt = capEl.textContent.trim();
