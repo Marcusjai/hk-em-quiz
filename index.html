@@ -2211,6 +2211,27 @@
   .fc-source .visual-img-wrap img {
     max-height: 220px;
   }
+  .visual-img-wrap .photo-mark-frame {
+    --stage-h: 360px;
+    --stage-pad: 6px;
+    height: auto;
+    max-height: var(--stage-h);
+    background: #0b1120;
+  }
+  .fc-source .visual-img-wrap .photo-mark-frame {
+    --stage-h: 220px;
+  }
+  .visual-img-wrap .photo-stage-img {
+    height: 100%;
+    max-height: none;
+    object-fit: fill;
+  }
+  .visual-img-wrap .photo-pin.is-thumb {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    border-width: 2px;
+  }
   .visual-svg-wrap {
     padding: 10px 12px;
     background: #0f172a;
@@ -16772,13 +16793,26 @@ ${(() => {
       <button type="button" class="visual-guide-btn" data-open-supply-guide="${escHtml(map.supplyGuideTab)}">⚡ 變壓器／星形／架構圖</button>
     ` : '';
 
+    const photoMarkData = photoObj ? getPhotoMarkData(photoKey) : null;
+    const photoInnerHtml = photoObj
+      ? (photoMarkData
+          ? renderPhotoStageHtml(photoKey, photoObj.title, 'thumb')
+          : `<img src="${escHtml(photoObj.src)}" alt="${escHtml(photoObj.title)}" loading="lazy" decoding="async">`)
+      : '';
+    const photoDisclaimerTxt = photoObj
+      ? (photoObj.isRealPhoto
+          ? ('（' + escHtml(photoObj.originBadge || '真實現場實拍') + ' · 點擊放大睇零件標示）')
+          : (photoMarkData
+              ? ('（3D 工程解剖示意圖 · 點擊放大互動睇 ' + photoMarkData.pins.length + ' 大零件標示）')
+              : '（教學模擬示意圖）'))
+      : '';
     const photoPaneHtml = photoObj ? `
       <div class="visual-pane-photo${activePane.key !== 'photo' ? ' hidden' : ''}" data-vis-pane="photo">
-        <div class="visual-img-wrap" data-vis-zoom="${escHtml(photoKey)}" title="點擊放大檢視高清標註圖">
-          <img src="${escHtml(photoObj.src)}" alt="${escHtml(photoObj.title)}" loading="lazy" decoding="async">
+        <div class="visual-img-wrap" data-vis-zoom="${escHtml(photoKey)}" title="${photoMarkData ? '點擊全螢幕放大並互動點擊編號查看零件解說' : '點擊放大檢視高清標註圖'}">
+          ${photoInnerHtml}
         </div>
         <div class="visual-card-foot">
-          ${escHtml(photoObj.caption)}<span class="visual-disclaimer">${photoObj.isRealPhoto ? ('（' + escHtml(photoObj.originBadge || '真實現場實拍') + ' · 點擊放大睇零件標示）') : '（教學模擬示意圖）'}</span>
+          ${photoMarkData ? getPhotoMarkPillHtml(photoKey) + ' ' : ''}${escHtml(photoObj.caption)}<span class="visual-disclaimer">${photoDisclaimerTxt}</span>
         </div>
       </div>
     ` : '';
@@ -17028,7 +17062,7 @@ ${(() => {
 
     activeLightboxPhotoKey = photoKey;
     activeLightboxPinN = null;
-    const md = v.isRealPhoto ? getPhotoMarkData(photoKey) : null;
+    const md = getPhotoMarkData(photoKey);
     if (md) {
       imgBox.innerHTML = renderPhotoStageHtml(photoKey, v.title, 'lightbox', 'lightboxImg');
       if (toggleBtn) {
@@ -17062,6 +17096,8 @@ ${(() => {
           ? '<span class="bess-origin-pill ' + (v.origin === 'hk' ? 'is-hk' : 'is-overseas') + '" style="margin-right:6px;margin-bottom:0;">' + escHtml(v.originBadge) + '</span>'
           : '📷 真實現場實拍相片（非 AI 模擬圖）｜';
         noteEl.innerHTML = originTagHtml + '來源／授權：' + escHtml(v.credit || 'Wikimedia Commons') + srcLink;
+      } else if (md) {
+        noteEl.textContent = 'ℹ️ 3D 工程解剖示意圖為教學輔助模擬視覺（非政府官方現場相片）｜點擊圖上編號圓點或下方零件表可雙向高亮對照；條文要求以官方英文原文為準。';
       } else {
         noteEl.textContent = 'ℹ️ 標註實景示意圖為教學輔助模擬視覺（非政府官方現場相片）；條文要求請以附載之官方英文原文為準。';
       }
