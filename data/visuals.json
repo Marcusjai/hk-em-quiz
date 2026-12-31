@@ -3223,7 +3223,12 @@
       "svgLabel": "AFDD 電弧故障檢測裝置：識別過零平肩與高頻電弧雜訊（彌補 MCB/RCD 盲區）；EMSD CoP 2025 規定 2028-01-01 起單相 ≤32A EV 充電強制裝設"
     },
     "t32": {
+      "sim": "vsd_rcd_sim",
+      "simFirst": true,
+      "simTabLabel": "🫧 零基礎 4 模式 (搖錶/漏電/Type B/接地)",
+      "simLabel": "EMSD CoP 2025 Code 26O / 11J & BSGS 6.1.7.2：搖錶 >100MΩ 仍漏電 (I=2πfCV)、Y 電容＋45m 屏蔽線、DC 盲化 Type A→B 與高完整性接地",
       "svg": "vfd",
+      "svgTabLabel": "⚡ VFD 三級架構圖",
       "svgLabel": "變頻器（VFD/VSD）三級架構（整流 → DC Bus → PWM IGBT 逆變）：解析上游 5/7 次諧波、EMC 濾波與長屏蔽線高頻漏流誤跳 Type A RCD 成因"
     },
     "e31": {

@@ -2341,6 +2341,7 @@
     --sdd-bg: #0b1220; --sdd-card: #111c32; --sdd-screen: #070d18; --sdd-border: #334155; --sdd-fg: #f1f5f9; --sdd-muted: #94a3b8; --sdd-primary: #38bdf8; --sdd-primary-fg: #0b1120; --sdd-warn: #fbbf24; --sdd-err: #f87171; --sdd-ok: #34d399;
     --sps-bg: #0b1220; --sps-card: #111c32; --sps-screen: #070d18; --sps-border: #334155; --sps-fg: #f1f5f9; --sps-muted: #94a3b8; --sps-primary: #38bdf8; --sps-primary-fg: #0b1120; --sps-warn: #fbbf24; --sps-err: #f87171; --sps-ok: #34d399;
     --e11-bg: #0b1220; --e11-card: #111c32; --e11-screen: #070d18; --e11-border: #334155; --e11-fg: #f1f5f9; --e11-muted: #94a3b8; --e11-primary: #38bdf8; --e11-primary-fg: #0b1120; --e11-warn: #fbbf24; --e11-err: #f87171; --e11-ok: #34d399;
+    --vsd-bg: #0b1220; --vsd-card: #111c32; --vsd-screen: #070d18; --vsd-border: #334155; --vsd-fg: #f1f5f9; --vsd-muted: #94a3b8; --vsd-primary: #38bdf8; --vsd-primary-fg: #0b1120; --vsd-warn: #fbbf24; --vsd-err: #f87171; --vsd-ok: #34d399;
     background: #020617;
     border-radius: 10px;
     border: 1px solid var(--border);
@@ -2421,7 +2422,8 @@
   .rfd-svg-wrap,
   .sdd-svg-wrap,
   .sps-svg-wrap,
-  .e11-svg-wrap {
+  .e11-svg-wrap,
+  .vsd-svg-wrap {
     cursor: zoom-in;
   }
   .gloss-svg-wrap:hover,
@@ -4891,6 +4893,65 @@
   .e11-note {
     margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(148,163,184,0.2);
     font-size: 0.8rem; line-height: 1.55; color: var(--e11-fg);
+  }
+  /* ===== INTERACTIVE 4-MODE VSD LEAKAGE, TYPE B RCD & HIGH-INTEGRITY EARTHING SIM (.vsd-sim) ===== */
+  .vsd-sim {
+    --vsd-bg: #0b1220;
+    --vsd-card: #111c32;
+    --vsd-screen: #070d18;
+    --vsd-border: #334155;
+    --vsd-fg: #f1f5f9;
+    --vsd-muted: #94a3b8;
+    --vsd-primary: #38bdf8;
+    --vsd-primary-fg: #0b1120;
+    --vsd-ok: #34d399;
+    --vsd-warn: #fbbf24;
+    --vsd-err: #f87171;
+    background: var(--vsd-bg);
+    color: var(--vsd-fg);
+    padding: 10px 12px;
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  [data-theme="light"] .vsd-sim {
+    --vsd-bg: #f8fafc;
+    --vsd-card: #ffffff;
+    --vsd-screen: #f1f5f9;
+    --vsd-border: #cbd5e1;
+    --vsd-fg: #0f172a;
+    --vsd-muted: #475569;
+    --vsd-primary: #0284c7;
+    --vsd-primary-fg: #ffffff;
+    --vsd-ok: #059669;
+    --vsd-warn: #d97706;
+    --vsd-err: #dc2626;
+  }
+  .vsd-tabs {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    padding-bottom: 8px; margin-bottom: 8px;
+    border-bottom: 1px solid rgba(148,163,184,0.2);
+  }
+  .vsd-tab {
+    background: var(--vsd-card); color: var(--vsd-fg);
+    border: 1px solid var(--vsd-border); border-radius: 7px;
+    padding: 5px 9px; font-size: 0.77rem; font-weight: 700;
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .vsd-tab:hover { border-color: var(--vsd-primary); }
+  .vsd-tab.active.is-pri { background: var(--vsd-primary); color: var(--vsd-primary-fg); border-color: var(--vsd-primary); }
+  .vsd-tab.active.is-warn { background: var(--vsd-warn); color: var(--vsd-primary-fg); border-color: var(--vsd-warn); }
+  .vsd-tab.active.is-err { background: var(--vsd-err); color: var(--vsd-primary-fg); border-color: var(--vsd-err); }
+  .vsd-tab.active.is-ok { background: var(--vsd-ok); color: var(--vsd-primary-fg); border-color: var(--vsd-ok); }
+  .vsd-svg-wrap { width: 100%; overflow-x: auto; }
+  .vsd-svg-wrap svg { width: 100%; min-width: 580px; height: auto; display: block; }
+  @keyframes vsdFlowAnim { from { stroke-dashoffset: 22; } to { stroke-dashoffset: 0; } }
+  @keyframes vsdVibAnim { 0%,100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+  .vsd-flow { stroke-dasharray: 6 5; animation: vsdFlowAnim 0.75s linear infinite; }
+  .vsd-flow-fast { stroke-dasharray: 7 4; animation: vsdFlowAnim 0.45s linear infinite; }
+  .vsd-vib { animation: vsdVibAnim 0.35s ease-in-out infinite; }
+  .vsd-note {
+    margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(148,163,184,0.2);
+    font-size: 0.8rem; line-height: 1.55; color: var(--vsd-fg);
   }
   .apd-note sub { font-size: 0.74em; line-height: 0; vertical-align: sub; }
 
@@ -8879,6 +8940,9 @@ ${(() => {
     const e11SimHtml = ((id === 'met_earth_bar' || id === 'fall_of_potential') && typeof renderE11EarthingSimHtml === 'function')
       ? `<div class="visual-card" style="margin-top:8px;"><div class="visual-card-head"><span class="visual-card-title">🏗️ 3 模式互動地底剖面 · EMSD CoP 2025 Code 11H &amp; 12C 埋地銅線 (2.5/16/25 mm²)、混凝土檢驗井、工具測試端子與接地棒</span></div>${renderE11EarthingSimHtml()}<div class="visual-card-foot">${escHtml(getSimFootByKey('e11_earthing_sim'))}</div></div>`
       : '';
+    const vsdSimHtml = ((id === 'vfd' || id === 'rcd' || id === 'rcd_types') && typeof renderVsdRcdSimHtml === 'function')
+      ? `<div class="visual-card" style="margin-top:8px;"><div class="visual-card-head"><span class="visual-card-title">🫧 4 模式零基礎圖解 · VSD 搖錶 &gt;100MΩ 點解仍跳 30mA RCD · Y 電容/45m 屏蔽線 · DC 盲化 Type A→B · 高完整性接地</span></div>${renderVsdRcdSimHtml()}<div class="visual-card-foot">${escHtml(getSimFootByKey('vsd_rcd_sim'))}</div></div>`
+      : '';
     const apdSimHtml = ((id === 'detuned' || id === 'apfc') && typeof renderApfcDetunedSimHtml === 'function')
       ? `<div class="visual-card" style="margin-top:8px;"><div class="visual-card-head"><span class="visual-card-title">🎛️ 6 分頁深度圖解 · APFC 全棟 SLD・12.5% 5 步運作流程・141Hz 頻譜・180° 波形鐘・Vc 434.3V & 乾式 MPP</span></div>${renderApfcDetunedSimHtml()}<div class="visual-card-foot">${escHtml(getSimFootByKey('apfc_detuned_sim'))}</div></div>`
       : '';
@@ -8933,9 +8997,9 @@ ${(() => {
     } else if (item.diag && GLOSSARY_SVGS[item.diag]) {
       const d = GLOSSARY_SVGS[item.diag];
       const gmSvg = typeof prefixSvgDefs === 'function' ? prefixSvgDefs(d.svg, 'gm_') : d.svg;
-      svgBox.innerHTML = `<div class="gloss-svg-wrap" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>${gmSvg}<div class="gloss-svg-cap">${d.cap}</div>${sgBtnHtml}</div>${sddDeepHtml}${rfdSimHtml}${spdDeepHtml}${bmsSimHtml}${v380SimHtml}${r3pSimHtml}${mzcSimHtml}${spsSimHtml}${fvpSimHtml}${e11SimHtml}${apdSimHtml}${realPhotosHtml}${extraDiagHtml}${irSimHtml}${sdSimHtml}${fatSimHtml}${trpSimHtml}${icwSimHtml}`;
+      svgBox.innerHTML = `<div class="gloss-svg-wrap" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>${gmSvg}<div class="gloss-svg-cap">${d.cap}</div>${sgBtnHtml}</div>${sddDeepHtml}${rfdSimHtml}${spdDeepHtml}${bmsSimHtml}${v380SimHtml}${r3pSimHtml}${mzcSimHtml}${spsSimHtml}${fvpSimHtml}${e11SimHtml}${vsdSimHtml}${apdSimHtml}${realPhotosHtml}${extraDiagHtml}${irSimHtml}${sdSimHtml}${fatSimHtml}${trpSimHtml}${icwSimHtml}`;
     } else {
-      svgBox.innerHTML = sgBtnHtml + v380SimHtml + r3pSimHtml + mzcSimHtml + spsSimHtml + fvpSimHtml + e11SimHtml + apdSimHtml + realPhotosHtml + extraDiagHtml + irSimHtml + sdSimHtml + fatSimHtml + trpSimHtml + icwSimHtml;
+      svgBox.innerHTML = sgBtnHtml + v380SimHtml + r3pSimHtml + mzcSimHtml + spsSimHtml + fvpSimHtml + e11SimHtml + vsdSimHtml + apdSimHtml + realPhotosHtml + extraDiagHtml + irSimHtml + sdSimHtml + fatSimHtml + trpSimHtml + icwSimHtml;
     }
     renderGlossaryPhotoSlot(id);
     document.getElementById('glossaryModal').classList.remove('hidden');
@@ -14120,6 +14184,204 @@ ${(() => {
     if (noteEl) noteEl.innerHTML = E11_NOTES[mode];
   }
 
+  const VSD_NOTES = {
+    dc_vs_ac: '<strong style="color:var(--vsd-primary)">① 點解搖錶 &gt;100 MΩ 仲漏電？</strong>因為「電容」似水管內嘅<strong>彈性膠膜</strong>——500V 直流搖錶只單向推一次即被頂死（讀到 &gt;100 MΩ）；但 VSD 開機係每秒震幾千次嘅高頻交流，隔住塊完好絕緣膠膜一樣狂泵電流落 PE 地（<strong>I = 2πfCV</strong>），調高載波頻率反而漏得更多！',
+    two_leaks: '<strong style="color:var(--vsd-warn)">② 啲漏電從邊度嚟？</strong>全完好無壞線都有兩大電容漏位：① VSD 內置 <strong>EMC Y 電容</strong>（一通電待機已漏 <strong>14 mA</strong>，已超 Code 26O(b) 規定 30mA × 25% = <strong>7.5 mA</strong> 上限！）；② <strong>45m 屏蔽馬達線</strong>（銅芯＋膠皮＋接地屏蔽網 = 超長大電容），一啟動高頻 PWM 再多漏 24mA → 總漏 <strong>38 mA</strong> 秒跳 30mA RCD！',
+    type_b: '<strong style="color:var(--vsd-err)">③ 點解普通 Type A RCD 會變盲？</strong>三相 VSD 內藏 ~540V <strong>平滑直流 DC Bus</strong>，一旦發生直流漏電，單向磁場會把 Type A RCD 鐵芯頂到<strong>磁飽和卡死</strong>——連真正有人觸電 220V AC 都唔跳！所以必須轉用防飽和嘅 <strong>Type B RCD</strong>（配如 100/300mA），或用固定專線靠 OCPD + Zs 保護。',
+    high_earth: '<strong style="color:var(--vsd-ok)">④ 點解漏電 &gt;10 mA 要「高完整性接地」？</strong>既然待機同運行都有 14–38 mA 走地線，一旦單條地線鬆脫，整個 VSD 鐵殼即刻變 <strong>220V 殺人陷阱</strong>！Code 26O 強制用<strong>兩條獨立保護地線</strong>（或單條 <strong>≥10 mm² 粗銅線</strong>）雙重保險。'
+  };
+
+  function renderVsdRcdSimHtml() {
+    var uid = (window.__vsdUid = (window.__vsdUid || 0) + 1);
+    var mBlu = 'vsdBlu_' + uid, mAmb = 'vsdAmb_' + uid, mRed = 'vsdRed_' + uid, mGrn = 'vsdGrn_' + uid;
+    return '<div class="vsd-sim" data-vsd-sim="vsd_rcd_sim">' +
+      '<div class="vsd-tabs" role="tablist" aria-label="VSD 漏電與 Type B RCD 4 模式切換">' +
+        '<button type="button" class="vsd-tab is-pri active" data-vsd-tab="dc_vs_ac">1. 🫧 搖錶 &gt;100MΩ 點解漏電</button>' +
+        '<button type="button" class="vsd-tab is-warn" data-vsd-tab="two_leaks">2. 🔌 兩大隱形漏電 (14→38mA)</button>' +
+        '<button type="button" class="vsd-tab is-err" data-vsd-tab="type_b">3. 🧲 DC 盲化 Type A→B</button>' +
+        '<button type="button" class="vsd-tab is-ok" data-vsd-tab="high_earth">4. 🛡️ &gt;10mA 高完整性接地</button>' +
+      '</div>' +
+      '<div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' +
+      '<div class="vsd-svg-wrap" title="點擊全螢幕放大向量圖解">' +
+        '<svg viewBox="0 0 720 310" role="img" aria-label="VSD high-frequency capacitive earth leakage, 500V DC IR vs AC PWM, EMC Y-capacitor and 45m shielded cable leakage, smooth DC saturation of Type A RCD, and high-integrity protective earthing">' +
+          '<defs>' +
+            '<marker id="' + mBlu + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--vsd-primary)" /></marker>' +
+            '<marker id="' + mAmb + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--vsd-warn)" /></marker>' +
+            '<marker id="' + mRed + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--vsd-err)" /></marker>' +
+            '<marker id="' + mGrn + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--vsd-ok)" /></marker>' +
+          '</defs>' +
+          '<rect x="4" y="4" width="712" height="302" rx="8" fill="var(--vsd-card)" stroke="var(--vsd-border)" stroke-width="1.3" />' +
+
+          '<g data-vsd-pane="dc_vs_ac">' +
+            '<rect x="16" y="16" width="334" height="278" rx="7" fill="var(--vsd-screen)" stroke="var(--vsd-ok)" stroke-width="1.6" />' +
+            '<rect x="16" y="16" width="334" height="34" rx="7" fill="var(--vsd-ok)" fill-opacity="0.16" />' +
+            '<text x="183" y="38" text-anchor="middle" fill="var(--vsd-ok)" font-size="13" font-weight="800">① 用 500V DC 搖錶 (IR Test)：完全測唔到！</text>' +
+            '<rect x="30" y="64" width="84" height="52" rx="6" fill="var(--vsd-card)" stroke="var(--vsd-warn)" stroke-width="1.5" />' +
+            '<text x="72" y="86" text-anchor="middle" fill="var(--vsd-warn)" font-size="12.5" font-weight="800">500V DC</text>' +
+            '<text x="72" y="105" text-anchor="middle" fill="var(--vsd-muted)" font-size="12">單向直流</text>' +
+            '<line x1="114" y1="90" x2="174" y2="90" stroke="var(--vsd-warn)" stroke-width="3" marker-end="url(#' + mAmb + ')" />' +
+            '<line x1="184" y1="62" x2="184" y2="118" stroke="var(--vsd-primary)" stroke-width="5" />' +
+            '<line x1="204" y1="62" x2="204" y2="118" stroke="var(--vsd-primary)" stroke-width="5" />' +
+            '<text x="194" y="136" text-anchor="middle" fill="var(--vsd-primary)" font-size="12" font-weight="800">電容(中間隔絕緣!)</text>' +
+            '<line x1="208" y1="90" x2="248" y2="90" stroke="var(--vsd-muted)" stroke-width="2" stroke-dasharray="3 3" />' +
+            '<rect x="252" y="64" width="84" height="52" rx="6" fill="var(--vsd-ok)" fill-opacity="0.14" stroke="var(--vsd-ok)" stroke-width="1.5" />' +
+            '<text x="294" y="86" text-anchor="middle" fill="var(--vsd-ok)" font-size="12.5" font-weight="900">0 mA ✕</text>' +
+            '<text x="294" y="105" text-anchor="middle" fill="var(--vsd-fg)" font-size="12">&gt; 100 MΩ!</text>' +
+            '<rect x="30" y="154" width="306" height="126" rx="6" fill="var(--vsd-card)" stroke="var(--vsd-border)" stroke-width="1.3" />' +
+            '<text x="183" y="176" text-anchor="middle" fill="var(--vsd-warn)" font-size="12.5" font-weight="800">💡 比喻：水管中間封咗塊「彈性膠膜」</text>' +
+            '<text x="42" y="200" fill="var(--vsd-fg)" font-size="12">• 直流電 (DC) = 死力向同一邊推水</text>' +
+            '<text x="42" y="222" fill="var(--vsd-fg)" font-size="12">• 膠膜撐滿即刻「頂死唔流」(對直流開路!)</text>' +
+            '<text x="42" y="246" fill="var(--vsd-ok)" font-size="12.5" font-weight="800">→ 搖錶見唔到流過去，誤判 100% 無漏電</text>' +
+            '<text x="42" y="268" fill="var(--vsd-muted)" font-size="12">（佢只證明塑膠絕緣無爛，睇唔到電容漏電）</text>' +
+            '<rect x="366" y="16" width="338" height="278" rx="7" fill="var(--vsd-screen)" stroke="var(--vsd-err)" stroke-width="1.6" />' +
+            '<rect x="366" y="16" width="338" height="34" rx="7" fill="var(--vsd-err)" fill-opacity="0.16" />' +
+            '<text x="535" y="38" text-anchor="middle" fill="var(--vsd-err)" font-size="13" font-weight="800">② 開機 AC / VSD 高頻 PWM：穿牆漏電！</text>' +
+            '<rect x="380" y="64" width="88" height="52" rx="6" fill="var(--vsd-card)" stroke="var(--vsd-err)" stroke-width="1.5" />' +
+            '<text x="424" y="86" text-anchor="middle" fill="var(--vsd-err)" font-size="12.5" font-weight="800">高頻 PWM</text>' +
+            '<text x="424" y="105" text-anchor="middle" fill="var(--vsd-warn)" font-size="12">每秒震幾千次</text>' +
+            '<line x1="468" y1="90" x2="522" y2="90" stroke="var(--vsd-err)" stroke-width="3.2" class="vsd-flow-fast" marker-end="url(#' + mRed + ')" />' +
+            '<g class="vsd-vib">' +
+              '<line x1="532" y1="62" x2="532" y2="118" stroke="var(--vsd-warn)" stroke-width="5" />' +
+              '<line x1="552" y1="62" x2="552" y2="118" stroke="var(--vsd-warn)" stroke-width="5" />' +
+            '</g>' +
+            '<text x="542" y="136" text-anchor="middle" fill="var(--vsd-warn)" font-size="12" font-weight="800">來回狂震隔空傳電!</text>' +
+            '<line x1="558" y1="90" x2="604" y2="90" stroke="var(--vsd-err)" stroke-width="3.2" class="vsd-flow-fast" marker-end="url(#' + mRed + ')" />' +
+            '<rect x="608" y="64" width="84" height="52" rx="6" fill="var(--vsd-err)" fill-opacity="0.18" stroke="var(--vsd-err)" stroke-width="1.6" />' +
+            '<text x="650" y="86" text-anchor="middle" fill="var(--vsd-err)" font-size="12.5" font-weight="900">14–38 mA</text>' +
+            '<text x="650" y="105" text-anchor="middle" fill="var(--vsd-fg)" font-size="12">漏入 PE 地!</text>' +
+            '<rect x="380" y="154" width="310" height="126" rx="6" fill="var(--vsd-err)" fill-opacity="0.09" stroke="var(--vsd-err)" stroke-width="1.4" />' +
+            '<text x="535" y="178" text-anchor="middle" fill="var(--vsd-warn)" font-size="14" font-weight="900">公式：I 漏 = 2 × π × f × C × V</text>' +
+            '<text x="392" y="203" fill="var(--vsd-fg)" font-size="12">• 交流／PWM 每秒來回震數千次 → 膠膜狂震</text>' +
+            '<text x="392" y="224" fill="var(--vsd-fg)" font-size="12">• 即使絕緣 100% 完好，一樣隔空泵電流落地!</text>' +
+            '<text x="392" y="248" fill="var(--vsd-err)" font-size="12.5" font-weight="800">⚠️ 陷阱：調高載波頻率 f ↑ → I 漏反而更大！</text>' +
+            '<text x="392" y="269" fill="var(--vsd-muted)" font-size="12">（線愈長 C 愈大、頻率 f 愈高 → 漏電直線上升）</text>' +
+          '</g>' +
+
+          '<g data-vsd-pane="two_leaks" style="display:none">' +
+            '<rect x="14" y="20" width="96" height="58" rx="6" fill="var(--vsd-screen)" stroke="var(--vsd-err)" stroke-width="1.8" />' +
+            '<text x="62" y="42" text-anchor="middle" fill="var(--vsd-err)" font-size="12.5" font-weight="900">30mA RCD</text>' +
+            '<text x="62" y="61" text-anchor="middle" fill="var(--vsd-warn)" font-size="12">去≠回即跳!</text>' +
+            '<path d="M 110 49 L 146 49" fill="none" stroke="var(--vsd-primary)" stroke-width="3.2" class="vsd-flow" marker-end="url(#' + mBlu + ')" />' +
+            '<rect x="150" y="16" width="184" height="68" rx="6" fill="var(--vsd-screen)" stroke="var(--vsd-primary)" stroke-width="1.7" />' +
+            '<text x="242" y="36" text-anchor="middle" fill="var(--vsd-primary)" font-size="12.5" font-weight="800">VSD 變頻器內部</text>' +
+            '<text x="242" y="55" text-anchor="middle" fill="var(--vsd-warn)" font-size="12" font-weight="800">① 內置 EMC 濾波 Y 電容</text>' +
+            '<text x="242" y="73" text-anchor="middle" fill="var(--vsd-muted)" font-size="12">(通電待機已漏 14 mA!)</text>' +
+            '<rect x="348" y="34" width="234" height="30" rx="14" fill="var(--vsd-warn)" fill-opacity="0.16" stroke="var(--vsd-warn)" stroke-width="2" />' +
+            '<line x1="334" y1="49" x2="600" y2="49" stroke="var(--vsd-primary)" stroke-width="3.5" class="vsd-flow-fast" />' +
+            '<text x="466" y="26" text-anchor="middle" fill="var(--vsd-warn)" font-size="12" font-weight="800">② 45m 屏蔽線（芯｜皮｜網 = 大電容）</text>' +
+            '<rect x="602" y="20" width="104" height="58" rx="6" fill="var(--vsd-screen)" stroke="var(--vsd-ok)" stroke-width="1.6" />' +
+            '<text x="654" y="44" text-anchor="middle" fill="var(--vsd-ok)" font-size="13" font-weight="800">3Φ 水泵</text>' +
+            '<text x="654" y="63" text-anchor="middle" fill="var(--vsd-muted)" font-size="12">摩打正常✓</text>' +
+            '<path d="M 242 84 L 242 152" fill="none" stroke="var(--vsd-warn)" stroke-width="3.2" class="vsd-flow" marker-end="url(#' + mAmb + ')" />' +
+            '<rect x="148" y="102" width="188" height="38" rx="5" fill="var(--vsd-card)" stroke="var(--vsd-warn)" stroke-width="1.3" />' +
+            '<text x="242" y="119" text-anchor="middle" fill="var(--vsd-warn)" font-size="12" font-weight="800">待機漏電：14 mA ↓</text>' +
+            '<text x="242" y="135" text-anchor="middle" fill="var(--vsd-err)" font-size="12">(已超 7.5mA 紅線!)</text>' +
+            '<path d="M 465 65 L 465 152" fill="none" stroke="var(--vsd-err)" stroke-width="3.5" class="vsd-flow-fast" marker-end="url(#' + mRed + ')" />' +
+            '<rect x="366" y="102" width="206" height="38" rx="5" fill="var(--vsd-card)" stroke="var(--vsd-err)" stroke-width="1.3" />' +
+            '<text x="469" y="119" text-anchor="middle" fill="var(--vsd-err)" font-size="12" font-weight="800">啟動 PWM 再多漏：+24 mA ↓</text>' +
+            '<text x="469" y="135" text-anchor="middle" fill="var(--vsd-fg)" font-size="12">高 dv/dt 穿膠皮落屏蔽網</text>' +
+            '<rect x="14" y="158" width="692" height="24" rx="4" fill="var(--vsd-ok)" fill-opacity="0.16" stroke="var(--vsd-ok)" stroke-width="1.6" />' +
+            '<text x="360" y="174" text-anchor="middle" fill="var(--vsd-ok)" font-size="12.5" font-weight="900">PE 接地排（走漏電唔經 RCD 返電網 → RCD 見到「總漏 38 mA 失蹤」即刻跳掣！）</text>' +
+            '<rect x="14" y="194" width="692" height="100" rx="7" fill="var(--vsd-screen)" stroke="var(--vsd-border)" stroke-width="1.4" />' +
+            '<text x="28" y="216" fill="var(--vsd-fg)" font-size="12.5" font-weight="800">📊 EMSD CoP 2025 Code 26O(b) 法定 25% 上限（30 mA RCD 正常漏電絕不可超 7.5 mA！）：</text>' +
+            '<rect x="28" y="228" width="664" height="24" rx="5" fill="var(--vsd-card)" stroke="var(--vsd-border)" stroke-width="1.2" />' +
+            '<rect x="28" y="228" width="125" height="24" rx="5" fill="var(--vsd-ok)" fill-opacity="0.35" />' +
+            '<text x="90" y="244" text-anchor="middle" fill="var(--vsd-ok)" font-size="12" font-weight="800">安全 ≤7.5mA</text>' +
+            '<line x1="258" y1="224" x2="258" y2="256" stroke="var(--vsd-warn)" stroke-width="3" />' +
+            '<text x="258" y="274" text-anchor="middle" fill="var(--vsd-warn)" font-size="12" font-weight="800">待機 14 mA ❌ 超標</text>' +
+            '<line x1="518" y1="224" x2="518" y2="256" stroke="var(--vsd-err)" stroke-width="2.5" stroke-dasharray="3 2" />' +
+            '<text x="518" y="274" text-anchor="middle" fill="var(--vsd-muted)" font-size="12">RCD 額定 30mA</text>' +
+            '<rect x="153" y="232" width="490" height="16" rx="3" fill="var(--vsd-err)" fill-opacity="0.45" />' +
+            '<text x="642" y="274" text-anchor="middle" fill="var(--vsd-err)" font-size="12.5" font-weight="900">啟動 38mA 💥必跳!</text>' +
+            '<text x="28" y="289" fill="var(--vsd-muted)" font-size="12">⚠️ 嚴禁拆走屏蔽地線或 EMC 濾波器——否則變 45m 干擾天線＋浮空金屬網電死人！</text>' +
+          '</g>' +
+
+          '<g data-vsd-pane="type_b" style="display:none">' +
+            '<rect x="16" y="16" width="688" height="136" rx="7" fill="var(--vsd-err)" fill-opacity="0.10" stroke="var(--vsd-err)" stroke-width="1.6" />' +
+            '<text x="30" y="38" fill="var(--vsd-err)" font-size="13" font-weight="900">❌ 致命風險：VSD 內部 DC Bus (~540V 平滑直流) 漏電 → 令普通 Type A / AC RCD 變盲失靈！</text>' +
+            '<rect x="30" y="50" width="146" height="86" rx="6" fill="var(--vsd-screen)" stroke="var(--vsd-warn)" stroke-width="1.5" />' +
+            '<text x="103" y="72" text-anchor="middle" fill="var(--vsd-warn)" font-size="12.5" font-weight="800">VSD ② DC Bus</text>' +
+            '<line x1="50" y1="90" x2="156" y2="90" stroke="var(--vsd-err)" stroke-width="3.5" />' +
+            '<text x="103" y="110" text-anchor="middle" fill="var(--vsd-err)" font-size="12" font-weight="800">一條直平線 (Smooth DC)</text>' +
+            '<text x="103" y="128" text-anchor="middle" fill="var(--vsd-muted)" font-size="12">單向唔反轉</text>' +
+            '<path d="M 176 92 L 222 92" fill="none" stroke="var(--vsd-err)" stroke-width="3.5" class="vsd-flow-fast" marker-end="url(#' + mRed + ')" />' +
+            '<rect x="228" y="50" width="212" height="86" rx="6" fill="var(--vsd-screen)" stroke="var(--vsd-err)" stroke-width="1.6" />' +
+            '<circle cx="272" cy="93" r="26" fill="none" stroke="var(--vsd-err)" stroke-width="9" />' +
+            '<text x="272" y="97" text-anchor="middle" fill="var(--vsd-err)" font-size="12" font-weight="900">飽和</text>' +
+            '<text x="310" y="76" fill="var(--vsd-err)" font-size="12.5" font-weight="800">Type A 鐵芯卡死!</text>' +
+            '<text x="310" y="98" fill="var(--vsd-fg)" font-size="12">平滑直流把磁鐵推到</text>' +
+            '<text x="310" y="118" fill="var(--vsd-warn)" font-size="12" font-weight="700">最盡頭「磁飽和」唔郁</text>' +
+            '<path d="M 440 92 L 472 92" fill="none" stroke="var(--vsd-err)" stroke-width="2.5" stroke-dasharray="4 3" />' +
+            '<rect x="476" y="50" width="214" height="86" rx="6" fill="var(--vsd-card)" stroke="var(--vsd-err)" stroke-width="1.6" />' +
+            '<text x="583" y="74" text-anchor="middle" fill="var(--vsd-err)" font-size="13" font-weight="900">💀 RCD 完全變盲!</text>' +
+            '<text x="583" y="98" text-anchor="middle" fill="var(--vsd-fg)" font-size="12">連隔離有人觸電 220V AC</text>' +
+            '<text x="583" y="118" text-anchor="middle" fill="var(--vsd-err)" font-size="12" font-weight="800">都完全唔跳掣！</text>' +
+            '<rect x="16" y="164" width="688" height="130" rx="7" fill="var(--vsd-ok)" fill-opacity="0.10" stroke="var(--vsd-ok)" stroke-width="1.6" />' +
+            '<text x="30" y="186" fill="var(--vsd-ok)" font-size="13" font-weight="900">✅ EMSD CoP Code 11J(2)(d)(v) 兩大合規解法：</text>' +
+            '<rect x="30" y="196" width="320" height="88" rx="6" fill="var(--vsd-screen)" stroke="var(--vsd-ok)" stroke-width="1.5" />' +
+            '<text x="190" y="216" text-anchor="middle" fill="var(--vsd-ok)" font-size="12.5" font-weight="900">方案 A：改用合適額定 Type B RCD</text>' +
+            '<text x="42" y="236" fill="var(--vsd-fg)" font-size="12">• 內置第二組主動 DC 磁通感應器，唔怕飽和!</text>' +
+            '<text x="42" y="255" fill="var(--vsd-fg)" font-size="12">• 測齊 AC ＋ 脈動 DC ＋ 平滑 DC ＋ 高頻漏電</text>' +
+            '<text x="42" y="274" fill="var(--vsd-warn)" font-size="12" font-weight="700">• 額定改用 100/300mA（配合 25% 上限防誤跳）</text>' +
+            '<rect x="366" y="196" width="324" height="88" rx="6" fill="var(--vsd-screen)" stroke="var(--vsd-primary)" stroke-width="1.5" />' +
+            '<text x="528" y="216" text-anchor="middle" fill="var(--vsd-primary)" font-size="12.5" font-weight="900">方案 B：固定水泵專線（免裝 30mA RCD）</text>' +
+            '<text x="378" y="236" fill="var(--vsd-fg)" font-size="12">• 非插座固定設備，只要 Zs 滿足 MCB/MCCB</text>' +
+            '<text x="378" y="255" fill="var(--vsd-fg)" font-size="12">  自動斷電時間（≤ 5s），可唔靠 30mA RCD</text>' +
+            '<text x="378" y="274" fill="var(--vsd-ok)" font-size="12" font-weight="700">• 必須同時加做「高完整性接地」＋核實 45m 線長!</text>' +
+          '</g>' +
+
+          '<g data-vsd-pane="high_earth" style="display:none">' +
+            '<rect x="16" y="16" width="334" height="278" rx="7" fill="var(--vsd-screen)" stroke="var(--vsd-err)" stroke-width="1.6" />' +
+            '<rect x="16" y="16" width="334" height="34" rx="7" fill="var(--vsd-err)" fill-opacity="0.16" />' +
+            '<text x="183" y="38" text-anchor="middle" fill="var(--vsd-err)" font-size="13" font-weight="800">❌ 普通單條地線：一旦甩線即致命！</text>' +
+            '<rect x="52" y="66" width="132" height="68" rx="6" fill="var(--vsd-err)" fill-opacity="0.22" stroke="var(--vsd-err)" stroke-width="2" />' +
+            '<text x="118" y="92" text-anchor="middle" fill="var(--vsd-err)" font-size="13" font-weight="900">VSD 金屬外殼</text>' +
+            '<text x="118" y="114" text-anchor="middle" fill="var(--vsd-warn)" font-size="13" font-weight="900">⚡ 升上 220V !</text>' +
+            '<line x1="118" y1="134" x2="118" y2="162" stroke="var(--vsd-ok)" stroke-width="3.5" />' +
+            '<text x="118" y="182" text-anchor="middle" fill="var(--vsd-err)" font-size="13" font-weight="900">✕ 單條地線鬆脫!</text>' +
+            '<line x1="118" y1="194" x2="118" y2="218" stroke="var(--vsd-muted)" stroke-width="2.5" stroke-dasharray="3 3" />' +
+            '<text x="118" y="234" text-anchor="middle" fill="var(--vsd-muted)" font-size="12">PE 地排 (無駁到)</text>' +
+            '<path d="M 184 100 L 234 100" fill="none" stroke="var(--vsd-err)" stroke-width="3.5" class="vsd-flow-fast" marker-end="url(#' + mRed + ')" />' +
+            '<rect x="238" y="66" width="98" height="68" rx="6" fill="var(--vsd-card)" stroke="var(--vsd-err)" stroke-width="1.5" />' +
+            '<text x="287" y="92" text-anchor="middle" fill="var(--vsd-err)" font-size="12.5" font-weight="900">⚡ 師傅一摸</text>' +
+            '<text x="287" y="114" text-anchor="middle" fill="var(--vsd-warn)" font-size="12.5" font-weight="800">38mA 穿心!</text>' +
+            '<rect x="30" y="246" width="306" height="38" rx="5" fill="var(--vsd-err)" fill-opacity="0.12" stroke="var(--vsd-err)" stroke-width="1.2" />' +
+            '<text x="183" y="270" text-anchor="middle" fill="var(--vsd-fg)" font-size="12" font-weight="700">待機已有 14–38 mA 常態漏電，唔使壞機都會電死人！</text>' +
+            '<rect x="366" y="16" width="338" height="278" rx="7" fill="var(--vsd-screen)" stroke="var(--vsd-ok)" stroke-width="1.6" />' +
+            '<rect x="366" y="16" width="338" height="34" rx="7" fill="var(--vsd-ok)" fill-opacity="0.16" />' +
+            '<text x="535" y="38" text-anchor="middle" fill="var(--vsd-ok)" font-size="13" font-weight="800">✅ Code 26O(d)/(f)：高完整性保護接地</text>' +
+            '<rect x="448" y="62" width="174" height="52" rx="6" fill="var(--vsd-ok)" fill-opacity="0.15" stroke="var(--vsd-ok)" stroke-width="1.8" />' +
+            '<text x="535" y="83" text-anchor="middle" fill="var(--vsd-ok)" font-size="13" font-weight="900">VSD 金屬外殼 = 0 V ✓</text>' +
+            '<text x="535" y="102" text-anchor="middle" fill="var(--vsd-fg)" font-size="12">漏電 &gt; 10 mA 強制採用：</text>' +
+            '<line x1="484" y1="114" x2="484" y2="178" stroke="var(--vsd-ok)" stroke-width="3.5" class="vsd-flow" />' +
+            '<line x1="586" y1="114" x2="586" y2="178" stroke="var(--vsd-ok)" stroke-width="3.5" class="vsd-flow" />' +
+            '<text x="432" y="148" text-anchor="middle" fill="var(--vsd-ok)" font-size="12" font-weight="800">獨立地線 #1</text>' +
+            '<text x="640" y="148" text-anchor="middle" fill="var(--vsd-ok)" font-size="12" font-weight="800">獨立地線 #2</text>' +
+            '<rect x="410" y="178" width="250" height="22" rx="4" fill="var(--vsd-ok)" fill-opacity="0.22" stroke="var(--vsd-ok)" stroke-width="1.4" />' +
+            '<text x="535" y="193" text-anchor="middle" fill="var(--vsd-ok)" font-size="12" font-weight="900">PE 總接地排（雙重獨立端接）</text>' +
+            '<rect x="380" y="210" width="310" height="74" rx="6" fill="var(--vsd-card)" stroke="var(--vsd-primary)" stroke-width="1.3" />' +
+            '<text x="392" y="230" fill="var(--vsd-ok)" font-size="12" font-weight="800">① 兩條獨立保護導體（各自鎖實獨立端子），或</text>' +
+            '<text x="392" y="251" fill="var(--vsd-primary)" font-size="12" font-weight="800">② 單條 ≥ 10 mm² 粗銅保護導體（防機械斷裂）</text>' +
+            '<text x="392" y="272" fill="var(--vsd-warn)" font-size="12" font-weight="700">③ BSGS 6.1.7.2：核對 45m 線長是否超廠方上限!</text>' +
+          '</g>' +
+        '</svg>' +
+      '</div>' +
+      '<div class="vsd-note" data-vsd-note>' + VSD_NOTES.dc_vs_ac + '</div>' +
+    '</div>';
+  }
+
+  function updateVsdRcdSim(simRoot, mode) {
+    if (!simRoot || !VSD_NOTES[mode]) return;
+    simRoot.querySelectorAll('[data-vsd-tab]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-vsd-tab') === mode);
+    });
+    simRoot.querySelectorAll('[data-vsd-pane]').forEach(function (p) {
+      p.style.display = p.getAttribute('data-vsd-pane') === mode ? '' : 'none';
+    });
+    var noteEl = simRoot.querySelector('[data-vsd-note]');
+    if (noteEl) noteEl.innerHTML = VSD_NOTES[mode];
+  }
+
   const APD_NOTES = {
     sld_good: '<strong style="color:var(--apd-ok)">✅ BSGS 滿分電流＋計數（10A / 15A 為示範例，不同頻率分開計唔直接相加）：</strong><strong>① 12.5% 電抗</strong>把諧振點鎖死喺 <strong>141 Hz (&lt;150Hz)</strong>；<strong>②</strong> 以 VSD <strong>10 A (250Hz)</strong> 為例，APFC 呈感性 <strong>+4.25 Ω</strong>（<strong>Z<sub>p</sub> = 1.36 Ω → 13.6 V</strong>），溫和分成 <strong>6.8 A 回火牛 ＋ 3.2 A 入 APFC</strong>（減 15 倍保 Fuse），而右方 <strong>15 A (150Hz)</strong> 3 次諧波亦高於 141Hz 同樣呈感性受保護；<strong>③</strong> <strong>V<sub>C</sub> = 434.3 V ≤ 440V</strong>（+6% → <strong>460.3 V ≤ 484 V</strong>）由 <strong>440V 乾式 MPP</strong> 頂住！',
     sld_bad: '<strong style="color:var(--apd-err)">❌ 故障電流＋計數（圖中 10A / 15A 為示範例，不同頻率須分開計）：</strong>中間 VSD 倒灌 <strong>10 A (250Hz，5次)</strong> 到達 MSB，遇裸電容撞中諧振（<strong>分母 +2 − 2 ≈ 0 → Z<sub>p</sub> 暴升 10 Ω → 母線壓 100 V</strong>），激出 <strong>50 A（5 倍）環流</strong>喺火牛⇄電容狂撞即燒 <strong>HRC Fuse</strong>；若錯用 7%（189Hz），右方 <strong>15 A (150Hz，3次)</strong> 仍處容性區一樣放大過流！',
@@ -16345,6 +16607,7 @@ ${(() => {
     if (simKey === 'fsd_vac_sim') return renderFsdVacSimHtml();
     if (simKey === 'sps_basics_sim') return renderSpsBasicsSimHtml();
     if (simKey === 'e11_earthing_sim') return renderE11EarthingSimHtml();
+    if (simKey === 'vsd_rcd_sim') return renderVsdRcdSimHtml();
     if (simKey === 'ln_to_e') return renderLnIrSimHtml();
     return '';
   }
@@ -16373,6 +16636,9 @@ ${(() => {
     }
     if (simKey === 'e11_earthing_sim') {
       return '🏗️ 切換 3 個分頁：先睇地底 MET → 混凝土檢驗井 → 工具測試端子 → 接地棒與 ≥600mm PVC 互連剖面，再秒背 2.5/16/25 mm² 線徑、12.5/16 mm 棒徑及禁水煤氣管陷阱！';
+    }
+    if (simKey === 'vsd_rcd_sim') {
+      return '🫧 切換 4 個零基礎分頁：用「彈性膠膜」搞懂為何 500V DC 搖錶 >100MΩ 仍跳 30mA RCD，拆解 Y 電容 (14mA)＋45m 屏蔽線 (38mA)、DC 盲化 Type A 須改 Type B 及 >10mA 高完整性接地！';
     }
     if (simKey === 'apfc_detuned_sim') {
       return '🎛️ 切換 6 個分頁：先睇全棟香港標準單線圖 SLD（動態電流流向＋分流計數）與 12.5% 電抗 5 步運作流程，再逐層拆解 7% vs 12.5% 頻區、180° 反相波形鐘、Vc = 434.3V 歐姆定律實算及 BSGS 440V 乾式 MPP＋110% 耐流防線。';
@@ -16427,7 +16693,7 @@ ${(() => {
     const svgEntry = map.svg ? resolveInlineSvg(map.svg) : null;
     const svgRaw = svgEntry ? (typeof svgEntry === 'string' ? svgEntry : (svgEntry.svg || '')) : '';
     const svgMarkup = svgRaw ? prefixSvgDefs(svgRaw, svgPfx) : '';
-    const VALID_SIMS = new Set(['ln_to_e','star_delta','busbar_insp','single_phase','icw_ipk','gs_fat','triplen_sim','bess_sim','mccb_mount_sim','genset_anatomy_sim','sprinkler_pump_sim','sor_sc36_sim','sor_takedown_sim','stardelta_deep_sim','ring_final_sim','single_phasing_deep_sim','bsgs_meter_sim','l1l2_380v_sim','root3_proof_sim','apfc_detuned_sim','mzc_mpu_sim','fsd_vac_sim','sps_basics_sim','e11_earthing_sim']);
+    const VALID_SIMS = new Set(['ln_to_e','star_delta','busbar_insp','single_phase','icw_ipk','gs_fat','triplen_sim','bess_sim','mccb_mount_sim','genset_anatomy_sim','sprinkler_pump_sim','sor_sc36_sim','sor_takedown_sim','stardelta_deep_sim','ring_final_sim','single_phasing_deep_sim','bsgs_meter_sim','l1l2_380v_sim','root3_proof_sim','apfc_detuned_sim','mzc_mpu_sim','fsd_vac_sim','sps_basics_sim','e11_earthing_sim','vsd_rcd_sim']);
     const simKey = VALID_SIMS.has(map.sim) ? map.sim : null;
     const sim2Key = VALID_SIMS.has(map.sim2) ? map.sim2 : null;
     const svg2Entry = map.svg2 ? resolveInlineSvg(map.svg2) : null;
@@ -16898,6 +17164,13 @@ ${(() => {
       if (simRoot) updateE11EarthingSim(simRoot, e11Tab.getAttribute('data-e11-tab'));
       return;
     }
+    const vsdTab = e.target.closest('[data-vsd-tab]');
+    if (vsdTab) {
+      e.stopPropagation();
+      const simRoot = vsdTab.closest('[data-vsd-sim="vsd_rcd_sim"]');
+      if (simRoot) updateVsdRcdSim(simRoot, vsdTab.getAttribute('data-vsd-tab'));
+      return;
+    }
     const apdTab = e.target.closest('[data-apd-tab]');
     if (apdTab) {
       e.stopPropagation();
@@ -17160,10 +17433,10 @@ ${(() => {
       return;
     }
     if (!e.target.closest('#visualLightboxModal')) {
-      const svgZoomTarget = e.target.closest('.svg-zoom-btn, .gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sor-svg-wrap, .sg-svg-scroll, .fvp-svg-wrap, .sps-svg-wrap, .e11-svg-wrap, .mzc-svg-wrap, .apd-svg-wrap, .r3p-pane, .v380-svg-wrap, .bms-svg-wrap, .spd-svg-wrap, .rfd-svg-wrap, .sdd-svg-wrap');
+      const svgZoomTarget = e.target.closest('.svg-zoom-btn, .gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sor-svg-wrap, .sg-svg-scroll, .fvp-svg-wrap, .sps-svg-wrap, .e11-svg-wrap, .vsd-svg-wrap, .mzc-svg-wrap, .apd-svg-wrap, .r3p-pane, .v380-svg-wrap, .bms-svg-wrap, .spd-svg-wrap, .rfd-svg-wrap, .sdd-svg-wrap');
       if (svgZoomTarget && !e.target.closest('button:not(.svg-zoom-btn), a, input, [data-arch-node], [data-spr-leak-pin], [data-sc36-pin], [data-sc27-pin], [data-apd-wf-s], [data-open-supply-guide], [data-vis-zoom]')) {
         const container = svgZoomTarget.classList.contains('svg-zoom-btn')
-          ? (svgZoomTarget.closest('.gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sor-svg-wrap, .sg-svg-scroll, .fvp-sim, .sps-sim, .e11-sim, .mzc-sim, .apd-sim, .r3p-sim, .v380-sim, .bms-sim, .spd-sim, .rfd-sim, .sdd-sim, .visual-card') || svgZoomTarget.parentElement)
+          ? (svgZoomTarget.closest('.gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sor-svg-wrap, .sg-svg-scroll, .fvp-sim, .sps-sim, .e11-sim, .vsd-sim, .mzc-sim, .apd-sim, .r3p-sim, .v380-sim, .bms-sim, .spd-sim, .rfd-sim, .sdd-sim, .visual-card') || svgZoomTarget.parentElement)
           : svgZoomTarget;
         const allSvgs = container ? Array.from(container.querySelectorAll('svg')) : [];
         const svgEl = allSvgs.find(s => {
@@ -17188,8 +17461,8 @@ ${(() => {
             const vt = visCard.querySelector('.visual-card-title');
             titleTxt = vt ? vt.textContent.trim() : '';
           }
-          const simScope = container.closest('.fvp-sim, .sps-sim, .e11-sim, .mzc-sim, .apd-sim, .r3p-sim, .v380-sim, .bms-sim, .spd-sim, .rfd-sim, .sdd-sim') || container;
-          const capEl = simScope.querySelector('.fvp-note, .sps-note, .e11-note, .mzc-note, .apd-note, .r3p-note, .v380-note, .bms-note, .spd-note, .rfd-note, .sdd-note')
+          const simScope = container.closest('.fvp-sim, .sps-sim, .e11-sim, .vsd-sim, .mzc-sim, .apd-sim, .r3p-sim, .v380-sim, .bms-sim, .spd-sim, .rfd-sim, .sdd-sim') || container;
+          const capEl = simScope.querySelector('.fvp-note, .sps-note, .e11-note, .vsd-note, .mzc-note, .apd-note, .r3p-note, .v380-note, .bms-note, .spd-note, .rfd-note, .sdd-note')
             || container.querySelector('.gloss-svg-cap')
             || (visCard && visCard.querySelector('.visual-card-foot'));
           if (capEl) capTxt = capEl.textContent.trim();
