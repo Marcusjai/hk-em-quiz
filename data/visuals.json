@@ -797,6 +797,13 @@
       "src": "./assets/images/lvsb_bsgs_72114_3d.webp",
       "w": 960,
       "h": 778
+    },
+    "item30420_bonding_box_3d": {
+      "title": "ArchSD SOR Item 30420 輔助等電位接駁實物解剖：75×75 mm 鍍鋅鐵盒、黃銅端子、≤2 m 黃綠線、龍骨銅鼻與 BS 951 喉碼",
+      "caption": "一圖認清 Item 30420「c/w box for wiring not exceeding 2 m」真身：① 75×75 mm（3×3 吋）鍍鋅鐵盒連盲蓋 → ② 內置黃銅接地端子排（2 m 量度起點）→ ③ 4 mm² 黃綠輔助等電位線（此段佈線總長 ≤ 2.0 m，超出另計線喉）→ ④ 天花龍骨冷壓銅鼻及 ⑤ BS 951 黃銅喉碼＋安全警示牌。",
+      "src": "./assets/images/item30420_bonding_box_3d.webp",
+      "w": 960,
+      "h": 540
     }
   },
   "PHOTO_MARKINGS": {
@@ -2699,6 +2706,55 @@
           "color": "#a855f7"
         }
       ]
+    },
+    "item30420_bonding_box_3d": {
+      "pins": [
+        {
+          "n": 1,
+          "x": 22,
+          "y": 73,
+          "label": "75×75 mm（3×3 吋）鍍鋅鐵盒＋可拆式盲蓋",
+          "en": "75 × 75 mm GI Conduit Box & Blank Cover (SOR \"c/w box\")",
+          "desc": "香港政府地盤最標準嘅 3×3 鍍鋅鐵過路盒（GI Conduit Box，部分天花位亦可用圓形 BESA 盒）。頂部經 20 mm 鍍鋅燈喉＋黃銅杯疏接入本地電路保護導體（CPC），平時鎖實盲蓋防塵防拉扯，驗收／WR2 定期測試時揭開即可直接測連續性！",
+          "color": "#38bdf8"
+        },
+        {
+          "n": 2,
+          "x": 30,
+          "y": 46,
+          "label": "內置黃銅接地端子排（2.0 m 佈線起點！）",
+          "en": "Internal Brass Earth Terminal Block (Start of ≤ 2 m Span)",
+          "desc": "擰開盲蓋就會見到鎖喺鐵盒背板嘅實心黃銅接地端子排：上方接入本地電路保護線（CPC），下方整齊壓接分線去天花龍骨同金屬喉管——SOR Item 30420 所指嘅「2 m 佈線」正正由呢粒盒內銅端子計起！",
+          "color": "#f59e0b"
+        },
+        {
+          "n": 3,
+          "x": 52,
+          "y": 55,
+          "label": "黃綠輔助等電位線（量度總長 ≤ 2.0 m！）",
+          "en": "4 mm² Green/Yellow Bonding Wire (Measured Span ≤ 2.0 m)",
+          "desc": "由盒內黃銅端子（②）經側邊黃銅葛蘭穿出、沿線走向到天花龍骨銅鼻（④）或 BS 951 喉碼（⑤）嘅實際線長須 ≤ 2.0 m（全包於 1 點 Item 30420 單價內）；若現場距離大過 2.0 m，超出部分須按電纜／線喉 SOR 項目另計！按 EMSD CoP 11G，無機械保護最少用 4 mm²（有線喉保護最少 2.5 mm²）。",
+          "color": "#10b981"
+        },
+        {
+          "n": 4,
+          "x": 74,
+          "y": 43,
+          "label": "假天花金屬龍骨＋冷壓圓形銅鼻（2 m 終點 A）",
+          "en": "Suspended Metal Ceiling T-Bar & Crimped Copper Ring Lug",
+          "desc": "黃綠接地線尾壓接冷壓銅鼻（Ring Lug），用防鏽螺栓鎖緊喺吊桿承托嘅鍍鋅假天花 T-bar 龍骨（或金屬窗框）上，確保金屬構件電位完全拉平；接觸面必刮除油漆／氧化層方鎖實。",
+          "color": "#a855f7"
+        },
+        {
+          "n": 5,
+          "x": 74,
+          "y": 74,
+          "label": "BS 951 黃銅接地喉碼＋安全警示牌（2 m 終點 B）",
+          "en": "BS 951 Brass Pipe Earth Clamp & \"Do Not Remove\" Safety Tag",
+          "desc": "緊箍喺銅水喉／鍍鋅冷氣喉上嘅 BS 951 專用黃銅接地喉碼，扣有永久安全警告牌（SAFETY ELECTRICAL CONNECTION – DO NOT REMOVE），防止水喉維修員誤拆水線引致觸電危險！",
+          "color": "#ef4444"
+        }
+      ]
     }
   },
   "GLOSS_REAL_PHOTOS_MAP": {
@@ -3403,7 +3459,8 @@
       "sim": "sor_sc2723_sim",
       "simFirst": true,
       "simTabLabel": "🧾 3 模式審單分界圖",
-      "simLabel": "ArchSD SOR 2026 SC27.23 & Sec 30：接地避雷「①② 已包不另付」vs「③④ 另計付款」"
+      "simLabel": "ArchSD SOR 2026 SC27.23 & Sec 30：接地避雷「①② 已包不另付」vs「③④ 另計付款」",
+      "photo": "item30420_bonding_box_3d"
     }
   },
   "FC_VISUAL_MAP": {
