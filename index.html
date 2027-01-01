@@ -2364,6 +2364,7 @@
     --e11-bg: #0b1220; --e11-card: #111c32; --e11-screen: #070d18; --e11-border: #334155; --e11-fg: #f1f5f9; --e11-muted: #94a3b8; --e11-primary: #38bdf8; --e11-primary-fg: #0b1120; --e11-warn: #fbbf24; --e11-err: #f87171; --e11-ok: #34d399;
     --vsd-bg: #0b1220; --vsd-card: #111c32; --vsd-screen: #070d18; --vsd-border: #334155; --vsd-fg: #f1f5f9; --vsd-muted: #94a3b8; --vsd-primary: #38bdf8; --vsd-primary-fg: #0b1120; --vsd-warn: #fbbf24; --vsd-err: #f87171; --vsd-ok: #34d399;
     --fdd-bg: #0b1220; --fdd-card: #111c32; --fdd-screen: #070d18; --fdd-border: #334155; --fdd-fg: #f1f5f9; --fdd-muted: #94a3b8; --fdd-primary: #38bdf8; --fdd-primary-fg: #0b1120; --fdd-warn: #fbbf24; --fdd-err: #f87171; --fdd-ok: #34d399;
+    --s23-bg: #0b1220; --s23-card: #111c32; --s23-screen: #070d18; --s23-border: #334155; --s23-fg: #f1f5f9; --s23-muted: #94a3b8; --s23-primary: #38bdf8; --s23-primary-fg: #0b1120; --s23-warn: #fbbf24; --s23-err: #f87171; --s23-ok: #34d399;
     background: #020617;
     border-radius: 10px;
     border: 1px solid var(--border);
@@ -5028,6 +5029,59 @@
   .fdd-note {
     margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(148,163,184,0.2);
     font-size: 0.8rem; line-height: 1.55; color: var(--fdd-fg);
+  }
+  /* ===== INTERACTIVE 3-MODE SOR 2026 SC27.23 EARTHING & BONDING PAYMENT SIM (.s23-sim) ===== */
+  .s23-sim {
+    --s23-bg: #0b1220;
+    --s23-card: #111c32;
+    --s23-screen: #070d18;
+    --s23-border: #334155;
+    --s23-fg: #f1f5f9;
+    --s23-muted: #94a3b8;
+    --s23-primary: #38bdf8;
+    --s23-primary-fg: #0b1120;
+    --s23-ok: #34d399;
+    --s23-warn: #fbbf24;
+    --s23-err: #f87171;
+    background: var(--s23-bg);
+    color: var(--s23-fg);
+    padding: 10px 12px;
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  [data-theme="light"] .s23-sim {
+    --s23-bg: #f8fafc;
+    --s23-card: #ffffff;
+    --s23-screen: #f1f5f9;
+    --s23-border: #cbd5e1;
+    --s23-fg: #0f172a;
+    --s23-muted: #475569;
+    --s23-primary: #0284c7;
+    --s23-primary-fg: #ffffff;
+    --s23-ok: #059669;
+    --s23-warn: #d97706;
+    --s23-err: #dc2626;
+  }
+  .s23-tabs {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    padding-bottom: 8px; margin-bottom: 8px;
+    border-bottom: 1px solid rgba(148,163,184,0.2);
+  }
+  .s23-tab {
+    background: var(--s23-card); color: var(--s23-fg);
+    border: 1px solid var(--s23-border); border-radius: 7px;
+    padding: 5px 9px; font-size: 0.77rem; font-weight: 700;
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .s23-tab:hover { border-color: var(--s23-primary); }
+  .s23-tab.active.is-pri { background: var(--s23-primary); color: var(--s23-primary-fg); border-color: var(--s23-primary); }
+  .s23-tab.active.is-warn { background: var(--s23-warn); color: var(--s23-primary-fg); border-color: var(--s23-warn); }
+  .s23-tab.active.is-ok { background: var(--s23-ok); color: var(--s23-primary-fg); border-color: var(--s23-ok); }
+  .s23-svg-wrap { width: 100%; overflow-x: auto; }
+  .s23-svg-wrap svg { width: 100%; min-width: 580px; height: auto; display: block; border-radius: 8px; background: var(--s23-card); border: 1px solid var(--s23-border); }
+  .s23-note {
+    margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(148,163,184,0.2);
+    font-size: 0.8rem; line-height: 1.55; color: var(--s23-fg);
   }
   .apd-note sub { font-size: 0.74em; line-height: 0; vertical-align: sub; }
 
@@ -9022,6 +9076,9 @@ ${(() => {
     const fddSimHtml = (id === 'afa' && typeof renderFsdDetectorSimHtml === 'function')
       ? `<div class="visual-card" style="margin-top:8px;"><div class="visual-card-head"><span class="visual-card-title">🔥 4 模式互動建築剖面 · FSD CoP 2022 App 4 Sec 3.2 煙霧/熱力偵測器高度上限、走廊間距、≥800mm 假天花空腔與風口淨距</span></div>${renderFsdDetectorSimHtml()}<div class="visual-card-foot">${escHtml(getSimFootByKey('fsd_detector_sim'))}</div></div>`
       : '';
+    const s23SimHtml = ((id === 'double_claiming' || id === 'equipotential_bonding') && typeof renderSorSc2723SimHtml === 'function')
+      ? `<div class="visual-card" style="margin-top:8px;"><div class="visual-card-head"><span class="visual-card-title">🧾 3 模式互動審單圖 · ArchSD SOR 2026 SC27.23 接地避雷「①② 已包不另付」vs「③④ 另計付款」分界</span></div>${renderSorSc2723SimHtml()}<div class="visual-card-foot">${escHtml(getSimFootByKey('sor_sc2723_sim'))}</div></div>`
+      : '';
     const apdSimHtml = ((id === 'detuned' || id === 'apfc') && typeof renderApfcDetunedSimHtml === 'function')
       ? `<div class="visual-card" style="margin-top:8px;"><div class="visual-card-head"><span class="visual-card-title">🎛️ 6 分頁深度圖解 · APFC 全棟 SLD・12.5% 5 步運作流程・141Hz 頻譜・180° 波形鐘・Vc 434.3V & 乾式 MPP</span></div>${renderApfcDetunedSimHtml()}<div class="visual-card-foot">${escHtml(getSimFootByKey('apfc_detuned_sim'))}</div></div>`
       : '';
@@ -9076,9 +9133,9 @@ ${(() => {
     } else if (item.diag && GLOSSARY_SVGS[item.diag]) {
       const d = GLOSSARY_SVGS[item.diag];
       const gmSvg = typeof prefixSvgDefs === 'function' ? prefixSvgDefs(d.svg, 'gm_') : d.svg;
-      svgBox.innerHTML = `<div class="gloss-svg-wrap" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>${gmSvg}<div class="gloss-svg-cap">${d.cap}</div>${sgBtnHtml}</div>${sddDeepHtml}${rfdSimHtml}${spdDeepHtml}${bmsSimHtml}${v380SimHtml}${r3pSimHtml}${mzcSimHtml}${spsSimHtml}${fvpSimHtml}${fddSimHtml}${e11SimHtml}${vsdSimHtml}${apdSimHtml}${realPhotosHtml}${extraDiagHtml}${irSimHtml}${sdSimHtml}${fatSimHtml}${trpSimHtml}${icwSimHtml}`;
+      svgBox.innerHTML = `<div class="gloss-svg-wrap" title="點擊全螢幕放大向量圖解"><div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>${gmSvg}<div class="gloss-svg-cap">${d.cap}</div>${sgBtnHtml}</div>${sddDeepHtml}${rfdSimHtml}${spdDeepHtml}${bmsSimHtml}${v380SimHtml}${r3pSimHtml}${mzcSimHtml}${spsSimHtml}${fvpSimHtml}${fddSimHtml}${s23SimHtml}${e11SimHtml}${vsdSimHtml}${apdSimHtml}${realPhotosHtml}${extraDiagHtml}${irSimHtml}${sdSimHtml}${fatSimHtml}${trpSimHtml}${icwSimHtml}`;
     } else {
-      svgBox.innerHTML = sgBtnHtml + v380SimHtml + r3pSimHtml + mzcSimHtml + spsSimHtml + fvpSimHtml + fddSimHtml + e11SimHtml + vsdSimHtml + apdSimHtml + realPhotosHtml + extraDiagHtml + irSimHtml + sdSimHtml + fatSimHtml + trpSimHtml + icwSimHtml;
+      svgBox.innerHTML = sgBtnHtml + v380SimHtml + r3pSimHtml + mzcSimHtml + spsSimHtml + fvpSimHtml + fddSimHtml + s23SimHtml + e11SimHtml + vsdSimHtml + apdSimHtml + realPhotosHtml + extraDiagHtml + irSimHtml + sdSimHtml + fatSimHtml + trpSimHtml + icwSimHtml;
     }
     renderGlossaryPhotoSlot(id);
     document.getElementById('glossaryModal').classList.remove('hidden');
@@ -14723,6 +14780,209 @@ ${(() => {
     if (noteEl) noteEl.innerHTML = FDD_NOTES[mode];
   }
 
+  const S23_NOTES = {
+    overview: '🏗️ <strong>一句總結（SOR 2026 SC27.23）：</strong>紅牌 <strong>① 銅帶屈彎錫焊碼仔線夾</strong> ＋ <strong>② 打入接地棒駁接頭</strong> 全數已包（拒付）；綠牌 <strong>③ 600×600mm 銅極板開挖</strong>（Item 30367 括號寫明另計）＋ <strong>④ 未註明已包之輔助等電位接駁</strong>（Item 30420 佈線 ≤2m）可另行付款！',
+    rod_plate: '🔨 <strong>「棒」vs「板」秒殺記憶法：</strong>接地棒（Item 30366）係幼長實心棒，<strong>直接敲打入泥</strong>（SC27.23(d) 全包）；格網銅極板（Item 30367）足足 <strong>600×600 mm 闊</strong>，根本打唔落去一定要<strong>開挖土坑再埋</strong>，所以條文括號明文寫 <em>(excavation measured separately)</em>！',
+    qs_audit: '🧾 <strong>QS 核數心法：</strong>凡係銅帶／避雷針本身運作必須嘅屈彎、錫焊、鉚釘螺栓、鞍形碼，全部鎖死喺 <strong>SC27.23(a)–(c) 綜合單價</strong>內；但對周邊金屬天花龍骨、窗框同喉管做額外 <strong>輔助等電位接駁</strong>，只要原項目無寫明已包，就可按 <strong>Item 30420</strong>（連盒 ≤2m）另計！'
+  };
+
+  function renderSorSc2723SimHtml() {
+    var uid = (window.__s23Uid = (window.__s23Uid || 0) + 1);
+    var mRed = 's23Red_' + uid, mGrn = 's23Grn_' + uid, mGrnBi = 's23GrnBi_' + uid;
+    return '<div class="s23-sim" data-s23-sim="sor_sc2723_sim">' +
+      '<div class="s23-tabs" role="tablist" aria-label="ArchSD SOR 2026 SC27.23 接地避雷計價分界">' +
+        '<button type="button" class="s23-tab is-pri active" data-s23-tab="overview">1. 🏗️ 機房全場總覽 (①②已包 vs ③④另計)</button>' +
+        '<button type="button" class="s23-tab is-warn" data-s23-tab="rod_plate">2. 🔨 打棒已包 vs ⛏️ 銅板開挖另計</button>' +
+        '<button type="button" class="s23-tab is-ok" data-s23-tab="qs_audit">3. 🧾 QS 審單對照 (錫焊碼仔 vs 輔助接駁)</button>' +
+      '</div>' +
+      '<div class="s23-svg-wrap" title="點擊全螢幕放大向量圖解">' +
+        '<div class="svg-zoom-bar"><button type="button" class="svg-zoom-btn">🔍 點擊放大原圖</button></div>' +
+        '<svg viewBox="0 0 820 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ArchSD SOR 2026 SC27.23 接地避雷與輔助等電位接駁計價邊界互動圖解">' +
+          '<defs>' +
+            '<marker id="' + mRed + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--s23-err)"/></marker>' +
+            '<marker id="' + mGrn + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--s23-ok)"/></marker>' +
+            '<marker id="' + mGrnBi + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--s23-ok)"/></marker>' +
+          '</defs>' +
+
+          /* MODE 1: Full Plant Room Cutaway */
+          '<g data-s23-pane="overview">' +
+            '<text x="16" y="21" font-size="13" font-weight="800" fill="var(--s23-fg)">SOR 2026 SC27.23 &amp; Sec 30 機房實景分界：紅牌 ①② 已包不另付｜綠牌 ③④ 可另計付款</text>' +
+            '<rect x="14" y="176" width="792" height="122" rx="6" fill="var(--s23-screen)" stroke="var(--s23-border)" stroke-width="1"/>' +
+            '<line x1="14" y1="176" x2="806" y2="176" stroke="var(--s23-muted)" stroke-width="2"/>' +
+            '<text x="38" y="194" font-size="12" font-weight="700" fill="var(--s23-muted)">地面線 GL</text>' +
+            '<rect x="250" y="38" width="546" height="12" fill="var(--s23-border)" stroke="var(--s23-muted)" stroke-width="1"/>' +
+            '<rect x="250" y="38" width="14" height="138" fill="var(--s23-border)" stroke="var(--s23-muted)" stroke-width="1"/>' +
+            '<rect x="784" y="38" width="12" height="138" fill="var(--s23-border)" stroke="var(--s23-muted)" stroke-width="1"/>' +
+            '<rect x="250" y="164" width="546" height="12" fill="var(--s23-border)" stroke="var(--s23-muted)" stroke-width="1"/>' +
+            '<polyline points="315,34 244,34 244,176" fill="none" stroke="var(--s23-warn)" stroke-width="4.5" stroke-linejoin="round"/>' +
+            '<rect x="238" y="64" width="12" height="6" rx="1" fill="var(--s23-err)"/>' +
+            '<rect x="238" y="108" width="12" height="6" rx="1" fill="var(--s23-err)"/>' +
+            '<rect x="235" y="138" width="18" height="14" rx="2" fill="var(--s23-card)" stroke="var(--s23-warn)" stroke-width="1.8"/>' +
+            '<rect x="16" y="36" width="204" height="114" rx="7" fill="var(--s23-screen)" stroke="var(--s23-err)" stroke-width="1.6"/>' +
+            '<text x="118" y="56" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--s23-err)">① ❌ 已包不另付</text>' +
+            '<text x="118" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="var(--s23-fg)">25×3 mm 銅帶工藝 (30358)</text>' +
+            '<text x="118" y="94" text-anchor="middle" font-size="12" fill="var(--s23-muted)">屈彎・扭轉・直駁・鍍錫錫焊</text>' +
+            '<text x="118" y="112" text-anchor="middle" font-size="12" fill="var(--s23-muted)">鉚釘螺栓墊圈・鞍形碼夾具</text>' +
+            '<text x="118" y="138" text-anchor="middle" font-size="12" font-weight="800" fill="var(--s23-err)">依據：SC27.23(a)–(c)</text>' +
+            '<line x1="220" y1="88" x2="236" y2="88" stroke="var(--s23-err)" stroke-width="1.8" marker-end="url(#' + mRed + ')"/>' +
+            '<rect x="236" y="182" width="16" height="10" rx="2" fill="var(--s23-warn)" stroke="var(--s23-fg)" stroke-width="1"/>' +
+            '<rect x="241" y="192" width="6" height="92" fill="var(--s23-warn)"/>' +
+            '<polygon points="241,284 247,284 244,292" fill="var(--s23-warn)"/>' +
+            '<line x1="226" y1="196" x2="226" y2="232" stroke="var(--s23-err)" stroke-width="2" marker-end="url(#' + mRed + ')"/>' +
+            '<rect x="16" y="206" width="198" height="82" rx="7" fill="var(--s23-card)" stroke="var(--s23-err)" stroke-width="1.6"/>' +
+            '<text x="115" y="226" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--s23-err)">② ❌ 已包不另付</text>' +
+            '<text x="115" y="245" text-anchor="middle" font-size="12" font-weight="700" fill="var(--s23-fg)">打入 2.4m 接地棒＋接頭</text>' +
+            '<text x="115" y="263" text-anchor="middle" font-size="12" fill="var(--s23-muted)">Item 30366 直接打棒入泥</text>' +
+            '<text x="115" y="280" text-anchor="middle" font-size="12" font-weight="800" fill="var(--s23-err)">依據：SC27.23(d) 已包！</text>' +
+            '<line x1="214" y1="246" x2="236" y2="246" stroke="var(--s23-err)" stroke-width="1.8" marker-end="url(#' + mRed + ')"/>' +
+            '<rect x="316" y="176" width="128" height="110" fill="var(--s23-ok)" opacity="0.11" stroke="var(--s23-ok)" stroke-width="1.8" stroke-dasharray="5,3"/>' +
+            '<polyline points="380,214 380,152 462,152" fill="none" stroke="var(--s23-warn)" stroke-width="2.6"/>' +
+            '<rect x="348" y="214" width="64" height="58" fill="none" stroke="var(--s23-warn)" stroke-width="2.4"/>' +
+            '<line x1="364" y1="214" x2="364" y2="272" stroke="var(--s23-warn)" stroke-width="1.5"/>' +
+            '<line x1="380" y1="214" x2="380" y2="272" stroke="var(--s23-warn)" stroke-width="1.5"/>' +
+            '<line x1="396" y1="214" x2="396" y2="272" stroke="var(--s23-warn)" stroke-width="1.5"/>' +
+            '<line x1="348" y1="233" x2="412" y2="233" stroke="var(--s23-warn)" stroke-width="1.5"/>' +
+            '<line x1="348" y1="252" x2="412" y2="252" stroke="var(--s23-warn)" stroke-width="1.5"/>' +
+            '<text x="380" y="203" text-anchor="middle" font-size="12" font-weight="800" fill="var(--s23-ok)">開挖土坑</text>' +
+            '<rect x="466" y="200" width="328" height="88" rx="7" fill="var(--s23-card)" stroke="var(--s23-ok)" stroke-width="1.8"/>' +
+            '<text x="630" y="220" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--s23-ok)">③ ✅ 可另行付款（開挖另計！）</text>' +
+            '<text x="630" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="var(--s23-fg)">600 × 600 mm 格網銅接地極板（Item 30367）</text>' +
+            '<text x="630" y="259" text-anchor="middle" font-size="12" fill="var(--s23-muted)">條文括號明文寫：(excavation measured separately)</text>' +
+            '<text x="630" y="278" text-anchor="middle" font-size="12" font-weight="800" fill="var(--s23-ok)">闊銅板唔可以靠敲打入泥 → 挖坑土方按章另計！</text>' +
+            '<line x1="466" y1="244" x2="446" y2="244" stroke="var(--s23-ok)" stroke-width="1.8" marker-end="url(#' + mGrn + ')"/>' +
+            '<rect x="462" y="144" width="44" height="14" rx="2" fill="var(--s23-warn)" stroke="var(--s23-fg)" stroke-width="1"/>' +
+            '<text x="484" y="139" text-anchor="middle" font-size="12" font-weight="800" fill="var(--s23-warn)">MET</text>' +
+            '<line x1="306" y1="50" x2="306" y2="82" stroke="var(--s23-muted)" stroke-width="1.8"/>' +
+            '<line x1="490" y1="50" x2="490" y2="82" stroke="var(--s23-muted)" stroke-width="1.8"/>' +
+            '<rect x="280" y="82" width="234" height="7" fill="var(--s23-primary)" opacity="0.65" stroke="var(--s23-primary)" stroke-width="1"/>' +
+            '<text x="396" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="var(--s23-primary)">金屬假天花龍骨</text>' +
+            '<line x1="364" y1="89" x2="364" y2="114" stroke="var(--s23-muted)" stroke-width="1.5"/>' +
+            '<rect x="264" y="114" width="176" height="9" rx="3" fill="var(--s23-muted)"/>' +
+            '<text x="352" y="138" text-anchor="middle" font-size="12" fill="var(--s23-muted)">金屬冷氣／水喉管</text>' +
+            '<rect x="480" y="102" width="24" height="20" rx="3" fill="var(--s23-card)" stroke="var(--s23-ok)" stroke-width="1.8"/>' +
+            '<text x="492" y="116" text-anchor="middle" font-size="12" font-weight="800" fill="var(--s23-ok)">盒</text>' +
+            '<polyline points="452,89 452,110 480,110" fill="none" stroke="var(--s23-ok)" stroke-width="2.2" stroke-dasharray="4,2"/>' +
+            '<polyline points="440,118 480,118" fill="none" stroke="var(--s23-ok)" stroke-width="2.2" stroke-dasharray="4,2"/>' +
+            '<line x1="492" y1="122" x2="492" y2="144" stroke="var(--s23-ok)" stroke-width="2"/>' +
+            '<rect x="526" y="58" width="250" height="98" rx="7" fill="var(--s23-card)" stroke="var(--s23-ok)" stroke-width="1.8"/>' +
+            '<text x="651" y="78" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--s23-ok)">④ ✅ 可另行付款（接駁另計！）</text>' +
+            '<text x="651" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="var(--s23-fg)">輔助等電位接駁（Item 30420）</text>' +
+            '<text x="651" y="117" text-anchor="middle" font-size="12" fill="var(--s23-muted)">龍骨／窗框／喉管連盒（佈線 ≤2m）</text>' +
+            '<text x="651" y="140" text-anchor="middle" font-size="12" font-weight="800" fill="var(--s23-ok)">SC27.23 尾句：未註明已包→另計！</text>' +
+            '<line x1="526" y1="112" x2="508" y2="112" stroke="var(--s23-ok)" stroke-width="1.8" marker-end="url(#' + mGrn + ')"/>' +
+          '</g>' +
+
+          /* MODE 2: Driven Rod vs Excavated Plate */
+          '<g data-s23-pane="rod_plate" style="display:none;">' +
+            '<text x="16" y="21" font-size="13" font-weight="800" fill="var(--s23-fg)">全題最易中伏對比：點解「② 打接地棒」已包，但「③ 銅極板開挖」另計？</text>' +
+            '<rect x="14" y="32" width="386" height="266" rx="8" fill="var(--s23-screen)" stroke="var(--s23-err)" stroke-width="1.6"/>' +
+            '<text x="207" y="53" text-anchor="middle" font-size="13" font-weight="900" fill="var(--s23-err)">② ❌ 接地棒打入＋駁接頭：全數已包</text>' +
+            '<text x="207" y="71" text-anchor="middle" font-size="12" fill="var(--s23-muted)">Item 30366（2.4 m 鍍銅鋼棒）＋ SC27.23(d)</text>' +
+            '<line x1="28" y1="126" x2="386" y2="126" stroke="var(--s23-muted)" stroke-width="2"/>' +
+            '<rect x="28" y="126" width="358" height="106" fill="var(--s23-card)" opacity="0.55"/>' +
+            '<text x="40" y="143" font-size="12" fill="var(--s23-muted)">泥土面</text>' +
+            '<rect x="122" y="84" width="36" height="14" rx="2" fill="var(--s23-err)" opacity="0.85"/>' +
+            '<text x="218" y="96" font-size="12" font-weight="800" fill="var(--s23-err)">電鎚／大鎚直接打落泥！</text>' +
+            '<line x1="140" y1="98" x2="140" y2="116" stroke="var(--s23-err)" stroke-width="2.2" marker-end="url(#' + mRed + ')"/>' +
+            '<rect x="131" y="120" width="18" height="11" rx="2" fill="var(--s23-warn)" stroke="var(--s23-fg)" stroke-width="1"/>' +
+            '<line x1="149" y1="125" x2="190" y2="125" stroke="var(--s23-warn)" stroke-width="3"/>' +
+            '<rect x="136" y="131" width="8" height="84" fill="var(--s23-warn)"/>' +
+            '<polygon points="136,215 144,215 140,224" fill="var(--s23-warn)"/>' +
+            '<rect x="172" y="142" width="204" height="78" rx="6" fill="var(--s23-screen)" stroke="var(--s23-err)" stroke-width="1.2"/>' +
+            '<text x="274" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="var(--s23-fg)">細長實心鋼棒（毋須挖大坑）</text>' +
+            '<text x="274" y="182" text-anchor="middle" font-size="12" fill="var(--s23-muted)">SC27.23(d) 白紙黑字寫明：</text>' +
+            '<text x="274" y="201" text-anchor="middle" font-size="12" font-weight="800" fill="var(--s23-err)">Driving electrodes &amp; connecting</text>' +
+            '<text x="274" y="216" text-anchor="middle" font-size="12" fill="var(--s23-muted)">→ 承建商稱「泥硬」亦不可另計！</text>' +
+            '<text x="207" y="258" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--s23-err)">QS 審單判定：拒付（$0 附加費）</text>' +
+            '<text x="207" y="280" text-anchor="middle" font-size="12" fill="var(--s23-muted)">打棒人工＋接頭連接全包於 Item 30366 單價</text>' +
+
+            '<rect x="420" y="32" width="386" height="266" rx="8" fill="var(--s23-screen)" stroke="var(--s23-ok)" stroke-width="1.6"/>' +
+            '<text x="613" y="53" text-anchor="middle" font-size="13" font-weight="900" fill="var(--s23-ok)">③ ✅ 銅接地極板泥土開挖：另行付款！</text>' +
+            '<text x="613" y="71" text-anchor="middle" font-size="12" fill="var(--s23-muted)">Item 30367（600×600 mm 格網銅板）p. 220</text>' +
+            '<line x1="434" y1="126" x2="482" y2="126" stroke="var(--s23-muted)" stroke-width="2"/>' +
+            '<line x1="598" y1="126" x2="792" y2="126" stroke="var(--s23-muted)" stroke-width="2"/>' +
+            '<rect x="434" y="126" width="48" height="106" fill="var(--s23-card)" opacity="0.55"/>' +
+            '<rect x="598" y="126" width="194" height="106" fill="var(--s23-card)" opacity="0.55"/>' +
+            '<rect x="482" y="126" width="116" height="104" fill="var(--s23-ok)" opacity="0.12" stroke="var(--s23-ok)" stroke-width="1.8" stroke-dasharray="5,3"/>' +
+            '<line x1="486" y1="112" x2="594" y2="112" stroke="var(--s23-ok)" stroke-width="1.8" marker-start="url(#' + mGrnBi + ')" marker-end="url(#' + mGrnBi + ')"/>' +
+            '<text x="540" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="var(--s23-ok)">須開挖土坑！</text>' +
+            '<line x1="540" y1="120" x2="540" y2="152" stroke="var(--s23-warn)" stroke-width="2.6"/>' +
+            '<rect x="506" y="152" width="68" height="64" fill="none" stroke="var(--s23-warn)" stroke-width="2.4"/>' +
+            '<line x1="523" y1="152" x2="523" y2="216" stroke="var(--s23-warn)" stroke-width="1.5"/>' +
+            '<line x1="540" y1="152" x2="540" y2="216" stroke="var(--s23-warn)" stroke-width="1.5"/>' +
+            '<line x1="557" y1="152" x2="557" y2="216" stroke="var(--s23-warn)" stroke-width="1.5"/>' +
+            '<line x1="506" y1="173" x2="574" y2="173" stroke="var(--s23-warn)" stroke-width="1.5"/>' +
+            '<line x1="506" y1="194" x2="574" y2="194" stroke="var(--s23-warn)" stroke-width="1.5"/>' +
+            '<rect x="608" y="140" width="184" height="82" rx="6" fill="var(--s23-screen)" stroke="var(--s23-ok)" stroke-width="1.2"/>' +
+            '<text x="700" y="160" text-anchor="middle" font-size="12" font-weight="800" fill="var(--s23-fg)">600×600 mm 闊格網</text>' +
+            '<text x="700" y="179" text-anchor="middle" font-size="12" fill="var(--s23-muted)">無法用鎚敲打入土，</text>' +
+            '<text x="700" y="197" text-anchor="middle" font-size="12" font-weight="800" fill="var(--s23-ok)">必先開挖再回填！</text>' +
+            '<text x="700" y="214" text-anchor="middle" font-size="12" fill="var(--s23-muted)">Item 30367 括號明文另計</text>' +
+            '<text x="613" y="258" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--s23-ok)">QS 審單判定：批核另計土方開挖！</text>' +
+            '<text x="613" y="280" text-anchor="middle" font-size="12" fill="var(--s23-muted)">(excavation measured separately — 無論是否 &gt;1.5m)</text>' +
+          '</g>' +
+
+          /* MODE 3: QS Claim Audit */
+          '<g data-s23-pane="qs_audit" style="display:none;">' +
+            '<text x="16" y="21" font-size="13" font-weight="800" fill="var(--s23-fg)">QS 核數對照表：銅帶細藝附件（① 全包）vs 輔助等電位接駁（④ 另計）</text>' +
+            '<rect x="14" y="32" width="386" height="266" rx="8" fill="var(--s23-screen)" stroke="var(--s23-err)" stroke-width="1.6"/>' +
+            '<text x="207" y="53" text-anchor="middle" font-size="13" font-weight="900" fill="var(--s23-err)">① ❌ 嚴拒重複申索：SC27.23(a)–(c)</text>' +
+            '<rect x="28" y="64" width="358" height="62" rx="6" fill="var(--s23-card)" stroke="var(--s23-border)" stroke-width="1"/>' +
+            '<polyline points="48,110 48,84 180,84" fill="none" stroke="var(--s23-warn)" stroke-width="5" stroke-linejoin="round"/>' +
+            '<line x1="176" y1="84" x2="290" y2="84" stroke="var(--s23-warn)" stroke-width="5"/>' +
+            '<rect x="168" y="79" width="28" height="10" rx="2" fill="var(--s23-muted)" stroke="var(--s23-fg)" stroke-width="1"/>' +
+            '<circle cx="176" cy="84" r="2.2" fill="var(--s23-screen)"/>' +
+            '<circle cx="188" cy="84" r="2.2" fill="var(--s23-screen)"/>' +
+            '<rect x="262" y="76" width="16" height="16" rx="2" fill="none" stroke="var(--s23-err)" stroke-width="2"/>' +
+            '<text x="72" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--s23-warn)">屈彎</text>' +
+            '<text x="182" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--s23-fg)">鍍錫錫焊・鉚釘螺栓</text>' +
+            '<text x="318" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--s23-err)">鞍形碼夾具</text>' +
+            '<text x="30" y="152" font-size="12.5" font-weight="800" fill="var(--s23-err)">• (a) 屈彎、扭轉及直通接頭</text>' +
+            '<text x="38" y="170" font-size="12" fill="var(--s23-muted)">Bends, twists and through joints</text>' +
+            '<text x="30" y="196" font-size="12.5" font-weight="800" fill="var(--s23-err)">• (b) 鍍錫、錫焊、加熱、鑽孔、鉚釘螺栓墊圈及線夾</text>' +
+            '<text x="38" y="214" font-size="12" fill="var(--s23-muted)">Tinning, sweating, heat, holes, rivets, bolts, clamps</text>' +
+            '<text x="30" y="240" font-size="12.5" font-weight="800" fill="var(--s23-err)">• (c) 銅帶／導體棒之鞍形碼、夾扣及固定件</text>' +
+            '<text x="38" y="258" font-size="12" fill="var(--s23-muted)">Saddles, cleats, clips &amp; holdfasts</text>' +
+            '<text x="207" y="286" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--s23-err)">→ 全屬銅帶單價內「預設附帶細項」，不可另報！</text>' +
+
+            '<rect x="420" y="32" width="386" height="266" rx="8" fill="var(--s23-screen)" stroke="var(--s23-ok)" stroke-width="1.6"/>' +
+            '<text x="613" y="53" text-anchor="middle" font-size="13" font-weight="900" fill="var(--s23-ok)">④ ✅ 批核另行付款：SC27.23 尾句 &amp; Item 30420</text>' +
+            '<rect x="434" y="64" width="358" height="62" rx="6" fill="var(--s23-card)" stroke="var(--s23-border)" stroke-width="1"/>' +
+            '<rect x="450" y="76" width="84" height="10" fill="var(--s23-primary)" opacity="0.65" stroke="var(--s23-primary)" stroke-width="1"/>' +
+            '<text x="492" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--s23-primary)">天花龍骨／窗框</text>' +
+            '<rect x="688" y="78" width="86" height="10" rx="4" fill="var(--s23-muted)"/>' +
+            '<text x="731" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--s23-muted)">金屬喉管</text>' +
+            '<rect x="590" y="72" width="44" height="22" rx="3" fill="var(--s23-screen)" stroke="var(--s23-ok)" stroke-width="2"/>' +
+            '<text x="612" y="87" text-anchor="middle" font-size="12" font-weight="800" fill="var(--s23-ok)">接駁盒</text>' +
+            '<line x1="534" y1="81" x2="590" y2="81" stroke="var(--s23-ok)" stroke-width="2.4" stroke-dasharray="4,2"/>' +
+            '<line x1="634" y1="83" x2="688" y2="83" stroke="var(--s23-ok)" stroke-width="2.4" stroke-dasharray="4,2"/>' +
+            '<text x="612" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="var(--s23-ok)">佈線 ≤ 2 m</text>' +
+            '<text x="436" y="152" font-size="12.5" font-weight="800" fill="var(--s23-ok)">• SC27.23 尾句關鍵但書（p. 50）：</text>' +
+            '<text x="444" y="172" font-size="12" fill="var(--s23-fg)">除非項目明言已包含，否則等電位接駁（Bonding）</text>' +
+            '<text x="444" y="190" font-size="12" font-weight="700" fill="var(--s23-ok)">須按 Sections 27–30 適用單價另行計量付款！</text>' +
+            '<text x="436" y="218" font-size="12.5" font-weight="800" fill="var(--s23-ok)">• Sec 30 Item 30420（p. 222）：</text>' +
+            '<text x="444" y="238" font-size="12" fill="var(--s23-fg)">金屬假天花龍骨、窗框及喉管之輔助等電位接駁</text>' +
+            '<text x="444" y="256" font-size="12" fill="var(--s23-muted)">c/w box for wiring not exceeding 2 m（連盒 ≤2 m）</text>' +
+            '<text x="613" y="286" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--s23-ok)">→ 題目註明未包於設備單價 → 合法另計！</text>' +
+          '</g>' +
+        '</svg>' +
+      '</div>' +
+      '<div class="s23-note" data-s23-note>' + S23_NOTES.overview + '</div>' +
+    '</div>';
+  }
+
+  function updateSorSc2723Sim(simRoot, mode) {
+    if (!simRoot || !S23_NOTES[mode]) return;
+    simRoot.querySelectorAll('[data-s23-tab]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-s23-tab') === mode);
+    });
+    simRoot.querySelectorAll('[data-s23-pane]').forEach(function (p) {
+      p.style.display = p.getAttribute('data-s23-pane') === mode ? '' : 'none';
+    });
+    var noteEl = simRoot.querySelector('[data-s23-note]');
+    if (noteEl) noteEl.innerHTML = S23_NOTES[mode];
+  }
+
   const APD_NOTES = {
     sld_good: '<strong style="color:var(--apd-ok)">✅ BSGS 滿分電流＋計數（10A / 15A 為示範例，不同頻率分開計唔直接相加）：</strong><strong>① 12.5% 電抗</strong>把諧振點鎖死喺 <strong>141 Hz (&lt;150Hz)</strong>；<strong>②</strong> 以 VSD <strong>10 A (250Hz)</strong> 為例，APFC 呈感性 <strong>+4.25 Ω</strong>（<strong>Z<sub>p</sub> = 1.36 Ω → 13.6 V</strong>），溫和分成 <strong>6.8 A 回火牛 ＋ 3.2 A 入 APFC</strong>（減 15 倍保 Fuse），而右方 <strong>15 A (150Hz)</strong> 3 次諧波亦高於 141Hz 同樣呈感性受保護；<strong>③</strong> <strong>V<sub>C</sub> = 434.3 V ≤ 440V</strong>（+6% → <strong>460.3 V ≤ 484 V</strong>）由 <strong>440V 乾式 MPP</strong> 頂住！',
     sld_bad: '<strong style="color:var(--apd-err)">❌ 故障電流＋計數（圖中 10A / 15A 為示範例，不同頻率須分開計）：</strong>中間 VSD 倒灌 <strong>10 A (250Hz，5次)</strong> 到達 MSB，遇裸電容撞中諧振（<strong>分母 +2 − 2 ≈ 0 → Z<sub>p</sub> 暴升 10 Ω → 母線壓 100 V</strong>），激出 <strong>50 A（5 倍）環流</strong>喺火牛⇄電容狂撞即燒 <strong>HRC Fuse</strong>；若錯用 7%（189Hz），右方 <strong>15 A (150Hz，3次)</strong> 仍處容性區一樣放大過流！',
@@ -16950,6 +17210,7 @@ ${(() => {
     if (simKey === 'e11_earthing_sim') return renderE11EarthingSimHtml();
     if (simKey === 'vsd_rcd_sim') return renderVsdRcdSimHtml();
     if (simKey === 'fsd_detector_sim') return renderFsdDetectorSimHtml();
+    if (simKey === 'sor_sc2723_sim') return renderSorSc2723SimHtml();
     if (simKey === 'ln_to_e') return renderLnIrSimHtml();
     return '';
   }
@@ -16984,6 +17245,9 @@ ${(() => {
     }
     if (simKey === 'fsd_detector_sim') {
       return '🔥 切換 4 個建築剖面／平面圖：一圖搞懂 FSD CoP 2022 App 4 Sec 3.2 四大核心紅線——9.8 m 大堂高度上限（煙 10.5m vs Class A1 熱 9m）、≤2m 走廊間距（煙 15m/7.5m）、≥800mm 假天花空腔必裝頭，以及冷氣出風口 ≥1m / 淨空 ≥500mm / 隔板 ≤300mm 陷阱！';
+    }
+    if (simKey === 'sor_sc2723_sim') {
+      return '🧾 切換 3 個審單視角：一圖分清 ArchSD SOR 2026 SC27.23「① 銅帶屈彎錫焊碼仔線夾 ＋ ② 打入接地棒接駁」全數已包 vs「③ 600×600mm 銅極板開挖（Item 30367）＋ ④ 未註明已包之輔助等電位接駁（Item 30420）」另計付款！';
     }
     if (simKey === 'apfc_detuned_sim') {
       return '🎛️ 切換 6 個分頁：先睇全棟香港標準單線圖 SLD（動態電流流向＋分流計數）與 12.5% 電抗 5 步運作流程，再逐層拆解 7% vs 12.5% 頻區、180° 反相波形鐘、Vc = 434.3V 歐姆定律實算及 BSGS 440V 乾式 MPP＋110% 耐流防線。';
@@ -17038,7 +17302,7 @@ ${(() => {
     const svgEntry = map.svg ? resolveInlineSvg(map.svg) : null;
     const svgRaw = svgEntry ? (typeof svgEntry === 'string' ? svgEntry : (svgEntry.svg || '')) : '';
     const svgMarkup = svgRaw ? prefixSvgDefs(svgRaw, svgPfx) : '';
-    const VALID_SIMS = new Set(['ln_to_e','star_delta','busbar_insp','single_phase','icw_ipk','gs_fat','triplen_sim','bess_sim','mccb_mount_sim','genset_anatomy_sim','sprinkler_pump_sim','sor_sc36_sim','sor_takedown_sim','stardelta_deep_sim','ring_final_sim','single_phasing_deep_sim','bsgs_meter_sim','l1l2_380v_sim','root3_proof_sim','apfc_detuned_sim','mzc_mpu_sim','fsd_vac_sim','sps_basics_sim','e11_earthing_sim','vsd_rcd_sim','fsd_detector_sim']);
+    const VALID_SIMS = new Set(['ln_to_e','star_delta','busbar_insp','single_phase','icw_ipk','gs_fat','triplen_sim','bess_sim','mccb_mount_sim','genset_anatomy_sim','sprinkler_pump_sim','sor_sc36_sim','sor_takedown_sim','stardelta_deep_sim','ring_final_sim','single_phasing_deep_sim','bsgs_meter_sim','l1l2_380v_sim','root3_proof_sim','apfc_detuned_sim','mzc_mpu_sim','fsd_vac_sim','sps_basics_sim','e11_earthing_sim','vsd_rcd_sim','fsd_detector_sim','sor_sc2723_sim']);
     const simKey = VALID_SIMS.has(map.sim) ? map.sim : null;
     const sim2Key = VALID_SIMS.has(map.sim2) ? map.sim2 : null;
     const svg2Entry = map.svg2 ? resolveInlineSvg(map.svg2) : null;
@@ -17538,6 +17802,13 @@ ${(() => {
       if (simRoot) updateFsdDetectorSim(simRoot, fddTab.getAttribute('data-fdd-tab'));
       return;
     }
+    const s23Tab = e.target.closest('[data-s23-tab]');
+    if (s23Tab) {
+      e.stopPropagation();
+      const simRoot = s23Tab.closest('[data-s23-sim="sor_sc2723_sim"]');
+      if (simRoot) updateSorSc2723Sim(simRoot, s23Tab.getAttribute('data-s23-tab'));
+      return;
+    }
     const apdTab = e.target.closest('[data-apd-tab]');
     if (apdTab) {
       e.stopPropagation();
@@ -17800,10 +18071,10 @@ ${(() => {
       return;
     }
     if (!e.target.closest('#visualLightboxModal')) {
-      const svgZoomTarget = e.target.closest('.svg-zoom-btn, .gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sor-svg-wrap, .sg-svg-scroll, .fvp-svg-wrap, .sps-svg-wrap, .e11-svg-wrap, .vsd-svg-wrap, .fdd-svg-wrap, .mzc-svg-wrap, .apd-svg-wrap, .r3p-pane, .v380-svg-wrap, .bms-svg-wrap, .spd-svg-wrap, .rfd-svg-wrap, .sdd-svg-wrap');
+      const svgZoomTarget = e.target.closest('.svg-zoom-btn, .gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sor-svg-wrap, .sg-svg-scroll, .fvp-svg-wrap, .sps-svg-wrap, .e11-svg-wrap, .vsd-svg-wrap, .fdd-svg-wrap, .s23-svg-wrap, .mzc-svg-wrap, .apd-svg-wrap, .r3p-pane, .v380-svg-wrap, .bms-svg-wrap, .spd-svg-wrap, .rfd-svg-wrap, .sdd-svg-wrap');
       if (svgZoomTarget && !e.target.closest('button:not(.svg-zoom-btn), a, input, [data-arch-node], [data-spr-leak-pin], [data-sc36-pin], [data-sc27-pin], [data-apd-wf-s], [data-open-supply-guide], [data-vis-zoom]')) {
         const container = svgZoomTarget.classList.contains('svg-zoom-btn')
-          ? (svgZoomTarget.closest('.gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sor-svg-wrap, .sg-svg-scroll, .fvp-sim, .sps-sim, .e11-sim, .vsd-sim, .fdd-sim, .mzc-sim, .apd-sim, .r3p-sim, .v380-sim, .bms-sim, .spd-sim, .rfd-sim, .sdd-sim, .visual-card') || svgZoomTarget.parentElement)
+          ? (svgZoomTarget.closest('.gloss-svg-wrap, .visual-svg-wrap, .ln-ir-svg-wrap, .sd-svg-wrap, .bb-svg-wrap, .sp-svg-wrap, .icw-svg-wrap, .trp-svg-wrap, .bess-svg-wrap, .spr-svg-wrap, .sor-svg-wrap, .sg-svg-scroll, .fvp-sim, .sps-sim, .e11-sim, .vsd-sim, .fdd-sim, .s23-sim, .mzc-sim, .apd-sim, .r3p-sim, .v380-sim, .bms-sim, .spd-sim, .rfd-sim, .sdd-sim, .visual-card') || svgZoomTarget.parentElement)
           : svgZoomTarget;
         const allSvgs = container ? Array.from(container.querySelectorAll('svg')) : [];
         const svgEl = allSvgs.find(s => {
@@ -17828,8 +18099,8 @@ ${(() => {
             const vt = visCard.querySelector('.visual-card-title');
             titleTxt = vt ? vt.textContent.trim() : '';
           }
-          const simScope = container.closest('.fvp-sim, .sps-sim, .e11-sim, .vsd-sim, .fdd-sim, .mzc-sim, .apd-sim, .r3p-sim, .v380-sim, .bms-sim, .spd-sim, .rfd-sim, .sdd-sim') || container;
-          const capEl = simScope.querySelector('.fvp-note, .sps-note, .e11-note, .vsd-note, .fdd-note, .mzc-note, .apd-note, .r3p-note, .v380-note, .bms-note, .spd-note, .rfd-note, .sdd-note')
+          const simScope = container.closest('.fvp-sim, .sps-sim, .e11-sim, .vsd-sim, .fdd-sim, .s23-sim, .mzc-sim, .apd-sim, .r3p-sim, .v380-sim, .bms-sim, .spd-sim, .rfd-sim, .sdd-sim') || container;
+          const capEl = simScope.querySelector('.fvp-note, .sps-note, .e11-note, .vsd-note, .fdd-note, .s23-note, .mzc-note, .apd-note, .r3p-note, .v380-note, .bms-note, .spd-note, .rfd-note, .sdd-note')
             || container.querySelector('.gloss-svg-cap')
             || (visCard && visCard.querySelector('.visual-card-foot'));
           if (capEl) capTxt = capEl.textContent.trim();

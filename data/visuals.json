@@ -3398,6 +3398,12 @@
       "simFirst": true,
       "simTabLabel": "🔥 4 模式偵測器圖解",
       "simLabel": "FSD CoP 2022 App 4 Sec 3.2：9.8m 天花高度 · 1.8m 走廊間距 · 850mm 假天花空腔 · 風口 ≥1m"
+    },
+    "s42": {
+      "sim": "sor_sc2723_sim",
+      "simFirst": true,
+      "simTabLabel": "🧾 3 模式審單分界圖",
+      "simLabel": "ArchSD SOR 2026 SC27.23 & Sec 30：接地避雷「①② 已包不另付」vs「③④ 另計付款」"
     }
   },
   "FC_VISUAL_MAP": {
