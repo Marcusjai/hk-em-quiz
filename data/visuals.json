@@ -3392,6 +3392,12 @@
     },
     "g29": {
       "photo": "lvsb_bsgs_72114_3d"
+    },
+    "f31": {
+      "sim": "fsd_detector_sim",
+      "simFirst": true,
+      "simTabLabel": "🔥 4 模式偵測器圖解",
+      "simLabel": "FSD CoP 2022 App 4 Sec 3.2：9.8m 天花高度 · 1.8m 走廊間距 · 850mm 假天花空腔 · 風口 ≥1m"
     }
   },
   "FC_VISUAL_MAP": {
